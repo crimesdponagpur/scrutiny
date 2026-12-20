@@ -21,6 +21,7 @@ body{margin:0;background:#dfe6ef;font-family:'Mukta','Noto Sans Devanagari',syst
 .nav button.on{color:var(--navy)}
 .nav button.on::before{content:"";position:absolute;top:-7px;left:25%;right:25%;height:3px;border-radius:0 0 3px 3px;background:var(--navy)}
 .nav button[disabled]{opacity:.5}
+@media(max-width:999px){body.solo .nav{display:none}body.solo .bar{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}}
 main{flex:1;overflow-y:auto;padding:12px 12px 84px}
 .bar{position:absolute;left:0;right:0;bottom:62px;background:#fff;padding:10px 12px;box-shadow:0 -2px 8px #0002;display:flex;gap:8px}
 .btn{flex:1;border:0;border-radius:14px;background:var(--green);color:#fff;font:700 17px inherit;font-family:inherit;padding:14px 10px;text-align:center}
@@ -451,6 +452,7 @@ async function boot(mustChange) {
 function applyRole() {
   const pp = ME.role === 'PP';
   ['nRD', 'nSS', 'nAD', 'nST'].forEach(i => $('#' + i).style.display = pp ? 'none' : '');
+  document.body.classList.toggle('solo', pp);
   $('#usr').textContent = String(ME.name).slice(0, 2);
   $('#um').innerHTML = '<b>' + esc(ME.name) + '</b><small>' + esc(ME.title || '') + ' · ' + (pp ? 'फक्त तपासणी टॅब' : 'सर्व टॅब') + '</small>' +
     '<button id="umPw">' + ic('key-round') + ' पासवर्ड बदला</button><button id="lo" class="out">' + ic('log-out') + ' बाहेर पडा</button>';
@@ -536,8 +538,18 @@ function render() {
   if (!ME) return;
   const on = NAVMAP[view]; document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('on', b.id === on));
   $('#app').className = (view === 'home' || view === 'rdHome') ? 'lst' : '';
-  ({ home: rHome, new: rNew, verify: rVerify, check: rCheck, shera: rShera, detail: rDetail, done: rDone, rdHome: rdHome, rdCase: rdCase, stats: rStats, direct: rDirect, settings: rSettings })[view]();
-  if ((view === 'home' || view === 'rdHome') && ME) $('#app').insertAdjacentHTML('afterbegin', banner());
+  try {
+    const p = ({ home: rHome, new: rNew, verify: rVerify, check: rCheck, shera: rShera, detail: rDetail, done: rDone, rdHome: rdHome, rdCase: rdCase, stats: rStats, direct: rDirect, settings: rSettings })[view]();
+    if (p && p.catch) p.catch(viewErr);
+    if ((view === 'home' || view === 'rdHome') && ME) $('#app').insertAdjacentHTML('afterbegin', banner());
+  } catch (e) { viewErr(e); }
+}
+function viewErr(e) {
+  console.error(e); setBar('');
+  $('#app').className = '';
+  $('#app').innerHTML = '<div class="card" style="text-align:center;padding:26px 18px"><b style="font-size:16px">हे पान उघडताना अडचण आली</b><br><span class="k">' + esc(String((e && e.message) || e)) + '</span><br><br>' +
+    '<button class="btn" id="vErrR">' + ic('refresh-cw') + ' पुन्हा प्रयत्न</button></div>';
+  $('#vErrR').onclick = () => { if (view !== 'home' && view !== 'rdHome') view = ME.role === 'PP' ? 'home' : 'rdHome'; refreshAll(); render(); };
 }
 $('#back').onclick = () => {
   if (view === 'rdCase') go('rdHome'); else if (view === 'new' || view === 'detail') go('home');
@@ -819,7 +831,7 @@ function rdHome() {
     '<input class="search" id="rq" placeholder="शोध: PS, क्र., नाव, IO…" value="' + esc(rdQ) + '">' +
     '<div class="chips">' + ['पत्र बाकी', 'पत्रे बनविली', 'सर्व प्राप्त'].map(f => '<button class="chip ' + (f === rdF ? 'on' : '') + '" data-f="' + f + '">' + f + '</button>').join('') + '</div>' +
     '<div class="chips">' + pss.map(p => '<button class="chip ' + (p === rdPS ? 'on' : '') + '" data-p="' + esc(p) + '">' + esc(p) + '</button>').join('') + '</div>' +
-    (list.length ? list.map(c => '<div class="card" data-id="' + esc(c.id) + '"><span class="tag t-' + (c.status === 'sub' ? 'draft' : 'letter') + '">' + (c.status === 'sub' ? 'पत्र बाकी' : 'पत्र झाले') + '</span><b>' + esc(c.ps) + ' · ' + esc(crNo(c)) + '</b> <span class="k">' + kindLbl(c) + '</span><br><span class="k">' + esc(c.kalam) + '</span><br><span class="k">IO:</span> ' + esc(c.io) + '<br><span class="pill">' + ic('check', 'sm') + cnt(c).d + '</span> <span class="pill bad">✗ ' + cnt(c).e + '</span> <span class="k">' + esc(c.shera.slice(0, 60)) + '</span></div>').join('') : '<div class="card k" style="text-align:center">या गाळणीत प्रकरणे नाहीत.</div>');
+    (list.length ? list.map(c => '<div class="card" data-id="' + esc(c.id) + '"><span class="tag t-' + (c.status === 'sub' ? 'draft' : 'letter') + '">' + (c.status === 'sub' ? 'पत्र बाकी' : 'पत्र झाले') + '</span><b>' + esc(c.ps) + ' · ' + esc(crNo(c)) + '</b> <span class="k">' + kindLbl(c) + '</span><br><span class="k">' + esc(c.kalam) + '</span><br><span class="k">IO:</span> ' + esc(c.io) + '<br><span class="pill">' + ic('check', 'sm') + cnt(c).d + '</span> <span class="pill bad">✗ ' + cnt(c).e + '</span> <span class="k">' + esc(String(c.shera || '').slice(0, 60)) + '</span></div>').join('') : '<div class="card k" style="text-align:center">या गाळणीत प्रकरणे नाहीत.</div>');
   const pr = list;
   setBar(pr.length ? '<button class="btn sec" id="pa">' + ic('printer') + ' सर्व टिपणी छापा (' + pr.length + ')</button>' : '');
   if (pr.length) $('#pa').onclick = () => openPrint(pr);
