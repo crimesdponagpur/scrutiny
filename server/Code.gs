@@ -8,7 +8,7 @@
  * त्यांचे ID Script Properties मध्ये ठेवले जातात.
  */
 
-const APP_VERSION = '5.1';
+const APP_VERSION = '5.2';
 
 /** पत्राचे प्रकार */
 const KINDS = {
@@ -1550,14 +1550,21 @@ function geminiVision_(system, userText, images, schema, maxTokens) {
   });
   parts.push({ text: userText + '\n\nफक्त एक वैध JSON द्या. सर्व फील्ड असावीत (न सापडल्यास ""). JSON schema:\n' + JSON.stringify(schema) });
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
-  const mk = withSchema => {
-    const gc = { responseMimeType: 'application/json', maxOutputTokens: maxTokens || 8000 };
+  // अचूकतेसाठी: जास्त विचार (thinking high) व फोटो उच्च रिझोल्युशनमध्ये. मॉडेलला न चालल्यास हे पर्याय काढून पुन्हा.
+  const mk = (withSchema, acc) => {
+    const gc = { responseMimeType: 'application/json', maxOutputTokens: Math.max(maxTokens || 8000, 24000) };
     if (withSchema) gc.responseJsonSchema = schema;
+    if (acc) { gc.thinkingConfig = /gemini-[3-9]/.test(model) ? { thinkingLevel: 'high' } : { thinkingBudget: -1 }; gc.mediaResolution = 'MEDIA_RESOLUTION_HIGH'; }
     return { systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: parts }], generationConfig: gc };
   };
   const send = body => UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json', headers: { 'x-goog-api-key': key }, payload: JSON.stringify(body), muteHttpExceptions: true });
-  let res = send(mk(true));
-  if (res.getResponseCode() === 400 && /schema|json/i.test(res.getContentText())) res = send(mk(false));
+  let res;
+  try { res = send(mk(true, true)); } catch (e) {
+    if (!/timeout|timed out/i.test(String(e && e.message || e))) throw e;
+    res = send(mk(true, false)); // वेळ संपल्यास साध्या पद्धतीने पुन्हा
+  }
+  if (res.getResponseCode() === 400 && /thinking|media|resolution|unknown name|invalid/i.test(res.getContentText())) res = send(mk(true, false));
+  if (res.getResponseCode() === 400 && /schema|json/i.test(res.getContentText())) res = send(mk(false, false));
   const code = res.getResponseCode();
   let j;
   try { j = JSON.parse(res.getContentText()); } catch (e) { throw new Error('Gemini कडून अनपेक्षित उत्तर (' + code + ').'); }
@@ -1570,8 +1577,9 @@ function geminiVision_(system, userText, images, schema, maxTokens) {
     throw new Error('Gemini त्रुटी (' + code + '): ' + m);
   }
   const cand = (j.candidates || [])[0];
+  if (cand && cand.finishReason === 'MAX_TOKENS') throw new Error('Gemini चे उत्तर अपूर्ण राहिले. कमी फोटो देऊन पुन्हा प्रयत्न करा.');
   if (!cand) throw new Error('Gemini ने उत्तर दिले नाही' + (j.promptFeedback && j.promptFeedback.blockReason ? ' (' + j.promptFeedback.blockReason + ')' : '') + '. माहिती हाताने भरा.');
-  const txt = ((cand.content && cand.content.parts) || []).map(p => p.text || '').join('').trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+  const txt = ((cand.content && cand.content.parts) || []).filter(p => !p.thought).map(p => p.text || '').join('').trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
   try { return JSON.parse(txt); } catch (e) { throw new Error('Gemini चे उत्तर वाचता आले नाही. पुन्हा प्रयत्न करा.'); }
 }
 
