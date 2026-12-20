@@ -993,7 +993,7 @@ function printLetter() {
 }
 const isMob = () => (window.matchMedia && matchMedia('(pointer:coarse)').matches) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 function printHtml(body, css) {
-  const doc = '<!doctype html><html lang="mr"><head><meta charset="utf-8"><title>Scrutiny</title><link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet"><style>@page{size:A4;margin:0}html,body{margin:0;padding:0;background:#fff}' + css + '</style></head><body>' + body + '<script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script></body></html>';
+  const doc = '<!doctype html><html lang="mr"><head><meta charset="utf-8"><title>Scrutiny</title><link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet"><style>@page{size:A4;margin:0}html,body{margin:0;padding:0;background:#fff}' + css + '</style></head><body>' + body + '</body></html>';
   if (isMob()) { // मोबाईल: नवीन पानात उघडून थेट प्रिंट (iPhone / Android)
     try {
       const w = window.open('', '_blank');
@@ -1574,4 +1574,5 @@ $('#kdG').onclick = kdGlobal; $('#rfs').onclick = refreshAll; kdUI();
 })();
 
 
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script></body></html>
