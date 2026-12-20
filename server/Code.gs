@@ -8,7 +8,7 @@
  * त्यांचे ID Script Properties मध्ये ठेवले जातात.
  */
 
-const APP_VERSION = '5.0';
+const APP_VERSION = '5.1';
 
 /** पत्राचे प्रकार */
 const KINDS = {
@@ -54,7 +54,7 @@ const DEFAULT_SETTINGS = [
   ['SHERA_OPTIONS', 'तपास पूर्ण आहे; दोषारोपपत्र दाखल करण्यास शिफारस.\nवरील त्रुटींची पूर्तता करून दोषारोपपत्र दाखल करण्यास शिफारस.\nवरील त्रुटींची पूर्तता करून मर्ग समरी दाखल होण्यास शिफारस.\nतपास पूर्ण; फायनल समरी दाखल करण्यास शिफारस.', 'शेरा पर्याय (प्रत्येक ओळीत एक) – विधी अधिकारी यातून निवडू शकतात'],
   ['AI_PROVIDER', 'claude', 'फोटो वाचन: claude किंवा gemini'],
   ['GEMINI_MODEL', 'gemini-3.6-flash', 'Gemini मॉडेल (उदा. gemini-3.6-flash; स्वस्त: gemini-3.5-flash-lite)'],
-  ['CLAUDE_EFFORT', 'low', 'Claude effort: low / medium / high (जास्त = अधिक वेळ व खर्च)']
+  ['CLAUDE_EFFORT', 'low', 'Claude effort: low / medium / high (जास्त = अधिक वेळ व खर्च). फोटो वाचनासाठी अचूकतेकरिता नेहमी किमान high वापरले जाते.']
 ];
 
 /** नोंदवही (register) चे कॉलम */
@@ -1458,6 +1458,22 @@ const AD_PS_SCHEMA = {
   }
 };
 
+/** फोटो वाचनात अचूकता महत्त्वाची: सेटिंगमध्ये low/medium असले तरी किमान high वापरतो. */
+function visionEffort_(s) {
+  const e = String((s && s.CLAUDE_EFFORT) || '').trim();
+  return ['xhigh', 'max'].indexOf(e) >= 0 ? e : 'high';
+}
+
+/** हस्तलिखित / छापील मराठी कागद अचूक वाचण्यासाठी सामायिक नियम */
+const READ_RULES =
+  'अचूक वाचनाचे नियम (सर्वात महत्त्वाचे): ' +
+  'अ) नावे, गावे / पत्ते, क्रमांक, दिनांक, वेळ, वय, बक्कल क्र., कलमे अक्षरशः फोटोत आहेत तशीच लिहा; स्पेलिंग "सुधारू" नका, अंदाजाने बदलू नका. ' +
+  'ब) प्रत्येक शब्द काळजीपूर्वक वाचा; एखादा शब्द / अंक स्पष्ट वाचता येत नसेल तर तो अंदाजाने भरू नका, त्या जागी [?] लिहा व remarks मध्ये कोणते अस्पष्ट आहे ते सांगा. ' +
+  'क) दिनांक dd/mm/yyyy; 1/7, 4/9, 3/8, 5/6 असे सारखे दिसणारे अंक दोनदा तपासा; एकाच तारखेचा उल्लेख कागदात अनेक ठिकाणी असल्यास सर्व ठिकाणी जुळतो का ते पाहा. ' +
+  'ड) मजकूर मूळ पत्रातील वाक्यांप्रमाणेच ठेवा; फक्त आवश्यक तेवढेच जोडा / छोटे करा, नवे तथ्य किंवा तर्क घालू नका. ' +
+  'इ) अनेक फोटो असल्यास ते एकाच पत्राची पाने समजा; सर्व पाने वाचूनच भरा. ' +
+  'फ) भरून झाल्यावर प्रत्येक फील्ड पुन्हा फोटोशी तुलना करून तपासा.';
+
 function claudeVision_(system, userText, images, schema, maxTokens) {
   const key = getApiKey_();
   if (!key) throw new Error('NO_KEY');
@@ -1471,12 +1487,18 @@ function claudeVision_(system, userText, images, schema, maxTokens) {
   content.push({ type: 'text', text: userText });
   const body = {
     model: model, max_tokens: maxTokens || 8000, system: system,
-    output_config: { effort: (s.CLAUDE_EFFORT || 'low').trim(), format: { type: 'json_schema', schema: schema } },
+    output_config: { effort: visionEffort_(s), format: { type: 'json_schema', schema: schema } },
     messages: [{ role: 'user', content: content }]
   };
   const headers = { 'x-api-key': key, 'anthropic-version': '2026-10-21' };
   if (/^claude-(opus-5|sonnet-5-5|fable-5)/.test(model)) { body.fallbacks = 'default'; headers['anthropic-beta'] = 'server-side-fallback-2026-07-01'; }
-  const res = UrlFetchApp.fetch(CLAUDE_URL, { method: 'post', contentType: 'application/json', headers: headers, payload: JSON.stringify(body), muteHttpExceptions: true });
+  const send = () => UrlFetchApp.fetch(CLAUDE_URL, { method: 'post', contentType: 'application/json', headers: headers, payload: JSON.stringify(body), muteHttpExceptions: true });
+  let res;
+  try { res = send(); } catch (e) {
+    // जास्त effort मुळे वेळ संपल्यास (timeout) एकदा medium ने पुन्हा प्रयत्न
+    if (!/timeout|timed out|वेळ/i.test(String(e && e.message || e)) || body.output_config.effort === 'medium') throw e;
+    body.output_config.effort = 'medium'; res = send();
+  }
   const code = res.getResponseCode();
   let j;
   try { j = JSON.parse(res.getContentText()); } catch (e) { throw new Error('Claude कडून अनपेक्षित उत्तर (' + code + ').'); }
@@ -1495,19 +1517,21 @@ const DIARY_SYSTEM =
   'तुम्ही महाराष्ट्र पोलीस विधी अधिकारी कार्यालयातील सहाय्यक आहात. दिलेल्या केस डायरीच्या फोटोंमधून (हस्ताक्षर / छापील) ' +
   'माहिती काढून JSON भरा. नियम: 1) मराठी मजकूर Unicode देवनागरीत. 2) फोटोत नसलेली माहिती स्वतः बनवू नका; न सापडलेले रिकामे "" ठेवा व remarks मध्ये सांगा. ' +
   '3) नावे, क्रमांक, दिनांक जशी आहेत तशीच. 4) मर्ग / अकस्मात मृत्यू असेल तर kind = AD, अपराध क्रमांक असेल तर G. ' +
-  '5) desc: डायरीतील घटनेचे 2-4 वाक्यांत औपचारिक वर्णन.';
+  '5) desc: डायरीतील घटनेचे 2-4 वाक्यांत औपचारिक वर्णन.\n' + READ_RULES;
 
 const AD_PS_SYSTEM =
   'तुम्ही उपविभागीय पोलीस अधिकारी कार्यालयातील वाचक शाखेचे सहाय्यक आहात. पोलीस ठाण्याकडून आलेल्या मर्ग (AD) समरी मंजुरी पत्राच्या फोटोंमधून ' +
   'माहिती काढून JSON भरा. नियम: 1) मराठी Unicode देवनागरी; इंग्रजी वैद्यकीय अभिप्राय जसेच्या तसे. 2) पत्रात नसलेले काहीही बनवू नका; न सापडलेले रिकामे ठेवा. ' +
   '3) बयाणे: प्रत्येकाचे नाव लिहू नका, संख्या n मध्ये व एका वाक्यात सारांश sum मध्ये द्या. 4) pancha मध्ये एक-दोन वाक्ये. 5) pm मध्ये PM, CA व Final Cause अभिप्राय. ' +
-  '6) मोबाईल नंबर / वैयक्तिक संपर्क माहिती कुठेही लिहू नका.';
+  '6) मोबाईल नंबर / वैयक्तिक संपर्क माहिती कुठेही लिहू नका. ' +
+  '7) hak, pancha, pm मध्ये पो.स्टे. पत्रातील वाक्ये शक्य तितकी जशीच्या तशी घ्या (फक्त Unicode मध्ये); मृतकाचे नाव, वय, पत्ता, घटनेचे ठिकाण, दिनांक व वेळ अचूक असावेत. ' +
+  '8) डॉक्टरांचे इंग्रजी अभिप्राय (PM / Final Cause / CA) एकही शब्द न बदलता, इंग्रजीतच “ ” मध्ये.\n' + READ_RULES;
 
 function extractDiaryImages_(images) {
-  return aiVision_(DIARY_SYSTEM, 'या केस डायरीच्या फोटोंवरून JSON भरा.', images, DIARY_SCHEMA, 6000);
+  return aiVision_(DIARY_SYSTEM, 'या केस डायरीच्या फोटोंवरून JSON भरा. नावे, क्रमांक व दिनांक अक्षरशः अचूक हवेत.', images, DIARY_SCHEMA, 16000);
 }
 function extractAdPsImages_(images) {
-  return aiVision_(AD_PS_SYSTEM, 'या PS पत्राच्या फोटोंवरून JSON भरा.', images, AD_PS_SCHEMA, 8000);
+  return aiVision_(AD_PS_SYSTEM, 'या PS पत्राच्या फोटोंवरून JSON भरा. नावे, क्रमांक, दिनांक व डॉक्टरांचे अभिप्राय अक्षरशः अचूक हवेत.', images, AD_PS_SCHEMA, 16000);
 }
 
 /* ---------- Gemini (पर्यायी) ---------- */
