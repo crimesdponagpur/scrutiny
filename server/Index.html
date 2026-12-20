@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="mr"><head><base target="_top"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17406b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<title>Scrutiny</title><style>
+:root{--navy:#1f4e79;--green:#1f7a4d;--red:#b3402a;--amber:#d98e04;--bg:#f3f6fa;--ink:#1c2b3a;--mut:#667789;--line:#d5deea}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#dfe6ef;font-family:'Mukta','Noto Sans Devanagari',system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.4}
+.wrap{max-width:430px;margin:0 auto;height:100vh;height:100dvh;overflow:hidden;background:var(--bg);position:relative;display:flex;flex-direction:column;box-shadow:0 0 30px #0002}
+@media(min-width:600px){body{padding:18px 0}.wrap{height:min(860px,calc(100vh - 36px));border-radius:26px;overflow:hidden}}
+.top{background:var(--navy);color:#fff;padding:12px 16px 10px;flex:none}
+.top .row{display:flex;align-items:center;gap:10px}
+.top h1{margin:0;font-size:19px;font-weight:700;flex:1}
+.top small{display:block;opacity:.85;font-size:12.5px}
+.back{background:#ffffff26;border:0;color:#fff;border-radius:10px;width:36px;height:36px;font-size:20px}
+.nav{flex:none;display:flex;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));position:relative;z-index:5}
+.nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;color:#7d8da0;font:600 11.5px inherit;font-family:inherit;padding:4px 0;position:relative}
+.nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav button.on{color:var(--navy)}
+.nav button.on::before{content:"";position:absolute;top:-7px;left:25%;right:25%;height:3px;border-radius:0 0 3px 3px;background:var(--navy)}
+.nav button[disabled]{opacity:.5}
+main{flex:1;overflow-y:auto;padding:12px 12px 84px}
+.bar{position:absolute;left:0;right:0;bottom:62px;background:#fff;padding:10px 12px;box-shadow:0 -2px 8px #0002;display:flex;gap:8px}
+.btn{flex:1;border:0;border-radius:14px;background:var(--green);color:#fff;font:700 17px inherit;font-family:inherit;padding:14px 10px;text-align:center}
+.btn.sec{background:#fff;color:var(--navy);border:2px solid var(--navy);font-size:15px;padding:11px 10px}
+.btn.sm{flex:none;padding:8px 14px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45}
+.stats{display:flex;gap:8px;margin:12px 0}
+.st{flex:1;background:#fff;border-radius:12px;padding:8px 4px;text-align:center;box-shadow:0 1px 3px #0002}
+.st b{display:block;font-size:22px;color:var(--navy)}.st span{font-size:12px;color:var(--mut)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}
+.chip{flex:none;padding:5px 12px;border-radius:16px;background:#dde6f0;font-size:13px;border:0;font-family:inherit;color:var(--ink)}
+.chip.on{background:var(--navy);color:#fff}
+.search{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;margin-bottom:8px;background:#fff}
+.card{background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:8px;box-shadow:0 1px 3px #0002;font-size:14px}
+.card b{font-size:15px}.card .k{color:var(--mut);font-size:12.5px}
+.tag{float:right;font-size:11.5px;padding:2px 9px;border-radius:10px;color:#fff}
+.t-draft{background:var(--amber)}.t-sub{background:#2a6fb0}.t-letter{background:var(--green)}
+.lab{font-size:12px;color:var(--mut);margin:9px 0 2px}
+.in{width:100%;border:1px solid #c5d1df;border-radius:10px;padding:9px 10px;font:inherit;font-size:15px;background:#fff}
+.in.ok{background:#eaf6ee;border-color:#9fd2b2}
+textarea.in{min-height:72px;resize:vertical}
+.seg{display:flex;gap:6px;margin:6px 0}.seg button{flex:1;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px;padding:8px;font:600 14px inherit;font-family:inherit}.seg button.on{background:var(--navy);color:#fff}
+.it{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:10px;margin-bottom:7px;box-shadow:0 1px 3px #0002;font-size:14.5px;cursor:pointer;user-select:none}
+.tk{min-width:32px;height:32px;border-radius:9px;border:2px solid #b8c4d2;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:17px}
+.tk.y{background:var(--green);border-color:var(--green)}.tk.n{background:var(--red);border-color:var(--red)}
+.prog{height:8px;background:#dde6f0;border-radius:4px;margin:2px 0 4px}.prog i{display:block;height:100%;background:var(--green);border-radius:4px;transition:width .2s}
+.note{background:#fff8e1;border:1px solid #f0d98a;border-radius:10px;padding:8px 10px;font-size:12.5px;margin:8px 0}
+.thumb{width:100%;max-height:200px;object-fit:contain;border-radius:10px;background:#000;margin:8px 0}
+.spin{text-align:center;padding:24px;color:var(--navy);font-weight:600}
+.link{color:var(--navy);font-weight:700;text-align:center;padding:10px;cursor:pointer}
+.ov .bar{bottom:0}.ov{position:absolute;inset:0;background:#fff;z-index:20;display:flex;flex-direction:column}
+.ovb{flex:1;overflow:auto;background:#cfd6df;padding:10px 6px 20px}
+.sheetbox{margin:0 auto 12px;background:#fff;box-shadow:0 2px 8px #0003}
+.dlg{position:absolute;inset:0;background:#0007;z-index:30;display:flex;align-items:flex-end}
+.dlg>div{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:14px}
+/* टिपणी sheet */
+.sh{width:794px;min-height:1123px;height:auto;padding:46px 53px;font-family:'Mukta','Noto Sans Devanagari',sans-serif;color:#000;font-size:16px;line-height:1.5;position:relative;background:#fff}
+.sh .t1{text-align:center;font-weight:700;font-size:22px;text-decoration:underline}
+.sh .t2{text-align:center;font-weight:700;font-size:19px;margin-bottom:14px}
+.sh .r b.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.sh .r3{display:flex;gap:18px}.sh .r3 .r{min-width:0}.sh .r3 .r:nth-child(1){flex:1.1}.sh .r3 .r:nth-child(2){flex:.9}.sh .r3 .r:nth-child(3){flex:2}.sh .r3 .r .l{width:auto;padding-right:4px}.sh .r{display:flex;gap:6px;margin:3px 0;font-size:15.5px}.sh .r .l{white-space:nowrap;width:168px;flex:none}.sh .r .l::after{content:' :';float:right;margin-right:6px}.sh .r b{font-weight:600;border-bottom:1px dotted #555;flex:1;padding:0 4px}
+.sh table{border-collapse:collapse;width:100%;margin-top:10px}
+.sh th,.sh td{border:1px solid #000;padding:7px 9px;vertical-align:top}
+.sh th{font-weight:600;text-align:center;font-size:15px}
+.sh td{height:640px;font-size:15.5px}
+.sh td ol{margin:0;padding-left:20px}.sh td h4{margin:0 0 2px;text-decoration:underline;font-size:15.5px}
+.sh .dv{margin-top:14px;border-top:1px dashed #666;padding-top:6px}
+.sh .sg{margin-top:8px;font-size:14.5px}
+.sh thead{display:table-header-group}.sh tfoot{display:table-footer-group}.sh td.tfc{height:0;padding:0;border-width:1px 0 0;line-height:0;font-size:0}.sh tr{break-inside:auto}.sh .ft{margin-top:14px;font-size:12px;color:#666;display:flex;justify-content:space-between}
+.lt{width:794px;min-height:1123px;padding:76px 76px 76px 95px;background:#fff;font-family:'Mukta','Noto Sans Devanagari',sans-serif;font-size:16px;line-height:1.5;color:#000;position:relative}
+.lt[contenteditable=true]{outline:2px dashed #2a6fb0;outline-offset:-6px}
+.lt .rb{margin-left:50%;font-weight:700;line-height:1.45}.lt .rb.last{margin-bottom:26px}
+.lt .to{font-weight:700;margin-bottom:6px}.lt .to div{padding-left:26px}.lt .to .h{padding-left:0}
+.lt .sb{display:flex;gap:10px;font-weight:700;margin:14px 0 18px}.lt .sb .sl{flex:none;width:64px}.lt .sb .stx{flex:1}
+.lt .bd{text-align:justify;text-indent:46px;margin:0 0 9px;line-height:1.75}.lt .md{margin:0 0 4px}
+.lt .li{display:flex;gap:6px;margin:0 0 3px 46px;text-align:justify;line-height:1.65}.lt .li .n{flex:none;width:26px}.lt .li .t{flex:1}
+.lt .en{margin:12px 0 0}.lt .sg{margin:40px 0 0 50%;font-weight:700;text-align:center;line-height:1.5}
+.lt .mf{margin-top:34px;font-weight:700}.lt .mf2{margin-top:30px;font-weight:700}.lt .mf2 div{padding-left:26px}.lt .mf2 .h{padding-left:0}
+.pl{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.pl .row{display:flex;gap:8px}.pl .ph{flex:1;border:2px dashed #9db3cc;border-radius:10px;text-align:center;padding:12px 4px;font-size:13px;color:var(--navy);font-weight:600;background:#f7fafd}
+.rtag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:9px;background:#e6edf5;color:var(--navy);margin-right:4px}
+.sw{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);margin-left:auto;white-space:nowrap}
+.sw input{width:20px;height:20px}
+.toast{position:absolute;left:12px;right:12px;bottom:140px;background:#1c2b3a;color:#fff;padding:10px 14px;border-radius:12px;z-index:40;font-size:14px;text-align:center}
+.grp{font-size:12.5px;font-weight:700;color:var(--navy);margin:12px 0 6px}
+
+/* ===== अंतिम डिझाइन ===== */
+:root{--navy:#17406b;--green:#1d7a4a;--bg:#f4f6f9;--line:#e1e7ef;--mut:#6b7b8c}
+body{background:#e4e9f0}
+.top{background:#fff;color:var(--navy);padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+.top h1{font-size:20px;letter-spacing:-.2px}.top small{opacity:1;color:var(--mut)}
+.back{background:#eef2f7;color:var(--navy);border-radius:12px}
+.nav{border-top:1px solid var(--line);box-shadow:0 -4px 14px #1c2b3a0d;padding-top:8px}
+.nav button{font-weight:600;font-size:11px;color:#8794a3}
+.nav button.on{color:var(--navy)}
+.nav button.on::before{top:-9px;height:3px;left:30%;right:30%;border-radius:0 0 4px 4px}
+.nav svg{width:24px;height:24px;stroke-width:1.7}
+.card,.st,.it{box-shadow:0 1px 2px #1c2b3a10,0 4px 12px #1c2b3a08;border:1px solid #edf1f6;border-radius:14px}
+.card{padding:12px 14px}
+.btn{border-radius:14px;box-shadow:0 2px 6px #1d7a4a40;letter-spacing:.1px}
+.btn.sec{box-shadow:none;border:1.5px solid #bcc9d9;color:var(--navy)}
+.chip{background:#e9eef5;color:#3d4f63;padding:6px 14px}.chip.on{background:var(--navy)}
+.search,.in{border:1.5px solid #dbe3ee;border-radius:12px}
+.in:focus,.search:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 3px #17406b1a}
+.grp{text-transform:none;letter-spacing:.2px;color:#51657a}
+.tag{font-weight:600}
+.bar{box-shadow:0 -4px 14px #1c2b3a12}
+.sg2{background:#fff;border-radius:14px;border:1px solid #edf1f6;box-shadow:0 1px 2px #1c2b3a10;margin-bottom:10px;overflow:hidden}
+.shd{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer}
+.shd b{display:block;font-size:15.5px}.shd small{color:var(--mut);font-size:12.5px}
+.shd .ic{width:38px;height:38px;border-radius:11px;background:#eef3f9;display:flex;align-items:center;justify-content:center;font-size:19px}
+.shd .ch{color:#9aa8b8;font-size:22px;transition:transform .2s}.sg2.open .ch{transform:rotate(90deg)}
+.sb2{padding:2px 14px 14px;border-top:1px solid #f0f3f8}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f0f3f8;font-size:14.5px}
+.stp{display:flex;align-items:center;gap:10px}.stp button,.x{width:32px;height:32px;border-radius:10px;border:1.5px solid #cdd8e5;background:#fff;color:var(--navy);font-size:18px;font-family:inherit}.stp b{min-width:30px;text-align:center}
+.x{color:#b3402a;font-size:14px}
+.tg{position:relative;width:46px;height:26px;flex:none}.tg input{opacity:0;width:0;height:0}.tg i{position:absolute;inset:0;background:#cdd6e1;border-radius:13px;transition:.2s}.tg i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.tg input:checked+i{background:var(--green)}.tg input:checked+i::after{left:23px}
+
+/* ===== डेस्कटॉप दृश्य ===== */
+@media(min-width:1000px){
+ body{padding:0}
+ .wrap{max-width:none;width:100%;height:100vh;border-radius:0;box-shadow:none;display:grid;grid-template-columns:230px 1fr;grid-template-rows:auto 1fr;grid-template-areas:"nav top" "nav main"}
+ .top{grid-area:top;padding:18px 36px 14px}.top h1{font-size:23px}
+ main{grid-area:main;padding:20px 36px 90px}
+ #app{width:100%}
+ #app>*{max-width:760px;margin-left:auto;margin-right:auto}
+ #app.lst>*{max-width:1040px}
+ #app.lst{width:100%;grid-auto-rows:max-content;display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-content:start;max-width:1100px;margin:0 auto}
+ #app.lst>*{grid-column:1/-1;width:100%}
+ #app.lst>.card[data-id]{grid-column:auto}
+ .nav{grid-area:nav;flex-direction:column;justify-content:flex-start;gap:4px;padding:22px 12px;border-top:0;border-right:1px solid var(--line);background:#fff;box-shadow:none}
+ .nav::before{content:"Scrutiny";display:block;font-weight:700;font-size:22px;color:var(--navy);padding:0 10px 4px}
+ .nav::after{content:"उपविभागीय पोलीस अधिकारी कार्यालय";display:block;font-size:12px;color:var(--mut);padding:0 10px 18px;order:-1}
+ .nav::before{order:-2}
+ .nav button{flex:none;flex-direction:row;gap:12px;font-size:15px;padding:12px 14px;border-radius:12px;justify-content:flex-start;color:#51657a}
+ .nav button:hover{background:#f1f5fa}
+ .nav button.on{background:#e8f0f9;color:var(--navy)}
+ .nav button.on::before{display:none}
+ .nav svg{width:22px;height:22px}
+ .bar{left:230px;bottom:0;padding:12px 36px;justify-content:center}
+ .bar .btn{max-width:420px}
+ .ov{left:0}.ov .bar{left:0}
+ .ovb{padding:24px}
+ .toast{left:calc(50% + 115px)}
+}
+
+/* ===== लॉगिन + डेस्कटॉप सजावट ===== */
+.usr{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--navy);color:#fff;font:700 15px inherit;font-family:inherit}
+.umenu{position:absolute;right:12px;top:58px;z-index:40;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px #1c2b3a26;padding:12px;flex-direction:column;gap:4px;min-width:190px}
+.umenu small{color:var(--mut)}.umenu button{margin-top:8px;border:1.5px solid #cdd8e5;background:#fff;border-radius:10px;padding:8px;font:600 14px inherit;font-family:inherit;color:#b3402a}
+#lg{position:absolute;inset:0;z-index:60;background:linear-gradient(160deg,#0f2f52,#1c4f80);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.lgc{background:#fff;border-radius:20px;padding:26px 22px;width:100%;max-width:380px;box-shadow:0 20px 50px #0006;text-align:center}
+.lgc .lab,.lgc .in{text-align:left}.lgc h2{margin:10px 0 2px;color:var(--navy);font-size:26px}.lgc p{margin:0 0 14px;color:var(--mut);font-size:13px}
+.lgl{width:58px;height:58px;border-radius:16px;background:var(--navy);margin:0 auto;display:flex;align-items:center;justify-content:center}
+.lgl svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:1000px){
+ .nav{background:linear-gradient(180deg,#0f2f52,#17406b);border-right:0}
+ .nav::before{color:#fff;font-size:24px;padding:4px 12px 2px}
+ .nav::after{color:#9fb6d0;padding:0 12px 24px}
+ .nav button{color:#b5c7dc}.nav button:hover{background:#ffffff14}
+ .nav button.on{background:#ffffff26;color:#fff}
+ .top{display:flex;align-items:center;background:#fff;border-bottom:1px solid var(--line)}.top .row{width:100%}
+ .top h1{font-size:24px}
+ main{background:var(--bg)}
+ .stats .st{display:flex;flex-direction:column;align-items:center;padding:16px 8px;border-top:3px solid var(--navy)}
+ .stats .st:nth-child(2){border-top-color:var(--green)}.stats .st:nth-child(3){border-top-color:var(--amber)}
+ .stats .st b{font-size:30px}
+ .card{padding:16px 18px;transition:box-shadow .15s,transform .15s}
+ .card[data-id]{cursor:pointer}.card[data-id]:hover{box-shadow:0 8px 24px #1c2b3a1c;transform:translateY(-2px)}
+ .it:hover{background:#f7fafd}
+ .umenu{top:66px;right:36px}
+ #lg .lgc{max-width:420px;padding:34px 30px}
+}
+
+.stt{border-collapse:collapse;width:100%;font-size:13px;min-width:360px}.stt th,.stt td{padding:8px 6px;text-align:center;border-bottom:1px solid #edf1f6}.stt th{color:var(--mut);font-weight:600;font-size:12px}.stt td:first-child,.stt th:first-child{text-align:left;padding-left:12px}.stt .tot td{font-weight:700;background:#f4f7fb;border-bottom:0}
+.stats{flex-wrap:wrap}
+
+/* ===== स्वागत + ॲनिमेशन ===== */
+.bn{flex:none;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#0f2f52 0%,#1d5a94 100%);color:#fff;border-radius:18px;padding:18px 18px;margin-bottom:12px;box-shadow:0 8px 22px #17406b40;position:relative;overflow:hidden}
+.bn::after{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;background:#ffffff12}
+.bt{flex:1;position:relative;z-index:1}.bt small{opacity:.8;font-size:12.5px}.bt h2{margin:2px 0 4px;font-size:22px;letter-spacing:-.2px}
+.bg{display:inline-block;background:#ffffff26;border-radius:12px;padding:2px 11px;font-size:12.5px;font-weight:600;margin-bottom:6px}
+.bt p{margin:2px 0 0;font-size:14px;opacity:.95}
+.bi{position:relative;z-index:1;flex:none;width:52px;height:52px;border-radius:50%;background:#ffffff26;border:2px solid #ffffff55;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#app>*{animation:up .32s ease both}
+#app>*:nth-child(2){animation-delay:.04s}#app>*:nth-child(3){animation-delay:.08s}#app>*:nth-child(4){animation-delay:.12s}#app>*:nth-child(5){animation-delay:.16s}#app>*:nth-child(n+6){animation-delay:.2s}
+.nav button{transition:color .2s,background .2s,transform .15s}.nav button:active{transform:scale(.93)}
+.nav button svg{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.nav button.on svg{transform:translateY(-2px) scale(1.12)}
+@media(max-width:999px){.nav button.on span{font-weight:700}.nav button.on::after{content:"";position:absolute;top:2px;width:46px;height:30px;border-radius:15px;background:#17406b14;z-index:-1}}
+@media(min-width:1000px){.bn{padding:24px 28px}.bt h2{font-size:28px}.bi{width:64px;height:64px;font-size:22px}.nav button{transition:all .2s}.nav button:hover{transform:translateX(3px)}}
+
+/* ===== परिष्कार ===== */
+.bn{padding:12px 16px;border-radius:16px;margin-bottom:10px}.bn::after{width:110px;height:110px;top:-50px}
+.bt small{font-size:12px}.bt h2{font-size:18px;margin:1px 0 2px}.bt p{font-size:13px;margin:0}
+.btn.big{display:flex;align-items:center;gap:14px;width:100%;flex:none;text-align:left;padding:14px 16px;background:linear-gradient(135deg,#1d7a4a,#16a063);box-shadow:0 8px 20px #1d7a4a55}
+.btn.big .bic{width:48px;height:48px;border-radius:14px;background:#ffffff2b;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.btn.big .btx{flex:1}.btn.big b{display:block;font-size:21px;letter-spacing:.2px}.btn.big small{opacity:.9;font-size:12.5px;font-weight:500}
+.btn.big .bar2{font-size:30px;opacity:.8;line-height:1}
+.pg{background:#fff;border:1px solid #edf1f6;border-radius:14px;padding:10px 14px;margin:12px 0 0;box-shadow:0 1px 2px #1c2b3a10}
+.pgh{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:4px}.pgh b{color:var(--ink)}
+@media(min-width:1000px){.bn{padding:16px 24px}.bt h2{font-size:22px}.btn.big{max-width:620px}}
+
+/* ===== v5.0 जोड ===== */
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.big{display:flex}.btn.big .bic .ic{width:26px;height:26px}.btn.big .bar2 .ic{width:26px;height:26px}
+.nav button .ic{width:24px;height:24px}
+.back .ic{width:20px;height:20px}
+.toast.bad{background:#b3402a}
+.busy{position:absolute;inset:0;background:#0f2f5266;z-index:90;display:none;align-items:center;justify-content:center;backdrop-filter:blur(2px)}
+.busy.on{display:flex}.busy .bx{background:#fff;border-radius:16px;padding:22px 26px;text-align:center;box-shadow:0 12px 40px #0004;min-width:200px}
+.busy .sp{width:34px;height:34px;border:4px solid #dbe4ef;border-top-color:var(--navy);border-radius:50%;margin:0 auto 10px;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.ov.mod{background:#0f2f5266;z-index:70;align-items:center;justify-content:center;padding:16px}
+.mbx{background:#fff;border-radius:18px;padding:18px;width:100%;max-width:440px;max-height:92%;overflow:auto;box-shadow:0 20px 50px #0005}
+.mbx.wide{max-width:560px;display:flex;flex-direction:column}.mscroll{overflow:auto;flex:1;padding-right:2px}
+.mbx h3{margin:0 0 6px;color:var(--navy);font-size:19px;display:flex;align-items:center;gap:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.thr{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.th{position:relative;width:84px;height:84px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}.th img{width:100%;height:100%;object-fit:cover}
+.th button{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:#0009;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}.th button .ic{width:14px;height:14px}
+.ph{display:flex;align-items:center;justify-content:center;gap:8px;border:2px dashed #9db3cc;border-radius:14px;padding:16px 8px;font-size:15px;color:var(--navy);font-weight:600;background:#f7fafd;cursor:pointer}
+.ph:hover{background:#eef5fc}.ph .ic{width:22px;height:22px}
+.wrapc{flex-wrap:wrap}.chip.sg{border:1.5px dotted var(--navy)}
+.hgrp{margin-bottom:12px}.hh{display:flex;align-items:center;justify-content:space-between;margin:12px 0 4px}.hh b{color:var(--navy)}
+.gname{font-size:12px;color:var(--mut);margin:8px 2px 4px;font-weight:600}
+.badge{display:inline-block;font-size:11px;background:#e9eef5;color:#3d4f63;border-radius:8px;padding:1px 7px;font-weight:600}
+.mand{color:var(--red);font-weight:700}
+.pill{display:inline-block;font-size:12px;background:#e3f3ea;color:var(--green);border-radius:9px;padding:1px 8px;font-weight:600}.pill.bad{background:#fbe9e5;color:var(--red)}
+.pill .ic.sm{width:12px;height:12px;vertical-align:-.1em}
+.errs{margin:6px 0 0;padding-left:20px;font-size:14px}.errs li{margin-bottom:3px}
+.lnk{color:var(--navy);font-weight:700;text-decoration:underline;cursor:pointer}
+.lnk2{color:var(--ink);text-decoration:none;gap:10px;justify-content:flex-start}.lnk2 .ic{color:var(--navy)}
+.chk{display:flex;gap:8px;align-items:center;margin:10px 0 0;font-size:14px}.chk input{width:20px;height:20px}
+.card.okc{background:#eef8f2;border-color:#bfe3cc}.card.okc .ic{color:var(--green)}
+.icx{width:38px;height:38px;border-radius:11px;background:#eef3f9;display:flex;align-items:center;justify-content:center;color:var(--navy)}.icx .ic{width:20px;height:20px}
+.shd .ch .ic{width:20px;height:20px}
+.donebox{text-align:center;padding:30px 10px 14px}.donebox h2{margin:10px 0 2px;color:var(--navy)}.donebox p{margin:2px 0}
+.ckc{width:84px;height:84px;border-radius:50%;background:var(--green);color:#fff;margin:0 auto;display:flex;align-items:center;justify-content:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;box-shadow:0 10px 26px #1d7a4a55}
+.ckc .ic{width:46px;height:46px;stroke-width:2.6;stroke-dasharray:30;stroke-dashoffset:30;animation:dr .5s .3s ease forwards}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}@keyframes dr{to{stroke-dashoffset:0}}
+.k{color:var(--mut)}
+select.in{appearance:auto}
+.umenu button{display:flex;align-items:center;gap:8px;justify-content:center}.umenu button.out{color:#b3402a}.umenu button:not(.out){color:var(--navy)}
+.lgl .ic{width:32px;height:32px;stroke:#fff}
+/* पत्र पूर्वावलोकन */
+.pvWrap{position:absolute;inset:0;z-index:60;background:#cfd6df;display:none;flex-direction:column}.pvWrap.on{display:flex}
+.pvBar{background:#fff;border-bottom:1px solid var(--line);padding:8px 12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pvBar b{flex:1;min-width:110px;font-size:16px;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvBar .btn{padding:8px 12px;font-size:13.5px;border-radius:10px;flex:none;box-shadow:none}
+.pvPg{font-size:12px;color:var(--green);font-weight:600}.pvPg.warn{color:#b3402a}
+.kdBtn{border:1.5px solid #cdd8e5;background:#fff;border-radius:10px;padding:8px 12px;font:600 13.5px inherit;font-family:inherit;color:var(--navy);display:inline-flex;gap:6px;align-items:center}.kdBtn.on{background:#e6f2ea;border-color:var(--green);color:var(--green)}
+.pvHint,.kdn{display:none;background:#fff8e1;border-bottom:1px solid #f0d98a;padding:7px 12px;font-size:12.5px}.pvHint.on{display:block}
+.pvScroll{flex:1;overflow:auto;padding:12px 6px 24px}
+#pvSheet{width:794px;min-height:1123px;background:#fff;margin:0 auto;box-shadow:0 2px 10px #0004;box-sizing:border-box;transform-origin:top left;outline:none;color:#000;font-size:12pt}
+#pvSheet p{margin:0;white-space:pre-wrap;word-wrap:break-word}#pvSheet.edit{outline:2px dashed var(--green)}
+.nav button{position:relative}
+@media(min-width:1000px){.pvWrap{left:0}.ov.mod{left:0}.busy{left:0}.th{width:96px;height:96px}}
+
+/* ===== ओळख (brand) ===== */
+:root{--saf:#f4a300}
+.lgl{width:76px;height:76px;background:none;border-radius:0;animation:flt 4s ease-in-out infinite}
+.lgl .logo{width:76px;height:76px;filter:drop-shadow(0 6px 10px #0f2f5240)}
+@keyframes flt{50%{transform:translateY(-5px)}}
+.lgc{border-top:4px solid var(--saf)}
+#lg{background:radial-gradient(circle at 20% 15%,#2a6aa8 0,transparent 45%),radial-gradient(circle at 85% 90%,#f4a30030 0,transparent 40%),linear-gradient(160deg,#0b2543,#17406b)}
+.bn{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.2'%3E%3Ccircle cx='60' cy='60' r='34'/%3E%3Ccircle cx='60' cy='60' r='5'/%3E%3Cpath d='M60 26v68M26 60h68M36 36l48 48M84 36 36 84'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#0f2f52 0%,#1d5a94 100%);background-size:120px 120px,auto}
+.bn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--saf)}
+.nav button.on::after{background:#f4a30026!important}
+@media(min-width:1000px){.nav button.on{box-shadow:inset 4px 0 0 var(--saf)}}
+.top h1{position:relative}.top h1::after{content:"";display:block;width:26px;height:3px;border-radius:2px;background:var(--saf);margin-top:3px}
+/* रिकामे पान */
+.emp{text-align:center;padding:26px 16px;color:var(--mut)}
+.emp svg{width:120px;height:90px;margin-bottom:6px}
+.emp b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+/* हालचाल */
+.card[data-id]{animation:rise .4s both}
+.card[data-id]:nth-child(2){animation-delay:.04s}.card[data-id]:nth-child(3){animation-delay:.08s}.card[data-id]:nth-child(4){animation-delay:.12s}.card[data-id]:nth-child(5){animation-delay:.16s}.card[data-id]:nth-child(n+6){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.btn,.chip,.nav button,.card[data-id]{transition:transform .12s,box-shadow .2s,background .2s}
+.btn:active,.chip:active,.card[data-id]:active{transform:scale(.97)}
+.card[data-id]:hover{box-shadow:0 8px 20px #17406b1f;transform:translateY(-2px)}
+.btn.big svg,#bPhoto svg{animation:pls 2.6s ease-in-out infinite}
+@keyframes pls{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.ckc{position:relative}.ckc::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #1d7a4a55;animation:rng 1.6s ease-out infinite}
+@keyframes rng{from{transform:scale(.8);opacity:1}to{transform:scale(1.35);opacity:0}}
+.ckc svg path,.ckc svg polyline{stroke-dasharray:40;stroke-dashoffset:40;animation:drw .6s .15s forwards}
+@keyframes drw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.tbi{flex:none;width:38px;height:38px;margin-right:8px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy);font:700 17px inherit;font-family:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.tbi .ic{width:19px;height:19px}.tbi.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tbi.spin .ic{animation:spn .8s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
+
+/* ===== लोगो ॲनिमेशन + स्प्लॅश ===== */
+.lsd,.lpl{stroke-dasharray:1;stroke-dashoffset:1;animation:drw2 1.1s ease forwards}
+.lpl{animation-delay:.5s}
+.lsf{opacity:0;animation:fin .6s .35s ease forwards}
+.lgd{opacity:0;animation:fin .4s 1s ease forwards}
+.bal{transform-box:view-box;transform-origin:32px 15px;animation:tip 5s 1.4s ease-in-out infinite}
+.bal path:first-child{stroke-dasharray:1;stroke-dashoffset:1;animation:drw2 .6s .9s ease forwards}
+@keyframes drw2{to{stroke-dashoffset:0}}@keyframes fin{to{opacity:1}}
+@keyframes tip{0%,100%{transform:rotate(0)}25%{transform:rotate(4deg)}75%{transform:rotate(-4deg)}}
+.lmr{text-align:center;color:var(--saf);font-weight:700;font-size:15px;letter-spacing:1px;margin:-6px 0 6px}
+#spl{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 38%,#1d5a94,#0b2540 70%);display:flex;align-items:center;justify-content:center;transition:opacity .5s,transform .5s}
+#spl.out{opacity:0;transform:scale(1.06);pointer-events:none}
+#spl .sb{text-align:center;color:#fff}
+#spl .slogo{width:110px;height:110px;filter:drop-shadow(0 10px 22px #0008)}
+#spl .sn{font-size:34px;font-weight:700;letter-spacing:3px;margin-top:14px}
+#spl .sn span{display:inline-block;opacity:0;transform:translateY(14px);animation:rise .5s ease forwards}
+#spl .sn span:nth-child(1){animation-delay:.9s}#spl .sn span:nth-child(2){animation-delay:.97s}#spl .sn span:nth-child(3){animation-delay:1.04s}#spl .sn span:nth-child(4){animation-delay:1.11s}#spl .sn span:nth-child(5){animation-delay:1.18s}#spl .sn span:nth-child(6){animation-delay:1.25s}#spl .sn span:nth-child(7){animation-delay:1.32s}#spl .sn span:nth-child(8){animation-delay:1.39s}
+#spl .ss{margin-top:6px;font-size:14px;color:#f4c35c;opacity:0;animation:fin .6s 1.5s forwards}
+#spl .sbar{width:140px;height:3px;background:#ffffff26;border-radius:3px;margin:18px auto 0;overflow:hidden}
+#spl .sbar i{display:block;height:100%;width:40%;background:var(--saf);border-radius:3px;animation:slide 1s linear infinite}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(350%)}}
+@media(prefers-reduced-motion:reduce){#spl *,.lsd,.lpl,.bal{animation-duration:.01s!important;animation-delay:0s!important}}
+</style></head><body>
+<div class="wrap" id="wrap">
+<div id="spl"><div class="sb"><svg class="slogo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="Gslogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d5a94"/><stop offset="1" stop-color="#0f2f52"/></linearGradient></defs><path class="lsf" d="M32 3 56 12v18c0 15-10 26-24 31C18 56 8 45 8 30V12z" fill="url(#Gslogo)"/><path class="lsd" pathLength="1" d="M32 3 56 12v18c0 15-10 26-24 31C18 56 8 45 8 30V12z" fill="none" stroke="#f4a300" stroke-width="2.2"/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="lpl" pathLength="1" d="M32 15v30M22 47h20"/><g class="bal"><path pathLength="1" d="M17 22h30"/><path d="M17 22l-5 11a6 6 0 0 0 10 0zM47 22l-5 11a6 6 0 0 0 10 0z" stroke-width="2"/></g></g><circle class="lgd" cx="32" cy="15" r="2.6" fill="#f4a300"/></svg><div class="sn"><span>S</span><span>c</span><span>r</span><span>u</span><span>t</span><span>i</span><span>n</span><span>y</span></div><div class="ss">केस डायरी तपासणी · पत्र निर्मिती</div><div class="sbar"><i></i></div></div></div><script>setTimeout(function(){var s=document.getElementById("spl");if(s){s.classList.add("out");setTimeout(function(){s.remove()},500)}},1900)</script>
+  <div class="top"><div class="row"><button class="back" id="back" style="display:none" aria-label="मागे"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg></button><div style="flex:1"><h1 id="ttl">Scrutiny</h1><small id="sub"></small></div><button class="tbi" id="kdG" aria-label="Kruti Dev टायपिंग" title="Kruti Dev टायपिंग">अ</button><button class="tbi" id="rfs" aria-label="रीफ्रेश" title="रीफ्रेश"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></svg></button><button class="usr" id="usr"></button></div></div>
+  <div class="umenu" id="um" style="display:none"></div>
+  <main id="app"></main>
+  <div class="bar" id="bar" style="display:none"></div>
+  <nav class="nav" id="nav">
+    <button id="nPP"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></svg><span>तपासणी</span></button>
+    <button id="nRD"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z" /></svg><span>पत्र बनवणे</span></button>
+    <button id="nSS"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></svg><span>आकडेवारी</span></button>
+    <button id="nAD"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg><span>थेट पत्र</span></button>
+    <button id="nST"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></svg><span>सेटिंग</span></button>
+  </nav>
+  <div class="pvWrap" id="pv">
+    <div class="pvBar"><b id="pvTitle">पत्र</b><span class="pvPg" id="pvPages"></span>
+      <button class="btn sec" onclick="printLetter()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></svg> प्रिंट</button>
+      <button class="btn sec" id="pvEditBtn" onclick="toggleEdit()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></svg> बदल करा</button>
+      <button class="kdBtn" id="pvKd" onclick="toggleKD()" style="display:none"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h.01" /> <path d="M12 12h.01" /> <path d="M14 8h.01" /> <path d="M16 12h.01" /> <path d="M18 8h.01" /> <path d="M6 8h.01" /> <path d="M7 16h10" /> <path d="M8 12h.01" /> <rect width="20" height="16" x="2" y="4" rx="2" /></svg> KD: बंद</button>
+      <button class="btn" id="pvSave" style="display:none" onclick="saveEdit()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg> जतन</button>
+      <a class="btn sec" id="pvWord" target="_blank"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg> Word</a><a class="btn sec" id="pvPdf" target="_blank"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg> PDF</a>
+      <button class="btn sec" onclick="closePv()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div>
+    <div class="pvHint" id="pvHint">पत्रावर कुठेही क्लिक करून थेट बदल करा. झाल्यावर <b>जतन</b> दाबा – Word व PDF आपोआप अद्ययावत होतील.</div>
+    <div class="kdn" id="kdn" style="display:none">Kruti Dev टायपिंग चालू आहे. कीबोर्डवर Kruti Dev प्रमाणे टाइप करा (उदा. <b>fnukad</b> → दिनांक).</div>
+    <div class="pvScroll" id="pvScroll"><div id="pvSheet"></div></div>
+  </div>
+  <div id="lg"><div class="lgc"><div class="lgl"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="Glogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d5a94"/><stop offset="1" stop-color="#0f2f52"/></linearGradient></defs><path class="lsf" d="M32 3 56 12v18c0 15-10 26-24 31C18 56 8 45 8 30V12z" fill="url(#Glogo)"/><path class="lsd" pathLength="1" d="M32 3 56 12v18c0 15-10 26-24 31C18 56 8 45 8 30V12z" fill="none" stroke="#f4a300" stroke-width="2.2"/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="lpl" pathLength="1" d="M32 15v30M22 47h20"/><g class="bal"><path pathLength="1" d="M17 22h30"/><path d="M17 22l-5 11a6 6 0 0 0 10 0zM47 22l-5 11a6 6 0 0 0 10 0z" stroke-width="2"/></g></g><circle class="lgd" cx="32" cy="15" r="2.6" fill="#f4a300"/></svg></div>
+    <h2>Scrutiny</h2><div class="lmr">स्क्रुटिनी</div><p>उपविभागीय पोलीस अधिकारी कार्यालय, नागपूर विभाग</p>
+    <div class="lab">वापरकर्ता ID</div><input class="in" id="lu" data-nokd autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="उदा. pp">
+    <div class="lab">पासवर्ड</div><input class="in" id="lp" data-nokd type="password" autocomplete="current-password" placeholder="पासवर्ड">
+    <div id="le" style="color:#b3402a;font-size:13px;min-height:18px;margin-top:6px"></div>
+    <button class="btn" id="lb" style="width:100%">लॉगिन</button></div></div>
+  <div class="busy" id="busy"><div class="bx"><div class="sp"></div><div id="busyTx">काम चालू आहे…</div></div></div>
+</div>
+
+<script>
+const PRINT_CSS=".sheetbox{margin:0 auto 12px;background:#fff;box-shadow:0 2px 8px #0003}\n.sh{width:794px;min-height:1123px;height:auto;padding:46px 53px;font-family:'Mukta','Noto Sans Devanagari',sans-serif;color:#000;font-size:16px;line-height:1.5;position:relative;background:#fff}\n.sh .t1{text-align:center;font-weight:700;font-size:22px;text-decoration:underline}\n.sh .t2{text-align:center;font-weight:700;font-size:19px;margin-bottom:14px}\n.sh .r b.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.sh .r3{display:flex;gap:18px}.sh .r3 .r{min-width:0}.sh .r3 .r:nth-child(1){flex:1.1}.sh .r3 .r:nth-child(2){flex:.9}.sh .r3 .r:nth-child(3){flex:2}.sh .r3 .r .l{width:auto;padding-right:4px}.sh .r{display:flex;gap:6px;margin:3px 0;font-size:15.5px}.sh .r .l{white-space:nowrap;width:168px;flex:none}.sh .r .l::after{content:' :';float:right;margin-right:6px}.sh .r b{font-weight:600;border-bottom:1px dotted #555;flex:1;padding:0 4px}\n.sh table{border-collapse:collapse;width:100%;margin-top:10px}\n.sh th,.sh td{border:1px solid #000;padding:7px 9px;vertical-align:top}\n.sh th{font-weight:600;text-align:center;font-size:15px}\n.sh td{height:640px;font-size:15.5px}\n.sh td ol{margin:0;padding-left:20px}.sh td h4{margin:0 0 2px;text-decoration:underline;font-size:15.5px}\n.sh .dv{margin-top:14px;border-top:1px dashed #666;padding-top:6px}\n.sh .sg{margin-top:8px;font-size:14.5px}\n.sh thead{display:table-header-group}.sh tfoot{display:table-footer-group}.sh td.tfc{height:0;padding:0;border-width:1px 0 0;line-height:0;font-size:0}.sh tr{break-inside:auto}.sh .ft{margin-top:14px;font-size:12px;color:#666;display:flex;justify-content:space-between}\n.shd{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer}\n.shd b{display:block;font-size:15.5px}.shd small{color:var(--mut);font-size:12.5px}\n.shd .ic{width:38px;height:38px;border-radius:11px;background:#eef3f9;display:flex;align-items:center;justify-content:center;font-size:19px}\n.shd .ch{color:#9aa8b8;font-size:22px;transition:transform .2s}.sg2.open .ch{transform:rotate(90deg)}\n.shd .ch .ic{width:20px;height:20px}\n.sh{width:auto;min-height:0;height:auto;padding:0;box-sizing:border-box;position:relative;overflow:visible}\n";
+const ICONS={"camera": "<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\" /> <circle cx=\"12\" cy=\"13\" r=\"3\" />", "scale": "<path d=\"M12 3v18\" /> <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\" /> <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\" /> <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\" /> <path d=\"M7 21h10\" />", "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "zap": "<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\" />", "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /> <circle cx=\"12\" cy=\"7\" r=\"4\" />", "log-out": "<path d=\"m16 17 5-5-5-5\" /> <path d=\"M21 12H9\" /> <path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "image": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" /> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />", "upload": "<path d=\"M12 3v12\" /> <path d=\"m17 8-5-5-5 5\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />", "trash-2": "<path d=\"M10 11v6\" /> <path d=\"M14 11v6\" /> <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /> <path d=\"M3 6h18\" /> <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "download": "<path d=\"M12 15V3\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <path d=\"m7 10 5 5 5-5\" />", "calendar": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />", "file-plus": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M9 15h6\" /> <path d=\"M12 18v-6\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />", "key-round": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\" /> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "folder": "<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\" />", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" />", "send": "<path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" /> <path d=\"M20.7 3.3 9.34 14.66\" />", "file-pen": "<path d=\"M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z\" />", "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /> <path d=\"M20 2v4\" /> <path d=\"M22 4h-4\" /> <circle cx=\"4\" cy=\"20\" r=\"2\" />", "scan-text": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /> <path d=\"M7 8h8\" /> <path d=\"M7 12h10\" /> <path d=\"M7 16h6\" />", "files": "<path d=\"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\" /> <path d=\"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z\" /> <path d=\"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1\" />", "badge-check": "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\" /> <path d=\"m16 9-5.5 5.5L8 12\" />", "circle-alert": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" /> <line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "arrow-left": "<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />", "clipboard-check": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /> <path d=\"m9 14 2 2 4-4\" />", "file-check": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"m9 15 2 2 4-4\" />", "save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" /> <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" /> <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" />", "external-link": "<path d=\"M15 3h6v6\" /> <path d=\"M10 14 21 3\" /> <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />", "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" />", "keyboard": "<path d=\"M10 8h.01\" /> <path d=\"M12 12h.01\" /> <path d=\"M14 8h.01\" /> <path d=\"M16 12h.01\" /> <path d=\"M18 8h.01\" /> <path d=\"M6 8h.01\" /> <path d=\"M7 16h10\" /> <path d=\"M8 12h.01\" /> <rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" />", "type": "<path d=\"M12 4v16\" /> <path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\" /> <path d=\"M9 20h6\" />", "list-checks": "<path d=\"M13 5h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 19h8\" /> <path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" />", "building-2": "<path d=\"M10 12h4\" /> <path d=\"M10 8h4\" /> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /> <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />", "hash": "<line x1=\"4\" x2=\"20\" y1=\"9\" y2=\"9\" /> <line x1=\"4\" x2=\"20\" y1=\"15\" y2=\"15\" /> <line x1=\"10\" x2=\"8\" y1=\"3\" y2=\"21\" /> <line x1=\"16\" x2=\"14\" y1=\"3\" y2=\"21\" />", "database": "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" /> <path d=\"M3 5v14a9 3 0 0 0 18 0V5\" /> <path d=\"M3 12a9 3 0 0 0 18 0\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "mail-check": "<path d=\"M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8\" /> <path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" /> <path d=\"m16 19 2 2 4-4\" />", "check-check": "<path d=\"M18 6 7 17l-5-5\" /> <path d=\"m22 10-7.5 7.5L13 16\" />", "file-spreadsheet": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M8 13h2\" /> <path d=\"M14 13h2\" /> <path d=\"M8 17h2\" /> <path d=\"M14 17h2\" />", "languages": "<path d=\"m5 8 6 6\" /> <path d=\"m4 14 6-6 2-3\" /> <path d=\"M2 5h12\" /> <path d=\"M7 2h1\" /> <path d=\"m22 22-5-10-5 10\" /> <path d=\"M14 18h6\" />", "eye-off": "<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\" /> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /> <path d=\"m2 2 20 20\" />", "file-pen-line": "<path d=\"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z\" /> <path d=\"M14.487 7.858A1 1 0 0 1 14 7V2\" /> <path d=\"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516\" /> <path d=\"M8 18h1\" />"};
+
+'use strict';
+/* ===================== मूलभूत ===================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s === undefined || s === null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ic = (n, c) => '<svg class="ic ' + (c || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || '') + '</svg>';
+const DEV = '०१२३४५६७८९';
+const toAscii = s => String(s || '').replace(/[०-९]/g, c => DEV.indexOf(c));
+const pad2 = n => String(n).padStart(2, '0');
+const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
+const fmtDate = iso => { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? m[3] + '/' + m[2] + '/' + m[1] : String(iso || ''); };
+
+function toast(t, bad) {
+  const d = document.createElement('div'); d.className = 'toast' + (bad ? ' bad' : ''); d.textContent = t;
+  $('#wrap').appendChild(d); setTimeout(() => d.remove(), bad ? 4200 : 2400);
+}
+function busy(on, tx) { const b = $('#busy'); b.classList.toggle('on', !!on); if (tx) $('#busyTx').textContent = tx; }
+
+/* ---------- सर्व्हरशी संवाद ---------- */
+const STG = window.API_URL ? localStorage : sessionStorage;
+let TOKEN = null;
+try { TOKEN = STG.getItem('scr_tok'); } catch (e) { }
+function gsRun(fn, args) {
+  if (window.API_URL) {
+    const body = fn === 'apiLogin' ? { fn: 'apiLogin', args: args } : { fn: args[1], token: args[0], args: args[2] };
+    return fetch(window.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(r => r.json())
+      .catch(() => { throw new Error('इंटरनेट/सर्व्हर मिळाला नाही. पुन्हा प्रयत्न करा.'); });
+  }
+  return new Promise((res, rej) => {
+    if (!(window.google && google.script && google.script.run)) { rej('सर्व्हर उपलब्ध नाही.'); return; }
+    const r = google.script.run.withSuccessHandler(res).withFailureHandler(e => rej(e && e.message ? e.message : String(e)));
+    r[fn].apply(r, args);
+  });
+}
+async function api(fn) {
+  const args = Array.prototype.slice.call(arguments, 1);
+  const r = await gsRun('rpc', [TOKEN, fn, args]);
+  if (!r || !r.ok) {
+    if (r && r.expired) { logoutLocal('सत्र संपले आहे, पुन्हा लॉगिन करा.'); throw new Error('सत्र संपले.'); }
+    throw new Error((r && r.error) || 'अज्ञात त्रुटी');
+  }
+  return r.data;
+}
+async function call(tx, fn) {
+  busy(true, tx);
+  try { return await api.apply(null, Array.prototype.slice.call(arguments, 1)); }
+  catch (e) { toast(String(e.message || e), true); throw e; }
+  finally { busy(false); }
+}
+
+/* ---------- स्थिती ---------- */
+let ME = null, INFO = {}, CL = { heads: [], items: [] }, CASES = [], CUR = null, view = 'login';
+let filt = 'आज', q = '', rdF = 'पत्र बाकी', rdPS = 'सर्व', rdQ = '';
+let REC = 'आम्ही शिफारस करित आहोत.';
+const statTxt = { draft: 'तपासणी चालू', sub: 'सबमिट', letter: 'पत्र झाले' };
+const numYr = c => { const n = String(c.no || '').trim(); if (n.indexOf('/') >= 0) return n; let y = String(c.year || '').trim(); if (y.length === 2) y = '20' + y; return y ? n + '/' + y : n; };
+const crNo = c => (c.kind === 'AD' ? 'मर्ग ' : '') + numYr(c);
+const kindLbl = c => c.kind === 'AD' ? 'AD' : 'गुन्हा';
+const isFinal = rt => /फायनल|Abated/.test(rt || '');
+
+/* ===================== लॉगिन ===================== */
+function afterLogin(d) {
+  TOKEN = d.token; try { STG.setItem('scr_tok', TOKEN); } catch (e) { }
+  ME = d.user; $('#lg').style.display = 'none'; $('#le').textContent = ''; $('#lp').value = '';
+}
+async function doLogin() {
+  const id = $('#lu').value.trim(), pw = $('#lp').value;
+  if (!id || !pw) { $('#le').textContent = 'ID व पासवर्ड टाका'; return; }
+  busy(true, 'लॉगिन होत आहे…');
+  try {
+    const r = await gsRun('apiLogin', [id, pw]);
+    if (!r.ok) { $('#le').textContent = r.error; return; }
+    afterLogin(r.data);
+    await boot(r.data.mustChange);
+  } catch (e) { $('#le').textContent = String(e.message || e); }
+  finally { busy(false); }
+}
+function logoutLocal(msg) {
+  if (TOKEN) { try { gsRun('rpc', [TOKEN, 'logout', []]); } catch (e) { } }
+  TOKEN = null; ME = null; try { STG.removeItem('scr_tok'); } catch (e) { }
+  $('#um').style.display = 'none'; $('#lg').style.display = 'flex'; $('#lu').value = ''; $('#lp').value = '';
+  $('#le').textContent = msg || ''; document.querySelectorAll('.ov,.pvWrap.on').forEach(e => e.classList.contains('pvWrap') ? e.classList.remove('on') : e.remove());
+}
+async function boot(mustChange) {
+  const d = await call('माहिती आणत आहे…', 'init');
+  ME = d.user; INFO = d; CL = d.checklist || CL; REC = d.rec || REC;
+  CASES = d.cases || await api('listCases');
+  applyRole();
+  go(ME.role === 'PP' ? 'home' : 'rdHome');
+  if (mustChange) changePwModal(true);
+}
+function applyRole() {
+  const pp = ME.role === 'PP';
+  ['nRD', 'nSS', 'nAD', 'nST'].forEach(i => $('#' + i).style.display = pp ? 'none' : '');
+  $('#usr').textContent = String(ME.name).slice(0, 2);
+  $('#um').innerHTML = '<b>' + esc(ME.name) + '</b><small>' + esc(ME.title || '') + ' · ' + (pp ? 'फक्त तपासणी टॅब' : 'सर्व टॅब') + '</small>' +
+    '<button id="umPw">' + ic('key-round') + ' पासवर्ड बदला</button><button id="lo" class="out">' + ic('log-out') + ' बाहेर पडा</button>';
+  $('#lo').onclick = () => logoutLocal('');
+  $('#umPw').onclick = () => { $('#um').style.display = 'none'; changePwModal(false); };
+}
+function changePwModal(force) {
+  const ov = document.createElement('div'); ov.className = 'ov mod';
+  ov.innerHTML = '<div class="mbx"><h3>' + ic('lock') + ' पासवर्ड बदला</h3>' +
+    (force ? '<div class="note">सुरक्षेसाठी तात्पुरता पासवर्ड बदलणे आवश्यक आहे.</div>' : '') +
+    '<div class="lab">सध्याचा पासवर्ड</div><input class="in" id="pw0" type="password"><div class="lab">नवीन पासवर्ड (किमान 6 अक्षरे)</div><input class="in" id="pw1" type="password"><div class="lab">नवीन पासवर्ड पुन्हा</div><input class="in" id="pw2" type="password">' +
+    '<div style="display:flex;gap:8px;margin-top:14px">' + (force ? '' : '<button class="btn sec sm" id="pwx" style="flex:1">रद्द</button>') + '<button class="btn" id="pwok" style="flex:1.4">बदला</button></div></div>';
+  $('#wrap').appendChild(ov);
+  if (!force) $('#pwx').onclick = () => ov.remove();
+  $('#pwok').onclick = async () => {
+    if ($('#pw1').value !== $('#pw2').value) { toast('नवीन पासवर्ड जुळत नाहीत', true); return; }
+    try { await call('बदलत आहे…', 'changePassword', $('#pw0').value, $('#pw1').value); ov.remove(); toast('पासवर्ड बदलला'); } catch (e) { }
+  };
+}
+
+/* ===================== डेटा मदतनीस ===================== */
+const headsOf = kind => CL.heads.filter(h => h.type === (kind === 'AD' ? 'AD' : 'गुन्हा'));
+const commonHead = kind => kind === 'AD' ? CL.adCommon : CL.crCommon;
+function suggestHeads(c) {
+  const out = [], kind = c.kind;
+  if (kind === 'AD') {
+    const t = (c.desc || '') + ' ' + (c.kalam || '');
+    const rules = [[/गळफास|फाशी|विष|आत्महत्या|किटकनाशक/, 'आत्महत्या'], [/अपघात|रेल्वे|बुड|पडून|पडल्याने|ट्रक|वाहन/, 'अपघाती'], [/करंट|विद्युत|शॉक|कामावर/, 'कामाच्या'], [/आजार|आजारी|उपचार|नैसर्गिक|हृदय|दारू|प्रकृती/, 'आजार'], [/अनोळखी/, 'अनोळखी']];
+    headsOf('AD').forEach(h => { if (rules.some(r => r[0].test(t) && h.head.indexOf(r[1]) >= 0)) out.push(h.head); });
+    return out;
+  }
+  const sec = toAscii((c.kalam || '') + ' ' + (c.act || ''));
+  const ipc = /भादंवि|भा\.?द\.?वि|IPC/i.test(c.act || '');
+  headsOf('G').forEach(h => {
+    const keys = String(ipc ? h.ipc : h.bns).split(',').map(k => toAscii(k.trim())).filter(Boolean);
+    const hit = keys.some(k => /^\d/.test(k) ? new RegExp('(^|[^0-9])' + k.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&') + '([^0-9]|$)').test(sec) : sec.toLowerCase().indexOf(k.toLowerCase()) >= 0);
+    if (hit) out.push(h.head);
+  });
+  return out;
+}
+const scopeOk = (scope, rt) => { if (!scope || scope === 'सर्व') return true; const f = isFinal(rt); return scope === 'दोषारोपपत्र' ? !f : scope === 'फायनल' ? f : true; };
+function itemsFor(c) {
+  const typ = c.kind === 'AD' ? 'AD' : 'गुन्हा';
+  const heads = [commonHead(c.kind)].concat(c.heads || []);
+  const list = CL.items.filter(i => i.type === typ && heads.indexOf(i.head) >= 0 && scopeOk(i.scope, c.rt)).map(i => ({ key: i.id, item: i.item, truti: i.truti, group: i.group, head: i.head, mandatory: i.mandatory }));
+  list.sort((a, b) => heads.indexOf(a.head) - heads.indexOf(b.head));
+  return list.concat((c.custom || []).map(x => ({ key: x.key, item: x.item, truti: x.truti, group: 'स्वतः जोडलेले', head: x.head || 'इतर', custom: true })));
+}
+const trutiOf = (c, i) => (c.tt && c.tt[i.key]) || i.truti || i.item;
+const isInc = (c, i) => !(c.inc && c.inc[i.key] === false);
+function summary(c) {
+  const done = [], err = [];
+  itemsFor(c).forEach(i => { const s = c.st[i.key] || 0; if (s === 1) done.push(i.item); if (s === 2 && isInc(c, i)) err.push(trutiOf(c, i)); });
+  (c.rdErr || []).forEach(x => err.push(x));
+  return { done: done, err: err };
+}
+function cnt(c) { let ok = 0, bad = 0; Object.keys(c.st || {}).forEach(k => { if (c.st[k] === 1) ok++; else if (c.st[k] === 2) bad++; }); return { d: ok, e: bad }; }
+function suggest(c) {
+  const w = c.kind === 'AD' ? 'मर्ग समरी' : (isFinal(c.rt) ? c.rt : 'दोषारोपपत्र'), e = summary(c).err;
+  return e.length ? 'वरील त्रुटींची पूर्तता करून ' + w + ' दाखल होण्यास शिफारस.' : 'तपास पूर्ण; ' + w + ' दाखल करण्यास शिफारस.';
+}
+const blankCase = kind => ({ kind: kind || 'G', ps: '', no: '', year: String(new Date().getFullYear()), kalam: '', act: kind === 'AD' ? 'बिएनएसएस' : 'बिएनएस', heads: [], rt: kind === 'AD' ? 'मर्ग समरी' : 'दोषारोपपत्र',
+  complainant: '', accused: '', dt: '', arrest: '', io: '', diary: '', desc: '', court: 'JMFC', status: 'draft', st: {}, custom: [], shera: '', sd: '', rdErr: [], inc: {}, tt: {}, psl: null, letter: null, psj: '', psd: '' });
+async function refreshAll() {
+  const b = $('#rfs'); if (!ME || !b || b.classList.contains('spin')) return;
+  b.classList.add('spin');
+  try {
+    const d = await api('init'); INFO = d; CL = d.checklist || CL; REC = d.rec || REC; CASES = d.cases || await api('listCases');
+    if (typeof SETV !== 'undefined') SETV = null;
+    if (['home', 'rdHome', 'stats', 'direct', 'settings'].indexOf(view) >= 0) render();
+    toast('अद्ययावत झाले');
+  } catch (e) { toast(String(e.message || e), true); } finally { b.classList.remove('spin'); }
+}
+async function reloadCases() { CASES = await api('listCases'); }
+const upsert = c => { const i = CASES.findIndex(x => x.id === c.id); if (i >= 0) CASES[i] = c; else CASES.unshift(c); return c; };
+
+/* ===================== राउटिंग ===================== */
+function go(v, c) { view = v; if (c !== undefined) CUR = c; render(); $('#app').scrollTop = 0; }
+function setHead(t, s, back) { $('#ttl').textContent = t; $('#sub').textContent = s || ''; $('#back').style.display = back ? '' : 'none'; }
+function setBar(h) { const b = $('#bar'); if (!h) { b.style.display = 'none'; return } b.style.display = 'flex'; b.innerHTML = h; }
+const NAVMAP = { home: 'nPP', new: 'nPP', verify: 'nPP', check: 'nPP', shera: 'nPP', detail: 'nPP', done: 'nPP', rdHome: 'nRD', rdCase: 'nRD', stats: 'nSS', direct: 'nAD', settings: 'nST' };
+function render() {
+  if (!ME) return;
+  const on = NAVMAP[view]; document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('on', b.id === on));
+  $('#app').className = (view === 'home' || view === 'rdHome') ? 'lst' : '';
+  ({ home: rHome, new: rNew, verify: rVerify, check: rCheck, shera: rShera, detail: rDetail, done: rDone, rdHome: rdHome, rdCase: rdCase, stats: rStats, direct: rDirect, settings: rSettings })[view]();
+  if ((view === 'home' || view === 'rdHome') && ME) $('#app').insertAdjacentHTML('afterbegin', banner());
+}
+$('#back').onclick = () => {
+  if (view === 'rdCase') go('rdHome'); else if (view === 'new' || view === 'detail') go('home');
+  else if (view === 'verify') go(CUR && CUR.id ? 'detail' : 'new'); else if (view === 'check') go('verify'); else if (view === 'shera') go('check'); else go(ME.role === 'PP' ? 'home' : 'rdHome');
+};
+$('#nPP').onclick = () => go('home'); $('#nRD').onclick = () => go('rdHome'); $('#nSS').onclick = () => go('stats'); $('#nAD').onclick = () => go('direct'); $('#nST').onclick = () => go('settings');
+$('#usr').onclick = () => { const m = $('#um'); m.style.display = m.style.display === 'none' ? 'flex' : 'none'; };
+$('#lb').onclick = doLogin; $('#lp').onkeydown = e => { if (e.key === 'Enter') doLogin(); }; $('#lu').onkeydown = e => { if (e.key === 'Enter') $('#lp').focus(); };
+
+function banner() {
+  const d = new Date(), h = d.getHours();
+  const g = h < 5 ? 'शुभ रात्री' : h < 12 ? 'शुभ प्रभात' : h < 16 ? 'शुभ दुपार' : h < 20 ? 'शुभ संध्याकाळ' : 'शुभ रात्री';
+  const em = h < 5 ? '🌙' : h < 12 ? '☀️' : h < 16 ? '🌤️' : h < 20 ? '🌇' : '🌙';
+  const W = ['रविवार', 'सोमवार', 'मंगळवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'], M = ['जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'];
+  const pp = ME.role === 'PP', nw = CASES.filter(c => c.status === 'draft').length, pl = CASES.filter(c => c.status === 'sub').length;
+  const msg = pp ? (nw ? 'तपासणी चालू असलेली ' + nw + ' प्रकरणे आहेत' : 'तपासणी बाकी नाही 👍') : (pl ? pl + ' प्रकरणांचे पत्र बनवणे बाकी आहे' : 'सर्व पत्रे झाली 👍');
+  return '<div class="bn"><div class="bt"><small>' + W[d.getDay()] + ', ' + d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear() + '</small><h2>' + g + ', ' + esc(ME.name) + ' ' + em + '</h2><p>' + msg + '</p></div></div>';
+}
+
+/* ===================== तपासणी (विधी अधिकारी) ===================== */
+function rHome() {
+  setHead('तपासणी', 'डायरी तपासणी व शेरा', false);
+  const td = todayISO();
+  const sub = CASES.filter(c => c.status !== 'draft').length, draft = CASES.filter(c => c.status === 'draft').length;
+  const tdCnt = CASES.filter(c => c.created === td || c.submitted === td).length;
+  const list = CASES.filter(c => {
+    if (filt === 'आज' && !(c.created === td || c.submitted === td)) return false;
+    if (filt === 'प्रलंबित' && c.status !== 'draft') return false;
+    if (filt === 'सबमिट' && c.status !== 'sub') return false;
+    if (filt === 'पत्र झाले' && c.status !== 'letter') return false;
+    if (q && !(c.ps + ' ' + c.no + ' ' + c.kalam + ' ' + c.complainant + ' ' + c.accused).toLowerCase().includes(q.toLowerCase())) return false;
+    return true;
+  });
+  const pct = CASES.length ? Math.round(sub * 100 / CASES.length) : 0;
+  $('#app').innerHTML = '<button class="btn big" id="bPhoto"><span class="bic">' + ic('camera') + '</span><span class="btx"><b>तपासणी</b><small>डायरीचा फोटो घेऊन सुरू करा</small></span><span class="bar2">' + ic('chevron-right') + '</span></button>' +
+    '<div class="pg"><div class="pgh"><span>एकूण प्रगती</span><b>' + sub + ' / ' + CASES.length + ' तपासली</b></div><div class="prog"><i style="width:' + pct + '%"></i></div></div>' +
+    '<div class="stats"><div class="st"><b>' + tdCnt + '</b><span>आज आले</span></div><div class="st"><b>' + sub + '</b><span>सबमिट</span></div><div class="st"><b>' + draft + '</b><span>बाकी</span></div></div>' +
+    '<input class="search" id="q" placeholder="शोध: PS, क्र., नाव…" value="' + esc(q) + '">' +
+    '<div class="chips">' + ['आज', 'प्रलंबित', 'सबमिट', 'पत्र झाले', 'सर्व'].map(f => '<button class="chip ' + (f === filt ? 'on' : '') + '" data-f="' + f + '">' + f + '</button>').join('') + '</div>' +
+    (list.length ? list.map(caseCard).join('') : '<div class="card emp"><svg viewBox="0 0 120 90"><ellipse cx="60" cy="80" rx="40" ry="6" fill="#17406b14"/><path d="M22 30h28l8 8h40v36a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6z" fill="#e8f0f9" stroke="#17406b" stroke-width="2.2" stroke-linejoin="round"/><circle cx="60" cy="56" r="11" fill="#fff" stroke="#17406b" stroke-width="2.2"/><circle cx="60" cy="56" r="4" fill="#f4a300"/><path d="M50 40l3-5h14l3 5" fill="none" stroke="#17406b" stroke-width="2.2" stroke-linejoin="round" opacity=".0"/></svg><b>येथे प्रकरणे नाहीत</b>वर हिरवे "तपासणी" बटण दाबून डायरीचा फोटो घ्या.</div>');
+  const pr = list.filter(c => c.status !== 'draft');
+  setBar(pr.length ? '<button class="btn sec" id="pa">' + ic('printer') + ' सर्व टिपणी छापा (' + pr.length + ')</button>' : '');
+  if (pr.length) $('#pa').onclick = () => openPrint(pr);
+  $('#bPhoto').onclick = () => { NEWP = { f1: [], f2: [] }; go('new'); };
+  $('#q').oninput = e => { q = e.target.value; const p = e.target.selectionStart; rHome(); $('#app').insertAdjacentHTML('afterbegin', banner()); const n = $('#q'); n.focus(); n.setSelectionRange(p, p); };
+  document.querySelectorAll('.chip[data-f]').forEach(b => b.onclick = () => { filt = b.dataset.f; render(); });
+  document.querySelectorAll('.card[data-id]').forEach(el => el.onclick = () => go('detail', CASES.find(c => c.id === el.dataset.id)));
+}
+function caseCard(c) {
+  const n = cnt(c);
+  return '<div class="card" data-id="' + esc(c.id) + '"><span class="tag t-' + c.status + '">' + statTxt[c.status] + '</span><b>' + esc(c.ps) + ' · ' + esc(crNo(c)) + '</b> <span class="k">' + kindLbl(c) + (c.rt && c.kind === 'G' && c.rt !== 'दोषारोपपत्र' ? ' · ' + esc(c.rt) : '') + '</span><br><span class="k">' + esc(c.kalam) + '</span><br>' +
+    esc(String(c.complainant || '').split(',')[0]) + (c.status !== 'draft' ? ' <span class="k">· ✓' + n.d + ' ✗' + n.e + '</span>' : '') + '</div>';
+}
+
+/* ---------- फोटो घेणे ---------- */
+let NEWP = { f1: [], f2: [] };
+function fileToImage(file) {
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onerror = () => rej(new Error('फोटो वाचता आला नाही'));
+    fr.onload = () => {
+      const img = new Image();
+      img.onerror = () => rej(new Error('हा फोटो उघडता आला नाही'));
+      img.onload = () => {
+        const M = 1800, k = Math.min(1, M / Math.max(img.width, img.height));
+        const cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        const url = cv.toDataURL('image/jpeg', 0.82);
+        res({ b64: url.split(',')[1], mime: 'image/jpeg', url: url });
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+function thumbs(arr, key) {
+  return arr.map((x, i) => '<div class="th"><img src="' + x.url + '" alt=""><button data-rm="' + key + ':' + i + '" aria-label="काढा">' + ic('x') + '</button></div>').join('');
+}
+function rNew() {
+  setHead('नवीन तपासणी', 'फोटो घ्या', true); setBar('');
+  const box = (id, key, n, title, sub, icn) => '<div class="card pl"><div class="grp" style="margin-top:0">' + n + '. ' + title + '</div><div class="thr">' + thumbs(NEWP[key], key) + '</div>' +
+    '<label class="ph">' + ic(icn) + '<span>' + (NEWP[key].length ? 'आणखी फोटो जोडा' : 'फोटो घ्या / निवडा') + '</span><input type="file" accept="image/*" multiple id="' + id + '" style="display:none"></label><div class="k" style="margin-top:6px;font-size:12.5px">' + sub + '</div></div>';
+  $('#app').innerHTML = box('f1', 'f1', 1, 'केस डायरी फोटो', 'डायरीची सर्व पाने (जास्तीत जास्त 4).', 'camera') +
+    box('f2', 'f2', 2, 'PS पत्र फोटो', 'ठाण्याच्या पत्राचे 2–3 फोटो (गुन्हा व मर्ग दोन्हीसाठी). यातून जावक क्र./दिनांक व तपशील मिळतो.', 'file-text') +
+    '<button class="btn" id="rd" style="width:100%;margin-top:6px">' + ic('scan-text') + ' माहिती वाचा</button><div class="link" id="mn">फोटोशिवाय हाताने भरा</div>' +
+    '<div class="note">' + (INFO.hasKey ? 'फोटोवरून माहिती Claude द्वारे वाचली जाईल.' : 'Claude key नसल्याने मूलभूत OCR वापरले जाईल (कमी अचूक). सेटिंग → AI मध्ये key टाका.') + ' पुढील स्क्रीनवर सर्व माहिती तपासता येते.</div>';
+  ['f1', 'f2'].forEach(id => $('#' + id).onchange = async e => {
+    const lim = id === 'f1' ? 4 : 3, fs = Array.from(e.target.files).slice(0, lim - NEWP[id].length);
+    busy(true, 'फोटो तयार करत आहे…');
+    try { for (const f of fs) NEWP[id].push(await fileToImage(f)); } catch (er) { toast(er.message, true); }
+    busy(false); rNew();
+  });
+  document.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { const [k, i] = b.dataset.rm.split(':'); NEWP[k].splice(+i, 1); rNew(); });
+  $('#mn').onclick = () => { CUR = blankCase('G'); go('verify'); };
+  $('#rd').onclick = readPhotos;
+}
+async function readPhotos() {
+  if (!NEWP.f1.length && !NEWP.f2.length) { toast('आधी डायरीचा फोटो घ्या', true); return; }
+  const c = blankCase('G'); c._new = true; let msg = '';
+  try {
+    if (NEWP.f1.length) {
+      const r = await call('डायरी वाचत आहे…', 'extractDiary', NEWP.f1.map(x => ({ b64: x.b64, mime: x.mime })));
+      c.kind = r.kind === 'AD' ? 'AD' : 'G';
+      ['ps', 'no', 'year', 'kalam', 'act', 'complainant', 'accused', 'dt', 'arrest', 'io', 'diary', 'desc'].forEach(k => { if (r[k]) c[k] = r[k]; });
+      c.rt = r.rt || (c.kind === 'AD' ? 'मर्ग समरी' : 'दोषारोपपत्र');
+      if (c.kind === 'AD' && c.rt !== 'मर्ग समरी') c.rt = 'मर्ग समरी';
+      if (c.kind === 'G' && c.rt === 'मर्ग समरी') c.rt = 'दोषारोपपत्र';
+      if (!r.act) c.act = c.kind === 'AD' ? 'बिएनएसएस' : 'बिएनएस';
+      msg = r.remarks || '';
+    }
+    if (NEWP.f2.length) {
+      const p = await call('PS पत्र वाचत आहे…', 'extractAdPs', NEWP.f2.map(x => ({ b64: x.b64, mime: x.mime })));
+      if (!NEWP.f1.length) { c.kind = 'AD'; c.act = 'बिएनएसएस'; c.rt = 'मर्ग समरी'; }
+      c.psl = { hak: p.hak || '', pancha: p.pancha || '', n: p.n || '', sum: p.sum || '', pm: p.pm || '', pend: p.pend || '', concl: p.concl || '', sadar: p.sadar || '', name: p.name || '' };
+      ['ps', 'no', 'year'].forEach(k => { if (!c[k] && p[k]) c[k] = p[k]; });
+      if (!c.accused && p.name && c.kind === 'AD') c.accused = p.name;
+      c.psj = p.psj || ''; c.psd = p.psd || '';
+      msg = msg || p.remarks || '';
+    }
+  } catch (e) { return; }
+  if (!c.kalam && c.kind === 'AD') c.kalam = '194';
+  c.heads = suggestHeads(c); c._msg = msg;
+  CUR = c; go('verify');
+}
+
+/* ---------- तपासा / दुरुस्त करा ---------- */
+const ACTS = ['बिएनएस', 'बिएनएसएस', 'भादंवि', 'इतर'];
+const RTS = ['दोषारोपपत्र', 'अ फायनल', 'ब फायनल', 'क फायनल', 'Abated'];
+function rVerify() {
+  const c = CUR, A = c.kind === 'AD';
+  setHead('माहिती तपासा', (c._new ? 'फोटोवरून वाचली – ' : '') + 'चूक असल्यास दुरुस्त करा', true);
+  const F = (k, t, o) => { o = o || {}; const cls = 'in' + (c._new && c[k] ? ' ok' : ''); return '<div class="lab">' + t + '</div>' + (o.ta ? '<textarea class="' + cls + '" data-f="' + k + '">' + esc(c[k]) + '</textarea>' : '<input class="' + cls + '" data-f="' + k + '" value="' + esc(c[k]) + '"' + (o.list ? ' list="' + o.list + '"' : '') + '>'); };
+  const hs = headsOf(c.kind).filter(h => h.head !== commonHead(c.kind)), sug = suggestHeads(c);
+  $('#app').innerHTML = (c._msg ? '<div class="note">' + esc(c._msg) + '</div>' : '') +
+    '<div class="seg"><button data-k="G" class="' + (A ? '' : 'on') + '">गुन्हा</button><button data-k="AD" class="' + (A ? 'on' : '') + '">AD (मर्ग)</button></div>' +
+    '<div class="card">' + F('ps', 'पोलीस ठाणे', { list: 'dlPs' }) + '<div class="two"><div>' + F('no', A ? 'मर्ग क्र.' : 'अपराध क्र.') + '</div><div>' + F('year', 'वर्ष') + '</div></div>' +
+    F('kalam', 'कलम') + '<div class="lab">कायदा</div><select class="in" data-f="act">' + ACTS.map(x => '<option' + (x === c.act ? ' selected' : '') + '>' + x + '</option>').join('') + '</select>' +
+    '<div class="lab">प्रस्ताव प्रकार</div>' + (A ? '<input class="in" value="मर्ग समरी" disabled>' : '<select class="in" data-f="rt">' + RTS.map(x => '<option' + (x === c.rt ? ' selected' : '') + '>' + x + '</option>').join('') + '</select>') +
+    F('complainant', A ? 'खबर देणार (नाव, वय, पत्ता)' : 'फिर्यादी (नाव, वय, पत्ता)') + F('accused', A ? 'मृतक (नाव, वय, पत्ता)' : 'आरोपी') +
+    F('dt', 'दाखल ता. व वेळ') + F('arrest', A ? 'मृत्यू ता. व वेळ' : 'आरोपी अटक ता. व वेळ') + F('io', 'तपासी अधिकारी / अंमलदार', { list: 'dlIo' }) + F('diary', 'केस डायरी क्र. व दि.') + F('desc', 'थोडक्यात घटनेचे वर्णन', { ta: 1 }) + '</div>' +
+    '<div class="grp">चेकलिस्ट विषय (हेड)</div><div class="chips wrapc"><span class="chip on">' + esc(commonHead(c.kind)) + ' ✓</span>' + hs.map(h => '<button class="chip ' + (c.heads.indexOf(h.head) >= 0 ? 'on' : '') + (sug.indexOf(h.head) >= 0 ? ' sg' : '') + '" data-h="' + esc(h.head) + '">' + esc(h.head) + '</button>').join('') + '</div>' +
+    '<div class="k" style="font-size:12px;margin:2px 2px 8px">ठिपकी रेषा = कलमांवरून सुचवलेला विषय</div>' +
+    (true ? (c.psl ? '<div class="grp">PS पत्रातून वाचलेला तपशील (मंजुरी पत्रासाठी)</div><div class="card" style="font-size:13px"><b>हकीकत:</b> ' + esc(c.psl.hak.slice(0, 120)) + '…<br><b>बयाणे:</b> ' + esc(c.psl.n || '—') + ' · <b>PM/CA:</b> ' + (c.psl.pm ? 'वाचले ✓' : '—') + '<br><b>निष्कर्ष:</b> ' + esc(c.psl.sadar || '—') + '<div style="margin-top:8px"><button class="btn sec sm" id="pslb">' + ic('pencil') + ' तपशील पहा / बदला</button></div></div>' : '<div class="note">PS पत्राचे फोटो दिलेले नाहीत. मंजुरी पत्र लहान स्वरूपात बनेल. <span class="lnk" id="pslb">तपशील स्वतः भरा</span></div>') : '');
+  setBar('<button class="btn" id="nx">पुढे: चेकलिस्ट ' + ic('chevron-right') + '</button>');
+  document.querySelectorAll('[data-f]').forEach(e => { e.oninput = e.onchange = () => { c[e.dataset.f] = e.value; c._new = false; if (e.dataset.f === 'kalam' || e.dataset.f === 'act') { } }; });
+  document.querySelectorAll('.seg [data-k]').forEach(b => b.onclick = () => { if (c.kind === b.dataset.k) return; c.kind = b.dataset.k; c.heads = []; c.act = c.kind === 'AD' ? 'बिएनएसएस' : 'बिएनएस'; c.rt = c.kind === 'AD' ? 'मर्ग समरी' : 'दोषारोपपत्र'; c.heads = suggestHeads(c); rVerify(); });
+  document.querySelectorAll('.chip[data-h]').forEach(b => b.onclick = () => { const h = b.dataset.h, i = c.heads.indexOf(h); if (i >= 0) c.heads.splice(i, 1); else c.heads.push(h); rVerify(); });
+  if ($('#pslb')) $('#pslb').onclick = () => pslModal(c, () => rVerify());
+  $('#nx').onclick = () => { if (!c.ps.trim() || !c.no.trim()) { toast('पोलीस ठाणे व क्रमांक भरा', true); return; } go('check'); };
+  fillLists();
+}
+function fillLists() {
+  const mk = (id, a) => { let d = document.getElementById(id); if (!d) { d = document.createElement('datalist'); d.id = id; document.body.appendChild(d); } d.innerHTML = (a || []).map(x => '<option value="' + esc(x) + '">').join(''); };
+  mk('dlPs', INFO.stations); mk('dlIo', INFO.ios);
+  mk('dlErr', [...new Set(CL.items.map(i => i.truti || i.item))].slice(0, 400));
+}
+const PSL_FIELDS = [['hak', '1) घटनेची हकीकत', 1], ['pancha', '2) चौकशी – पंचनामे', 1], ['n', 'बयाणे (संख्या)'], ['sum', 'बयाणांचा सारांश', 1], ['pm', '3) डॉक्टर / PM / CA अहवाल', 1], ['pend', 'प्रलंबित (बाकी) अहवाल – असल्यास', 1], ['concl', '4) एकंदरीत (थोडक्यात)', 1], ['sadar', 'निष्कर्ष / सदर (अधोरेखित होईल)']];
+function pslModal(c, done) {
+  c.psl = c.psl || { hak: '', pancha: '', n: '', sum: '', pm: '', pend: '', concl: '', sadar: '', name: '' };
+  const ov = document.createElement('div'); ov.className = 'ov mod';
+  ov.innerHTML = '<div class="mbx wide"><h3>' + ic('file-text') + ' PS पत्रातील तपशील</h3><div class="mscroll">' +
+    '<div class="two"><div><div class="lab">PS जावक क्र.</div><input class="in" id="ps_j" value="' + esc(c.psj) + '"></div><div><div class="lab">PS पत्र दि.</div><input class="in" id="ps_d" value="' + esc(c.psd) + '"></div></div>' +
+    PSL_FIELDS.map(f => '<div class="lab">' + f[1] + '</div>' + (f[2] ? '<textarea class="in" data-p="' + f[0] + '">' + esc(c.psl[f[0]]) + '</textarea>' : '<input class="in" data-p="' + f[0] + '" value="' + esc(c.psl[f[0]]) + '">')).join('') +
+    '</div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn sec sm" id="px" style="flex:1">रद्द</button><button class="btn" id="po" style="flex:1.4">जतन</button></div></div>';
+  $('#wrap').appendChild(ov);
+  $('#px').onclick = () => ov.remove();
+  $('#po').onclick = () => { ov.querySelectorAll('[data-p]').forEach(e => c.psl[e.dataset.p] = e.value.trim()); c.psj = $('#ps_j').value.trim(); c.psd = $('#ps_d').value.trim(); ov.remove(); done && done(); };
+}
+
+/* ---------- चेकलिस्ट ---------- */
+function rCheck() {
+  const c = CUR; setHead('चेकलिस्ट', crNo(c) + ' · ' + c.ps, true);
+  const its = itemsFor(c), by = {};
+  its.forEach(i => { (by[i.head] = by[i.head] || {}); (by[i.head][i.group || 'इतर'] = by[i.head][i.group || 'इतर'] || []).push(i); });
+  const n = cnt(c);
+  $('#app').innerHTML = '<div class="prog"><i id="pb" style="width:' + (its.length ? Math.round((n.d + n.e) * 100 / its.length) : 0) + '%"></i></div><div class="k" id="pc" style="margin:2px 2px 8px"></div>' +
+    '<div class="note">टॅप: <b>✓</b> झाले → <b>✗</b> बाकी (त्रुटी) → रिकामे (लागू नाही).</div>' +
+    (Object.keys(by).map(h => '<div class="hgrp"><div class="hh"><b>' + esc(h) + '</b><button class="btn sec sm" data-all="' + esc(h) + '">सर्व ✓</button></div>' +
+      Object.keys(by[h]).map(g => '<div class="gname">' + esc(g) + '</div>' + by[h][g].map(i => itemRow(c, i)).join('')).join('') + '</div>').join('') || '<div class="card k">या हेडसाठी मुद्दे नाहीत.</div>') +
+    '<button class="btn sec" id="am" style="width:100%;margin-top:6px">' + ic('plus') + ' मुद्दा जोडा</button>';
+  setBar('<button class="btn sec" id="sv" style="flex:1">जतन (नंतर)</button><button class="btn" id="nx" style="flex:1.5">पुढे: शेरा ' + ic('chevron-right') + '</button>');
+  chkCount();
+  $('#app').onclick = e => {
+    const it = e.target.closest('.it'); if (it && $('#app').contains(it)) {
+      const k = it.dataset.k, s = ((c.st[k] || 0) + 1) % 3; if (s) c.st[k] = s; else delete c.st[k];
+      it.querySelector('.tk').className = 'tk ' + (s === 1 ? 'y' : s === 2 ? 'n' : ''); it.querySelector('.tk').innerHTML = s === 1 ? '✓' : s === 2 ? '✗' : ''; chkCount(); return;
+    }
+    const a = e.target.closest('[data-all]'); if (a) { itemsFor(c).filter(i => i.head === a.dataset.all).forEach(i => { if (!c.st[i.key]) c.st[i.key] = 1; }); rCheck(); }
+  };
+  $('#am').onclick = () => addItemModal(c);
+  $('#nx').onclick = () => go('shera');
+  $('#sv').onclick = async () => { try { upsert(CUR = await call('जतन करत आहे…', 'saveCase', cleanCase(c))); toast('जतन झाले'); } catch (e) { } };
+}
+function itemRow(c, i) {
+  const s = c.st[i.key] || 0;
+  return '<div class="it" data-k="' + esc(i.key) + '"><div class="tk ' + (s === 1 ? 'y' : s === 2 ? 'n' : '') + '">' + (s === 1 ? '✓' : s === 2 ? '✗' : '') + '</div><div style="flex:1">' + (i.mandatory ? '<span class="mand">* </span>' : '') + esc(i.item) + (i.custom ? ' <span class="badge">स्वतः</span>' : '') + '</div></div>';
+}
+function chkCount() {
+  const c = CUR, its = itemsFor(c), n = cnt(c), tot = its.length || 1;
+  $('#pb').style.width = Math.round((n.d + n.e) * 100 / tot) + '%';
+  $('#pc').textContent = '✓ ' + n.d + ' झाले · ✗ ' + n.e + ' बाकी · ' + (its.length - n.d - n.e) + ' लागू नाही / तपासायचे';
+}
+function addItemModal(c) {
+  const hs = [commonHead(c.kind)].concat(c.heads);
+  const ov = document.createElement('div'); ov.className = 'ov mod';
+  ov.innerHTML = '<div class="mbx"><h3>' + ic('plus') + ' मुद्दा जोडा</h3><div class="lab">मुद्दा (काय तपासायचे)</div><input class="in" id="ai" placeholder="उदा. जप्त मुद्देमाल पावती">' +
+    '<div class="lab">त्रुटी म्हणून पत्रात येणारे वाक्य</div><textarea class="in" id="at" placeholder="उदा. जप्त मुद्देमालाची पावती जोडावी."></textarea>' +
+    '<div class="lab">कोणत्या विषयात</div><select class="in" id="ah">' + hs.map(h => '<option>' + esc(h) + '</option>').join('') + '</select>' +
+    '<label class="chk"><input type="checkbox" id="ak"> कायमचा ठेवा (पुढच्या प्रकरणांतही येईल)</label>' +
+    '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn sec sm" id="ax" style="flex:1">रद्द</button><button class="btn" id="ao" style="flex:1.4">जोडा</button></div></div>';
+  $('#wrap').appendChild(ov);
+  $('#ax').onclick = () => ov.remove();
+  $('#ao').onclick = async () => {
+    const item = $('#ai').value.trim(); if (!item) { toast('मुद्दा लिहा', true); return; }
+    const truti = $('#at').value.trim() || item, head = $('#ah').value;
+    try {
+      if ($('#ak').checked) {
+        const id = await call('जोडत आहे…', 'addItem', { type: c.kind === 'AD' ? 'AD' : 'गुन्हा', head: head, group: 'स्वतः जोडलेले', item: item, mandatory: false, scope: 'सर्व', truti: truti });
+        CL.items.push({ id: id, type: c.kind === 'AD' ? 'AD' : 'गुन्हा', head: head, group: 'स्वतः जोडलेले', item: item, mandatory: false, scope: 'सर्व', truti: truti });
+        c.st[id] = 2;
+      } else { const key = 'X' + Date.now(); c.custom.push({ key: key, item: item, truti: truti, head: head }); c.st[key] = 2; }
+      ov.remove(); rCheck();
+    } catch (e) { }
+  };
+}
+function cleanCase(c) { const o = JSON.parse(JSON.stringify(c)); delete o._new; delete o._msg; delete o._row; return o; }
+
+/* ---------- शेरा व सबमिट ---------- */
+function rShera() {
+  const c = CUR, s = summary(c); setHead('विधी अधिकारी यांचा शेरा', 'पर्याय निवडा किंवा स्वतः लिहा', true);
+  const opts = (INFO.sheraOpts || []).slice(); const sg = suggest(c); if (opts.indexOf(sg) < 0) opts.unshift(sg);
+  $('#app').innerHTML = '<div class="card"><b>सारांश</b><br><span class="k">✓ ' + s.done.length + ' झाले · ✗ ' + s.err.length + ' त्रुटी</span>' + (s.err.length ? '<ol class="errs">' + s.err.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' : '') + '</div>' +
+    '<div class="lab">शेरा निवडा (दाबून भरा)</div><div class="chips wrapc" id="so">' + opts.map((o, i) => '<button class="chip" data-o="' + i + '">' + esc(o) + '</button>').join('') + '</div>' +
+    '<div class="lab">शेरा (स्वतः लिहा / बदला)</div><textarea class="in" id="sh" style="min-height:110px" placeholder="येथे स्वतः शेरा लिहा">' + esc(c.shera || '') + '</textarea>' +
+    '<div class="lab">शेऱ्याचा दिनांक</div><div style="display:flex;gap:8px"><input class="in" type="date" id="shd" style="flex:1" value="' + esc(c.shd || '') + '"><button class="btn sec sm" id="shT">आज</button><button class="btn sec sm" id="shC">रिकामे</button></div>' +
+    '<div class="k" style="font-size:12px;margin-top:4px">दिनांक आपोआप भरलेला नाही. निवडला नाही तर टिपणीत ती जागा रिकामी राहते.</div>';
+  setBar('<button class="btn" id="sb">' + ic('send') + ' सबमिट करा</button>');
+  const sh = $('#sh');
+  sh.oninput = e => c.shera = e.target.value;
+  document.querySelectorAll('#so [data-o]').forEach(b => b.onclick = () => { sh.value = opts[+b.dataset.o]; c.shera = sh.value; });
+  $('#shd').onchange = e => c.shd = e.target.value;
+  $('#shT').onclick = () => { c.shd = todayISO(); $('#shd').value = c.shd; };
+  $('#shC').onclick = () => { c.shd = ''; $('#shd').value = ''; };
+  $('#sb').onclick = async () => {
+    c.shera = sh.value.trim(); c.shd = $('#shd').value || ''; if (c.status === 'draft') c.status = 'sub';
+    try { CUR = upsert(await call('सबमिट करत आहे…', 'saveCase', cleanCase(c))); go('done'); } catch (e) { }
+  };
+}
+function rDone() {
+  const c = CUR; setHead('सबमिट झाले', '', false); setBar('');
+  $('#app').innerHTML = '<div class="donebox"><div class="ckc">' + ic('check') + '</div><h2>सबमिट झाले</h2><p>' + esc(c.ps) + ' · ' + esc(crNo(c)) + '</p><p class="k">वाचकाकडे पत्र बनवण्यासाठी पाठवले.</p></div>' +
+    '<button class="btn" id="n1" style="width:100%;margin-bottom:8px">' + ic('camera') + ' पुढील तपासणी</button><button class="btn sec" id="n2" style="width:100%;margin-bottom:8px">' + ic('printer') + ' टिपणी छापा</button><button class="btn sec" id="n3" style="width:100%">यादीकडे परत</button>';
+  $('#n1').onclick = () => { NEWP = { f1: [], f2: [] }; go('new'); }; $('#n2').onclick = () => openPrint([c]); $('#n3').onclick = () => go('home');
+}
+function rDetail() {
+  const c = CUR, s = summary(c), n = cnt(c); setHead(crNo(c), c.ps + ' · ' + kindLbl(c) + ' · ' + statTxt[c.status], true);
+  $('#app').innerHTML = '<div class="card"><b>' + esc(c.kalam) + ' ' + esc(c.act) + '</b><br><span class="k">' + (c.kind === 'AD' ? 'खबर देणार' : 'फिर्यादी') + ':</span> ' + esc(c.complainant) + '<br><span class="k">' + (c.kind === 'AD' ? 'मृतक' : 'आरोपी') + ':</span> ' + esc(c.accused) + '<br><span class="k">IO:</span> ' + esc(c.io) + ' · <span class="k">डायरी:</span> ' + esc(c.diary) + '</div>' +
+    '<div class="stats"><div class="st"><b style="color:var(--green)">' + n.d + '</b><span>झाले</span></div><div class="st"><b style="color:var(--red)">' + n.e + '</b><span>त्रुटी</span></div></div>' +
+    (s.err.length ? '<div class="grp">त्रुटी</div><div class="card"><ol class="errs">' + s.err.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></div>' : '') +
+    (c.shera ? '<div class="grp">शेरा</div><div class="card">' + esc(c.shera) + '</div>' : '');
+  const pp = ME.role === 'PP';
+  setBar((pp && c.status !== 'letter' ? '<button class="btn sec" id="b4">' + ic('pencil') + ' पुन्हा तपासा</button>' : '') + (c.status === 'draft' ? '' : '<button class="btn sec" id="b1">' + ic('printer') + ' टिपणी</button>') + (!pp ? '<button class="btn" id="b2">' + ic('file-pen') + ' पत्र</button>' : ''));
+  if ($('#b1')) $('#b1').onclick = () => openPrint([c]);
+  if ($('#b2')) $('#b2').onclick = () => go('rdCase', c);
+  if ($('#b4')) $('#b4').onclick = () => go('verify', c);
+}
+
+/* ===================== पत्र बनवणे (वाचक) ===================== */
+function rdHome() {
+  setHead('पत्र बनवणे', 'तपासलेली प्रकरणे व पत्रे', false);
+  const sub = CASES.filter(c => c.status === 'sub'), let_ = CASES.filter(c => c.status === 'letter');
+  const pss = ['सर्व'].concat([...new Set(CASES.map(c => c.ps))]);
+  const list = CASES.filter(c => c.status !== 'draft').filter(c => {
+    if (rdF === 'पत्र बाकी' && c.status !== 'sub') return false; if (rdF === 'पत्रे बनविली' && c.status !== 'letter') return false;
+    if (rdPS !== 'सर्व' && c.ps !== rdPS) return false;
+    if (rdQ && !(c.ps + ' ' + c.no + ' ' + c.kalam + ' ' + c.complainant + ' ' + c.accused + ' ' + c.io).toLowerCase().includes(rdQ.toLowerCase())) return false; return true;
+  });
+  $('#app').innerHTML = '<div class="stats"><div class="st"><b>' + (sub.length + let_.length) + '</b><span>विधी अ. कडून प्राप्त</span></div><div class="st"><b style="color:var(--green)">' + let_.length + '</b><span>पत्रे बनविली</span></div><div class="st"><b style="color:var(--amber)">' + sub.length + '</b><span>पत्र बाकी</span></div></div>' +
+    '<input class="search" id="rq" placeholder="शोध: PS, क्र., नाव, IO…" value="' + esc(rdQ) + '">' +
+    '<div class="chips">' + ['पत्र बाकी', 'पत्रे बनविली', 'सर्व प्राप्त'].map(f => '<button class="chip ' + (f === rdF ? 'on' : '') + '" data-f="' + f + '">' + f + '</button>').join('') + '</div>' +
+    '<div class="chips">' + pss.map(p => '<button class="chip ' + (p === rdPS ? 'on' : '') + '" data-p="' + esc(p) + '">' + esc(p) + '</button>').join('') + '</div>' +
+    (list.length ? list.map(c => '<div class="card" data-id="' + esc(c.id) + '"><span class="tag t-' + (c.status === 'sub' ? 'draft' : 'letter') + '">' + (c.status === 'sub' ? 'पत्र बाकी' : 'पत्र झाले') + '</span><b>' + esc(c.ps) + ' · ' + esc(crNo(c)) + '</b> <span class="k">' + kindLbl(c) + '</span><br><span class="k">' + esc(c.kalam) + '</span><br><span class="k">IO:</span> ' + esc(c.io) + '<br><span class="pill">' + ic('check', 'sm') + cnt(c).d + '</span> <span class="pill bad">✗ ' + cnt(c).e + '</span> <span class="k">' + esc(c.shera.slice(0, 60)) + '</span></div>').join('') : '<div class="card k" style="text-align:center">या गाळणीत प्रकरणे नाहीत.</div>');
+  const pr = list;
+  setBar(pr.length ? '<button class="btn sec" id="pa">' + ic('printer') + ' सर्व टिपणी छापा (' + pr.length + ')</button>' : '');
+  if (pr.length) $('#pa').onclick = () => openPrint(pr);
+  $('#rq').oninput = e => { rdQ = e.target.value; const p = e.target.selectionStart; rdHome(); $('#app').insertAdjacentHTML('afterbegin', banner()); const n = $('#rq'); n.focus(); n.setSelectionRange(p, p); };
+  document.querySelectorAll('.chip[data-f]').forEach(b => b.onclick = () => { rdF = b.dataset.f; render(); });
+  document.querySelectorAll('.chip[data-p]').forEach(b => b.onclick = () => { rdPS = b.dataset.p; render(); });
+  document.querySelectorAll('.card[data-id]').forEach(el => el.onclick = () => go('rdCase', CASES.find(c => c.id === el.dataset.id)));
+}
+function defaultCourt(c) { if (c.kind === 'AD') return 'JMFC'; const hs = headsOf('G').filter(h => (c.heads || []).indexOf(h.head) >= 0); return hs.some(h => h.court === 'सत्र') ? 'SESS' : 'JMFC'; }
+function rdCase() {
+  const c = CUR; setHead(crNo(c), c.ps + ' · ' + kindLbl(c), true);
+  const s = summary(c), A = c.kind === 'AD';
+  if (!c._lt) c._lt = s.err.length ? 'T' : 'M';
+  if (!c._court) c._court = c.court && c.court !== 'JMFC' ? c.court : defaultCourt(c);
+  if (!c._closing) c._closing = 'court';
+  const its = itemsFor(c);
+  $('#app').innerHTML = '<div class="card"><b>' + esc(c.kalam) + ' ' + esc(c.act) + '</b>' + (c.kind === 'G' && c.rt !== 'दोषारोपपत्र' ? ' <span class="k">· ' + esc(c.rt) + '</span>' : '') + '<br><span class="k">' + (A ? 'खबर देणार' : 'फिर्यादी') + ':</span> ' + esc(c.complainant) + '<br><span class="k">' + (A ? 'मृतक' : 'आरोपी') + ':</span> ' + esc(c.accused) + '<br><span class="k">IO:</span> ' + esc(c.io) + ' · <span class="k">डायरी:</span> ' + esc(c.diary) + '</div>' +
+    (c.letter ? '<div class="card okc"><b>' + ic('badge-check') + ' पत्र झाले</b> <span class="k">' + esc(c.letter.name || '') + '</span><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sec sm" id="lv">' + ic('eye') + ' पत्र पहा / बदल करा</button>' + (c.letter.docxDownload ? '<a class="btn sec sm" target="_blank" href="' + esc(c.letter.docxDownload) + '">Word</a>' : '') + (c.letter.pdfDownload ? '<a class="btn sec sm" target="_blank" href="' + esc(c.letter.pdfDownload) + '">PDF</a>' : '') + '</div></div>' : '') +
+    '<div class="grp">विधी अधिकाऱ्यांची चेकलिस्ट <span class="k" style="font-weight:400">(गरज असेल तरच बदला: टॅप करा)</span></div>' +
+    its.map(i => { const st = c.st[i.key] || 0; return '<div class="it" data-k="' + esc(i.key) + '"><div class="tk ' + (st === 1 ? 'y' : st === 2 ? 'n' : '') + '">' + (st === 1 ? '✓' : st === 2 ? '✗' : '') + '</div><div style="flex:1">' + esc(i.item) + '</div>' + (st === 2 ? '<label class="sw" data-inc="' + esc(i.key) + '"><input type="checkbox" ' + (isInc(c, i) ? 'checked' : '') + '>पत्रात</label>' : '') + '</div>'; }).join('') +
+    '<div class="grp">आणखी त्रुटी जोडा</div><div class="card">' + (c.rdErr || []).map((x, i) => '<div class="srow"><span style="font-size:14px">' + esc(x) + '</span><button class="x" data-rx="' + i + '">' + ic('x') + '</button></div>').join('') +
+    '<div style="display:flex;gap:8px;margin-top:8px"><input class="in" id="ex" list="dlErr" placeholder="नवीन त्रुटी लिहा / निवडा" style="flex:1"><button class="btn sm" id="exa" style="border-radius:10px">' + ic('plus') + '</button></div></div>' +
+    '<div class="grp">विधी अधिकारी यांचा शेरा</div><div class="card">' + (esc(c.shera) || '—') + '</div>' +
+    '<div class="grp">तुमचा शेरा (टिपणीच्या तिसऱ्या स्तंभात)</div><textarea class="in" id="sd" placeholder="उपविभागीय पोलीस अधिकारी यांचा शेरा">' + esc(c.sd || '') + '</textarea>' +
+    '<div class="grp">पत्राचा प्रकार <span class="k" style="font-weight:400">(आपोआप: ' + (s.err.length ? 'त्रुटी असल्याने त्रुटी पत्र' : 'त्रुटी नसल्याने मंजुरी पत्र') + ')</span></div>' +
+    '<div class="seg" id="sgT"><button data-v="M" class="' + (c._lt === 'M' ? 'on' : '') + '">मंजुरी पत्र</button><button data-v="T" class="' + (c._lt === 'T' ? 'on' : '') + '">त्रुटी पत्र</button></div>' +
+    (!A && c._lt === 'M' ? '<div class="lab">कोणाकडे पाठवायचे</div><div class="seg" id="sgC"><button data-v="JMFC" class="' + (c._court === 'JMFC' ? 'on' : '') + '">JMFC / ठाणेदार</button><button data-v="SESS" class="' + (c._court === 'SESS' ? 'on' : '') + '">सत्र (अपर पो.अ.)</button></div>' : '') +
+    (!A && c._lt === 'T' && !isFinal(c.rt) ? '<div class="lab">पत्राचा शेवट</div><div class="seg" id="sgL"><button data-v="court" class="' + (c._closing === 'court' ? 'on' : '') + '">सरकारी अभियोक्ता</button><button data-v="return" class="' + (c._closing === 'return' ? 'on' : '') + '">फेरपडताळणी</button><button data-v="addlsp" class="' + (c._closing === 'addlsp' ? 'on' : '') + '">अपर पो.अ.</button></div>' : '');
+  setBar('<button class="btn sec" id="b1">' + ic('printer') + ' टिपणी</button><button class="btn" id="b2">' + ic('file-pen') + ' ' + (c.letter ? 'नवे पत्र बनवा' : 'पत्र बनवा') + '</button>');
+  $('#app').onclick = e => {
+    const it = e.target.closest('.it'); const sw = e.target.closest('.sw');
+    if (sw) { const k = sw.dataset.inc, on = sw.querySelector('input').checked; if (on) delete c.inc[k]; else c.inc[k] = false; return; }
+    if (it) { const k = it.dataset.k, s2 = ((c.st[k] || 0) + 1) % 3; if (s2) c.st[k] = s2; else delete c.st[k]; c._lt = null; rdKeep(); }
+    const rx = e.target.closest('[data-rx]'); if (rx) { c.rdErr.splice(+rx.dataset.rx, 1); c._lt = null; rdKeep(); }
+    const sg = e.target.closest('.seg button'); if (sg) { const id = sg.parentElement.id; if (id === 'sgT') c._lt = sg.dataset.v; else if (id === 'sgC') c._court = sg.dataset.v; else c._closing = sg.dataset.v; rdKeep(); }
+  };
+  $('#sd').oninput = e => c.sd = e.target.value;
+  $('#exa').onclick = () => { const v = $('#ex').value.trim(); if (!v) return; c.rdErr = c.rdErr || []; c.rdErr.push(v); c._lt = null; rdKeep(); };
+  $('#ex').onkeydown = e => { if (e.key === 'Enter') $('#exa').click(); };
+  if ($('#lv')) $('#lv').onclick = () => openSavedLetter(c);
+  $('#b1').onclick = () => openPrint([c]);
+  $('#b2').onclick = () => makeLetter(c);
+  fillLists();
+}
+function rdKeep() { const c = CUR, sd = $('#sd') ? $('#sd').value : c.sd; c.sd = sd; const y = $('#app').scrollTop; rdCase(); $('#app').scrollTop = y; }
+
+/* ---------- पत्राची मांडणी (कोणत्या प्रकारात, कोणती माहिती) ---------- */
+function firstName(s) { return String(s || '').split(',')[0].trim(); }
+const NB = n => '\u00a0'.repeat(n);
+function adParas(c) {
+  const p = c.psl, num = String(c.no).split('/')[0].trim();
+  const intro = 'उपरोक्त विषयान्वये सादर आहे की, पो.स्टे. ' + c.ps + ' येथे अकस्मात मृत्यू क्र. ' + num + '/' + c.year + ' कलम ' + (c.kalam || '194') + ' ' + (c.act || 'बिएनएसएस') + ' मधिल समरी क्रं. ' + NB(9) + '/' + c.year + ' दि. ' + NB(4) + '/' + NB(4) + '/' + c.year + ' अन्वये दाखल मर्गाची कागदपत्रे पडताळणी करून मर्ग समरी तयार करण्याची परवानगी मिळणेकरीता प्राप्त झाली आहेत.';
+  if (!p || !(p.hak || '').trim()) {
+    return [intro + ' सदर मर्गामध्ये घटनास्थळ व इन्क्वेस्ट पंचनामा करण्यात आला असून नातेवाईक व साक्षीदार यांचे बयान नोंदविले असता त्यांनी मृतकाच्या मरणाबाबत कोणताही संशय व्यक्त केला नाही. सबब सदर मर्गामध्ये अंतिम समरी तयार करून मंजुरीची ' + REC];
+  }
+  const out = [intro + ' सदर मर्गाची थोडक्यात हकीकत अशी की, ' + p.hak.trim()];
+  const n = String(p.n || '').trim();
+  out.push(('सदर मर्गाच्या चौकशीमध्ये ' + (p.pancha || '').trim() + ' तसेच नातेवाईक व साक्षीदार अशा एकूण ' + (n ? n + ' जणांचे' : 'काही जणांचे') + ' बयाण नोंदविण्यात आले असून ' + (p.sum || '').trim() + ' मृतकाच्या मरणात कोणाचाही शक किंवा संशय आढळून आलेला नाही.').replace(/\s+/g, ' '));
+  if ((p.pm || '').trim()) out.push(p.pm.trim() + ' ' + ((p.pend || '').trim() || 'कोणताही अहवाल प्रलंबित नाही.'));
+  else if ((p.pend || '').trim()) out.push(p.pend.trim());
+  out.push('एकंदरीत मर्ग चौकशी अंती ' + (p.concl || '').trim() + ' सबब सदर मर्गमध्ये ' + (p.sadar || '').trim() + ' या सदराखाली मर्ग समरी तयार करण्याची परवानगी मिळण्यास ' + REC);
+  return out;
+}
+function letterSpec(c) {
+  const A = c.kind === 'AD', s = summary(c), type = c._lt || 'M', num = String(c.no).split('/')[0].trim();
+  const d = { ps: c.ps, case_no: num, case_year: c.year, sections: c.kalam || (A ? '194' : ''), act: c.act || (A ? 'बिएनएसएस' : 'बिएनएस'), ps_javak_no: c.psj || '', ps_javak_date: c.psd || '',
+    person_name: firstName(c.accused), report_type: A ? 'मर्ग समरी' : c.rt, io_name: c.io, errors: s.err };
+  let kind;
+  if (A) {
+    if (type === 'T') kind = 'AD_TRUTI';
+    else {
+      kind = 'AD_MANJURI'; d.ad_paras = adParas(c);
+      const hl = ['इन्क्वेस्ट पंचनामा', 'घटनास्थळ पंचनामा', 'कोणाचाही शक किंवा संशय आढळून आलेला नाही.']; (d.ad_paras.join(' ').match(/“[^”]{3,200}”/g) || []).forEach(x => hl.push(x.replace(/[“”]/g, '')));
+      d.highlight_phrases = hl; d.conclusion_phrase = c.psl && c.psl.sadar ? c.psl.sadar : ''; d.recommend_phrase = REC;
+    }
+  } else if (type === 'T') { kind = 'DP_TRUTI'; d.closing = isFinal(c.rt) ? 'court' : (c._closing || 'court'); }
+  else if (c._court === 'SESS') { kind = 'DP_ADDLSP'; d.hakikat = c.desc; d.done_lines = s.done; }
+  else { kind = 'DP_MANJURI'; }
+  return { kind: kind, d: d };
+}
+async function makeLetter(c) {
+  const spec = letterSpec(c);
+  if ((spec.kind === 'AD_TRUTI' || spec.kind === 'DP_TRUTI') && !spec.d.errors.length) { toast('त्रुटी पत्रासाठी किमान एक त्रुटी हवी', true); return; }
+  if (c.letter && !confirm('या प्रकरणाचे पत्र आधी बनले आहे. नवे पत्र बनवायचे? (नवा जावक क्रमांक पडेल)')) return;
+  try {
+    c.court = c._court || c.court;
+    const saved = await call('माहिती जतन करत आहे…', 'saveCase', cleanCase(c));
+    CUR = upsert(Object.assign(saved, { _lt: c._lt, _court: c._court, _closing: c._closing }));
+    const r = await call('पत्र तयार करत आहे (Word + PDF)…', 'makeLetter', CUR.id, spec.kind, spec.d);
+    if (r.case) { CUR = upsert(Object.assign(r.case, { _lt: c._lt, _court: c._court, _closing: c._closing })); }
+    r.caseId = CUR.id;
+    showPreview(r, r.name);
+  } catch (e) { }
+}
+async function openSavedLetter(c) {
+  try { const r = await call('पत्र उघडत आहे…', 'loadCaseLetter', c.id); r.caseId = c.id; showPreview(r, r.name); } catch (e) { }
+}
+
+/* ---------- पत्र पूर्वावलोकन व बदल ---------- */
+let PVR = null, PVEDIT = false, PVDIRTY = false;
+function paraHtml(p) {
+  let html = '', pos = 0;
+  const marks = (p.marks || []).slice().sort((a, b) => a[0] - b[0]);
+  marks.forEach(mk => { if (mk[0] < pos) return; html += esc(p.t.slice(pos, mk[0])) + '<span style="' + (mk[2] ? 'font-weight:700;' : '') + (mk[3] ? 'text-decoration:underline;' : '') + '">' + esc(p.t.slice(mk[0], mk[1])) + '</span>'; pos = mk[1]; });
+  html += esc(p.t.slice(pos)) || '&nbsp;';
+  return '<p data-al="' + p.align + '" data-in="' + p.indent + '" data-fi="' + p.first + '" data-bf="' + p.before + '" data-af="' + p.after + '" data-ln="' + p.line + '" data-sz="' + (p.size || 12) + '" data-bd="' + (p.bold ? 1 : 0) + '"' +
+    ' style="text-align:' + p.align + ';margin-left:' + p.indent + 'pt;text-indent:' + (p.first - p.indent) + 'pt;margin-top:' + p.before + 'pt;margin-bottom:' + p.after + 'pt;line-height:' + p.line + ';font-size:' + (p.size || 12) + 'pt;font-weight:' + (p.bold ? 700 : 400) + '">' + html + '</p>';
+}
+function renderSheet() {
+  const pv = PVR.preview, m = pv.margins || [57, 57, 51, 71], sh = $('#pvSheet');
+  sh.style.padding = m[0] + 'pt ' + m[1] + 'pt ' + m[2] + 'pt ' + m[3] + 'pt';
+  sh.style.fontFamily = "'" + (pv.font || 'Noto Sans Devanagari') + "','Noto Sans Devanagari','Mukta',sans-serif";
+  sh.innerHTML = pv.paras.map(paraHtml).join('');
+  PVDIRTY = false; updPages(); fitPv();
+}
+function showPreview(r, title) {
+  const pv = r.preview; if (!pv || !pv.paras) { if (r.pdfUrl) window.open(r.pdfUrl, '_blank'); return; }
+  PVR = r; $('#pvTitle').textContent = title || 'पत्र'; setLinks(r);
+  $('#pvEditBtn').style.display = r.docId ? '' : 'none'; $('#pv').classList.add('on'); setEdit(false); renderSheet();
+}
+function setLinks(r) {
+  const set = (id, u) => { const a = $(id); a.href = u || '#'; a.style.display = u ? '' : 'none'; };
+  set('#pvWord', r.docxDownload); set('#pvPdf', r.pdfDownload); $('#pvPdf').dataset.v = r.pdfUrl || '';
+}
+function updPages() {
+  const h = $('#pvSheet').scrollHeight, n = Math.max(1, Math.ceil((h - 4) / 1122.5)), el = $('#pvPages');
+  el.textContent = n === 1 ? '✓ A4 – 1 पान' : '⚠ अंदाजे ' + n + ' पाने'; el.className = 'pvPg' + (n === 1 ? '' : ' warn');
+}
+function fitPv() {
+  const sh = $('#pvSheet'), w = $('#pvScroll').clientWidth - 22, full = sh.offsetWidth || 794, k = Math.min(1, w / full);
+  sh.style.transform = k < 1 ? 'scale(' + k + ')' : ''; sh.style.marginBottom = k < 1 ? (-(1 - k) * sh.offsetHeight) + 'px' : ''; sh.style.marginLeft = k < 1 ? '0' : 'auto';
+}
+function setEdit(on) {
+  PVEDIT = on; const sh = $('#pvSheet'); sh.contentEditable = on ? 'true' : 'false'; sh.classList.toggle('edit', on);
+  $('#pvSave').style.display = on ? '' : 'none'; $('#pvKd').style.display = on ? '' : 'none'; KDC = null;
+  $('#pvEditBtn').innerHTML = on ? ic('x') + ' बदल रद्द' : ic('pencil') + ' बदल करा'; $('#pvHint').classList.toggle('on', on);
+  if (on) { try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) { } sh.focus(); }
+  fitPv();
+}
+function toggleEdit() { if (PVEDIT && PVDIRTY && !confirm('केलेले बदल जतन न करता रद्द करायचे?')) return; if (PVEDIT) renderSheet(); setEdit(!PVEDIT); }
+$('#pvSheet').addEventListener('input', () => { PVDIRTY = true; updPages(); });
+function parasFromDom() {
+  const out = []; let prev = {};
+  Array.from($('#pvSheet').children).forEach(el => {
+    if (!/^(P|DIV)$/.test(el.tagName)) return;
+    const d = el.dataset, g = k => d[k] !== undefined ? d[k] : prev[k], baseBold = g('bd') === '1';
+    let t = ''; const marks = [];
+    (function walk(n, b, u) {
+      n.childNodes.forEach(cn => {
+        if (cn.nodeType === 3) { const s = cn.nodeValue.replace(/ /g, ' '); if (!s) return; const a = t.length; t += s; const mb = b && !baseBold; if (mb || u) marks.push([a, t.length, mb, u]); }
+        else if (cn.nodeType === 1) { if (cn.tagName === 'BR') { t += '\n'; return; } const cs = getComputedStyle(cn); walk(cn, b || /^(B|STRONG)$/.test(cn.tagName) || parseInt(cs.fontWeight, 10) >= 600, u || cn.tagName === 'U' || (cs.textDecorationLine || '').indexOf('underline') >= 0); }
+      });
+    })(el, false, false);
+    t = t.replace(/\n+$/, ''); if (!t.trim()) { t = ''; marks.length = 0; }
+    prev = { al: g('al'), in: g('in'), fi: g('fi'), bf: g('bf'), af: g('af'), ln: g('ln'), sz: g('sz'), bd: g('bd') };
+    out.push({ t: t, align: g('al') || 'left', indent: +g('in') || 0, first: +g('fi') || 0, before: +g('bf') || 0, after: +g('af') || 0, line: +g('ln') || 1.15, size: +g('sz') || 12, bold: baseBold, marks: marks });
+  });
+  return out;
+}
+async function saveEdit() {
+  const paras = parasFromDom(); if (!paras.some(p => p.t)) { toast('पत्र रिकामे आहे', true); return; }
+  const r = PVR; let res;
+  try { res = await call('बदल जतन करत आहे (Word + PDF अद्ययावत)…', 'saveEditedLetter', { docId: r.docId, docxId: r.docxId, pdfId: r.pdfId, name: r.name, font: r.preview.font, recordNo: r.recordNo, paras: paras }, r.caseId || null); } catch (e) { return; }
+  Object.assign(r, res); r.preview.paras = paras; setLinks(r); setEdit(false); renderSheet(); toast('बदल जतन झाले. Word व PDF अद्ययावत.');
+}
+function printLetter() {
+  if (isMob() && !PVDIRTY) { const h = $('#pvPdf') && ($('#pvPdf').dataset.v || $('#pvPdf').href), m = /\/d\/([\w-]+)|[?&]id=([\w-]+)/.exec(h || ''); if (m) { const w = window.open('', '_blank'); call('PDF आणत आहे…', 'pdfData', m[1] || m[2]).then(r => showPdf(r.b64, 'पत्र', w)).catch(() => { if (w) w.close(); }); return; } }
+  const sh = $('#pvSheet'), pv = PVR.preview, m = pv.margins || [57, 57, 51, 71];
+  const font = "'" + (pv.font || 'Noto Sans Devanagari') + "','Noto Sans Devanagari','Mukta',sans-serif";
+  printHtml('<div class="sheetx" style="padding:' + m[0] + 'pt ' + m[1] + 'pt ' + m[2] + 'pt ' + m[3] + 'pt;font-family:' + font + '">' + sh.innerHTML + '</div>', '.sheetx{width:210mm;box-sizing:border-box;color:#000}.sheetx p{margin:0;white-space:pre-wrap;word-wrap:break-word}');
+}
+const isMob = () => (window.matchMedia && matchMedia('(pointer:coarse)').matches) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+function printHtml(body, css) {
+  const doc = '<!doctype html><html lang="mr"><head><meta charset="utf-8"><title>Scrutiny</title><link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet"><style>@page{size:A4;margin:0}html,body{margin:0;padding:0;background:#fff}' + css + '</style></head><body>' + body + '</body></html>';
+  if (isMob()) { // मोबाईल: नवीन पानात उघडून थेट प्रिंट (iPhone / Android)
+    try {
+      const w = window.open('', '_blank');
+      if (w) {
+        w.document.open(); w.document.write(doc); w.document.close();
+        let done = false; const go = () => { if (done) return; done = true; try { w.focus(); w.print(); } catch (e) { } };
+        try { w.document.fonts.ready.then(() => setTimeout(go, 300)); } catch (e) { } setTimeout(go, 2500);
+        return;
+      }
+    } catch (e) { }
+    toast('पॉप-अप रोखला गेला आहे. ब्राउझरमध्ये या साइटसाठी पॉप-अप परवानगी द्या.', true);
+  }
+  try {
+    const f = document.createElement('iframe'); f.setAttribute('aria-hidden', 'true'); f.style.cssText = 'position:fixed;left:-10000px;top:0;width:210mm;height:297mm;border:0';
+    f.onload = () => { const w = f.contentWindow; let done = false; const once = () => { if (done) return; done = true; try { w.focus(); w.print(); } catch (e) { window.print(); } setTimeout(() => f.remove(), 60000); };
+      try { w.document.fonts.ready.then(() => setTimeout(once, 150)); } catch (e) { } setTimeout(once, 2500); };
+    document.body.appendChild(f); f.srcdoc = doc;
+  } catch (e) { window.print(); }
+}
+function closePv() { if (PVEDIT && PVDIRTY && !confirm('केलेले बदल जतन केलेले नाहीत. तरीही बंद करायचे?')) return; setEdit(false); KD_ON = false; kdUI(); $('#pv').classList.remove('on'); if (ME && ME.role === 'RD') { reloadCases().then(() => { if (view === 'rdCase' && CUR) { CUR = CASES.find(x => x.id === CUR.id) || CUR; } render(); }).catch(() => { }); } }
+window.addEventListener('resize', () => { if ($('#pv').classList.contains('on')) fitPv(); });
+function toggleKD() { KD_ON = !KD_ON; KDC = null; kdUI(); $('#pvSheet').focus(); }
+function kdUI() { const b = $('#pvKd'); b.innerHTML = ic('keyboard') + ' KD: ' + (KD_ON ? 'चालू' : 'बंद'); b.classList.toggle('on', KD_ON); $('#kdn').style.display = (PVEDIT && KD_ON) ? 'block' : 'none';  const g = $('#kdG'); if (g) g.classList.toggle('on', KD_ON); }
+
+/* ---------- टिपणी पत्र (छापण्यासाठी) ---------- */
+const rowH = (l, v, one) => '<div class="r"><span class="l">' + String(l).replace(/\s*:-?\s*$/, '') + '</span><b' + (one ? ' class="one"' : '') + '>' + esc(v || '') + '</b></div>';
+function tipaniData(c) {
+  const A = c.kind === 'AD', s = summary(c), no = numYr(c);
+  const rows = A ? [['खबर देणार नाव', c.complainant], ['दाखल ता.व वेळ', c.dt], ['मृतक नाव', c.accused], ['मृत्यू ता. वेळ', c.arrest]]
+    : [['फिर्यादी नाव', c.complainant], ['दाखल ता.व वेळ', c.dt], ['आरोपीचे नाव', c.accused], ['आरोपी अटक ता. वेळ', c.arrest]];
+  rows.push(['तपासी अधिकारी/अंमलदार', c.io], ['केस डायरी क्र. व दि.', c.diary], ['थोडक्यात घटनेचे वर्णन', (c.heads && c.heads.length) ? c.heads[0] : String(c.desc || '').split(/[.।\n]/)[0].slice(0, 90)]);
+  return { top3: [['पो. स्टे.', c.ps], [A ? 'मर्ग क्र.' : 'अप. क्र.', no], ['कलम', (c.kalam || '') + ' ' + (c.act || '')]], rows: rows.map(r => [r[0], r[1] || '']), done: s.done, err: s.err, shera: c.shera || '', date: fmtDate(c.shd) || '', sd: c.sd || '' };
+}
+function pdfBlobUrl(b64) { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return URL.createObjectURL(new Blob([u], { type: 'application/pdf' })); }
+function showPdf(b64, name, w) {
+  const url = pdfBlobUrl(b64), fn = (name || 'Scrutiny') + '.pdf';
+  if (w && !w.closed) { try { w.location.href = url; toast('PDF उघडली: ⋮ / Share → Print'); return; } catch (e) { } }
+  const ov = document.createElement('div'); ov.className = 'ov mod';
+  ov.innerHTML = '<div class="mbx"><h3>PDF तयार</h3><p class="k">PDF उघडा, मग ⋮ / Share → Print. किंवा फोनमध्ये साठवा.</p><a class="btn" style="width:100%;text-align:center;margin-bottom:8px" target="_blank" href="' + url + '">PDF उघडा</a><a class="btn sec" style="width:100%;text-align:center;margin-bottom:8px" download="' + esc(fn) + '" href="' + url + '">फोनमध्ये साठवा</a><button class="btn sec" style="width:100%;margin-bottom:8px" id="pdsh">Share / Print</button><button class="btn sec" style="width:100%" id="tpx">बंद</button></div>';
+  $('#wrap').appendChild(ov); $('#tpx').onclick = () => ov.remove();
+  $('#pdsh').onclick = async () => { try { const f = new File([await (await fetch(url)).blob()], fn, { type: 'application/pdf' }); if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], title: fn }); else toast('या फोनवर Share चालत नाही; "PDF उघडा" वापरा'); } catch (e) { } };
+}
+async function tipaniPdf(list) {
+  const w = window.open('', '_blank'); // क्लिकवरच उघडावी लागते, म्हणून आधी उघडतो
+  try {
+    const r = await call('PDF बनवत आहे…', 'makeTipani', list.map(tipaniData));
+    showPdf(r.pdfB64, r.name, w);
+  } catch (e) { if (w) w.close(); }
+}
+function sheetHtml(c, i, t) {
+  const A = c.kind === 'AD', s = summary(c);
+  const no = numYr(c);
+  const r3 = x => '<div class="r3">' + x + '</div>';
+  const top = A ? r3(rowH('पो. स्टे.', c.ps) + rowH('मर्ग क्र.', no) + rowH('कलम', c.kalam + ' ' + c.act)) + rowH('खबर देणार नाव :-', c.complainant) + rowH('दाखल ता.व वेळ :-', c.dt) + rowH('मृतक नाव :-', c.accused) + rowH('मृत्यू ता. वेळ :-', c.arrest)
+    : r3(rowH('पो. स्टे.', c.ps) + rowH('अप. क्र.', no) + rowH('कलम', c.kalam + ' ' + c.act)) + rowH('फिर्यादी नाव :-', c.complainant) + rowH('दाखल ता.व वेळ :-', c.dt) + rowH('आरोपीचे नाव :-', c.accused) + rowH('आरोपी अटक ता. वेळ :-', c.arrest);
+  return '<div class="sh"><div class="t1">टिपणी पत्र</div><div class="t2">उपविभागीय पोलीस अधिकारी कार्यालय, नागपूर विभाग</div>' + top + rowH('तपासी अधिकारी/अंमलदार :-', c.io) + rowH('केस डायरी क्र. व दि.', c.diary) + rowH('थोडक्यात घटनेचे वर्णन :-', (c.heads && c.heads.length) ? c.heads[0] : String(c.desc || '').split(/[.।\n]/)[0].slice(0, 90), 1) +
+    '<table><thead><tr><th style="width:46%">केलेला तपास</th><th style="width:34%">त्रुटी व विधी अधिकारी यांचा शेरा</th><th>उपविभागीय पोलीस अधिकारी यांचा शेरा</th></tr></thead><tbody><tr><td><ol>' + s.done.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></td>' +
+    '<td><h4>त्रुटी</h4><ol>' + (s.err.map(x => '<li>' + esc(x) + '</li>').join('') || '<li style="list-style:none">—</li>') + '</ol><div class="dv"><h4>शेरा</h4>' + esc(c.shera) + '<div class="sg">' + esc(fmtDate(c.shd) || '') + '<br>विधी अधिकारी</div></div></td><td>' + (c.sd ? '<h4>शेरा</h4>' + esc(c.sd) : '') + '</td></tr></tbody><tfoot><tr><td colspan="3" class="tfc"></td></tr></tfoot></table>' +
+    '</div>';
+}
+function openPrint(list) {
+  const ov = document.createElement('div'); ov.className = 'ov';
+  ov.innerHTML = '<div class="top"><div class="row"><button class="back" id="xo">' + ic('x') + '</button><div style="flex:1"><h1>टिपणी पत्र · ' + list.length + ' पान' + (list.length > 1 ? 'े' : '') + '</h1><small>तुमच्या नमुन्यातील मांडणी (A4)</small></div></div></div>' +
+    '<div class="ovb" id="ovb">' + list.map((c, i) => '<div class="sheetbox">' + sheetHtml(c, i + 1, list.length) + '</div>').join('') + '</div><div class="bar" style="bottom:0;display:flex;gap:8px"><button class="btn" id="pp" style="flex:1">' + ic('printer') + ' थेट छापा</button><button class="btn sec" id="pdfb" style="flex:1">' + ic('download') + ' PDF</button></div>';
+  $('#wrap').appendChild(ov);
+  const fit = () => { const w = $('#ovb').clientWidth - 12, z = Math.min(1, w / 794); document.querySelectorAll('.sheetbox').forEach(b => { b.style.width = 794 * z + 'px'; b.style.minHeight = 1123 * z + 'px'; b.firstElementChild.style.zoom = z; }); };
+  fit(); $('#xo').onclick = () => ov.remove();
+  $('#pdfb').onclick = () => tipaniPdf(list);
+  $('#pp').onclick = () => printHtml(list.map((c, i) => '<table class="pgw"><thead><tr><td><div class="sp"></div></td></tr></thead><tbody><tr><td>' + sheetHtml(c, i + 1, list.length) + '</td></tr></tbody><tfoot><tr><td><div class="sp"></div></td></tr></tfoot></table>').join(''), PRINT_CSS + '.pgw{width:100%;border-collapse:collapse;page-break-after:always}.pgw:last-child{page-break-after:auto}.pgw>thead{display:table-header-group}.pgw>tfoot{display:table-footer-group}.pgw>thead>tr>td,.pgw>tfoot>tr>td{padding:0;border:0}.sp{height:14mm}.pgw>tbody>tr>td{padding:0 18mm;border:0;vertical-align:top}.sh{box-shadow:none}');
+}
+
+let KD_ON=false; try { KD_ON = localStorage.getItem('scr_kd') === '1'; } catch (e) { }
+const KD_PAIRS_C = [
+  ["ñ", "॰"],
+  ["Q+Z", "QZ+"],
+  ["sas", "sa"],
+  ["aa", "a"],
+  [")Z", "र्द्ध"],
+  ["ZZ", "Z"],
+  ["‘", "\""],
+  ["’", "\""],
+  ["“", "'"],
+  ["”", "'"],
+  ["å", "०"],
+  ["ƒ", "१"],
+  ["„", "२"],
+  ["…", "३"],
+  ["†", "४"],
+  ["‡", "५"],
+  ["ˆ", "६"],
+  ["‰", "७"],
+  ["Š", "८"],
+  ["‹", "९"],
+  ["¶+", "फ़्"],
+  ["d+", "क़"],
+  ["[+k", "ख़"],
+  ["[+", "ख़्"],
+  ["x+", "ग़"],
+  ["T+", "ज़्"],
+  ["t+", "ज़"],
+  ["M+", "ड़"],
+  ["<+", "ढ़"],
+  ["Q+", "फ़"],
+  [";+", "य़"],
+  ["j+", "ऱ"],
+  ["u+", "ऩ"],
+  ["Ùk", "त्त"],
+  ["Ù", "त्त्"],
+  ["Dr", "क्त"],
+  ["–", "दृ"],
+  ["—", "कृ"],
+  ["é", "न्न"],
+  ["™", "न्न्"],
+  ["à", "ह्न"],
+  ["á", "ह्य"],
+  ["â", "हृ"],
+  ["ã", "ह्म"],
+  ["ºz", "ह्र"],
+  ["º", "ह्"],
+  ["í", "द्द"],
+  ["{k", "क्ष"],
+  ["{", "क्ष्"],
+  ["=k", "त्र"],
+  ["=", "त्र"],
+  ["«", "त्र्"],
+  ["Nî", "छ्य"],
+  ["Vî", "ट्य"],
+  ["Bî", "ठ्य"],
+  ["Mî", "ड्य"],
+  ["<î", "ढ्य"],
+  ["|", "द्य"],
+  ["K", "ज्ञ"],
+  ["}", "द्व"],
+  ["J", "श्र"],
+  ["Vª", "ट्र"],
+  ["Mª", "ड्र"],
+  ["<ª", "ढ्र"],
+  ["Nª", "छ्र"],
+  ["Ø", "क्र"],
+  ["Ý", "फ्र"],
+  ["nzZ", "र्द्र"],
+  ["æ", "द्र"],
+  ["ç", "प्र"],
+  ["Á", "प्र"],
+  ["xz", "ग्र"],
+  ["#", "रु"],
+  [":", "रू"],
+  ["v‚", "ऑ"],
+  ["vks", "ओ"],
+  ["vkS", "औ"],
+  ["vk", "आ"],
+  ["v", "अ"],
+  ["b±", "ईं"],
+  ["Ã", "ई"],
+  ["bZ", "ई"],
+  ["b", "इ"],
+  ["m", "उ"],
+  ["Å", "ऊ"],
+  [",s", "ऐ"],
+  [",", "ए"],
+  ["_", "ऋ"],
+  ["ô", "क्क"],
+  ["d", "क"],
+  ["Dk", "क"],
+  ["D", "क्"],
+  ["[k", "ख"],
+  ["[", "ख्"],
+  ["x", "ग"],
+  ["Xk", "ग"],
+  ["X", "ग्"],
+  ["Ä", "घ"],
+  ["?k", "घ"],
+  ["?", "घ्"],
+  ["³", "ङ"],
+  ["pkS", "चै"],
+  ["p", "च"],
+  ["Pk", "च"],
+  ["P", "च्"],
+  ["N", "छ"],
+  ["t", "ज"],
+  ["Tk", "ज"],
+  ["T", "ज्"],
+  [">", "झ"],
+  ["÷", "झ्"],
+  ["¥", "ञ"],
+  ["ê", "ट्ट"],
+  ["ë", "ट्ठ"],
+  ["V", "ट"],
+  ["B", "ठ"],
+  ["ì", "ड्ड"],
+  ["ï", "ड्ढ"],
+  ["M", "ड"],
+  ["<", "ढ"],
+  [".k", "ण"],
+  [".", "ण्"],
+  ["r", "त"],
+  ["Rk", "त"],
+  ["R", "त्"],
+  ["Fk", "थ"],
+  ["F", "थ्"],
+  [")", "द्ध"],
+  ["n", "द"],
+  ["/k", "ध"],
+  ["èk", "ध"],
+  ["/", "ध्"],
+  ["Ë", "ध्"],
+  ["è", "ध्"],
+  ["u", "न"],
+  ["Uk", "न"],
+  ["U", "न्"],
+  ["i", "प"],
+  ["Ik", "प"],
+  ["I", "प्"],
+  ["Q", "फ"],
+  ["¶", "फ्"],
+  ["c", "ब"],
+  ["Ck", "ब"],
+  ["C", "ब्"],
+  ["Hk", "भ"],
+  ["H", "भ्"],
+  ["e", "म"],
+  ["Ek", "म"],
+  ["E", "म्"],
+  [";", "य"],
+  ["¸", "य्"],
+  ["j", "र"],
+  ["y", "ल"],
+  ["Yk", "ल"],
+  ["Y", "ल्"],
+  ["G", "ळ"],
+  ["o", "व"],
+  ["Ok", "व"],
+  ["O", "व्"],
+  ["'k", "श"],
+  ["'", "श्"],
+  ["\"k", "ष"],
+  ["\"", "ष्"],
+  ["l", "स"],
+  ["Lk", "स"],
+  ["L", "स्"],
+  ["g", "ह"],
+  ["È", "ीं"],
+  ["z", "्र"],
+  ["Ì", "द्द"],
+  ["Í", "ट्ट"],
+  ["Î", "ट्ठ"],
+  ["Ï", "ड्ड"],
+  ["Ñ", "कृ"],
+  ["Ò", "भ"],
+  ["Ó", "्य"],
+  ["Ô", "ड्ढ"],
+  ["Ö", "झ्"],
+  ["Ük", "श"],
+  ["Ü", "श्"],
+  ["‚", "ॉ"],
+  ["ks", "ो"],
+  ["kS", "ौ"],
+  ["k", "ा"],
+  ["h", "ी"],
+  ["q", "ु"],
+  ["w", "ू"],
+  ["`", "ृ"],
+  ["s", "े"],
+  ["S", "ै"],
+  ["a", "ं"],
+  ["¡", "ँ"],
+  ["%", "ः"],
+  ["W", "ॅ"],
+  ["•", "ऽ"],
+  ["·", "ऽ"],
+  ["~j", "्र"],
+  ["~", "्"],
+  ["\\", "?"],
+  ["+", "़"],
+  ["^", "‘"],
+  ["*", "’"],
+  ["Þ", "“"],
+  ["ß", "”"],
+  ["¼", "("],
+  ["½", ")"],
+  ["¿", "{"],
+  ["À", "}"],
+  ["¾", "="],
+  ["A", "।"],
+  ["-", "."],
+  ["&", "-"],
+  ["Œ", "॰"],
+  ["]", ","],
+  ["@", "/"],
+  ["±", "Zं"],
+  ["Ê", "ीZ"],
+  ["¨", "ो"]
+];
+function kd2u(s) {
+  KD_PAIRS_C.forEach(p => { s = s.split(p[0]).join(p[1]); });
+  const C = '[क-हॐ]';
+  s = s.replace(new RegExp('f((?:' + C + '़?्)*' + C + '़?)', 'g'), '$1ि').replace(/f/g, 'ि');
+  s = s.replace(new RegExp('((?:' + C + '़?्)*' + C + '़?)([ािीुूृेैोौॉॅ]*)Z', 'g'), 'र्$1$2').replace(/Z/g, 'र्');
+  return s.replace(/ः-/g, ':-').replace(/्ा/g, '').replace(/ाे/g, 'ो').replace(/ाै/g, 'ौ').replace(/अा/g, 'आ');
+}
+let KDC = null, KDBUSY = false;
+function inSheet(el) { return el && el.id === 'pvSheet' && el.isContentEditable; }
+function kdIns(text) { KDBUSY = true; try { document.execCommand('insertText', false, text); } finally { KDBUSY = false; } }
+function kdCaret() { const s = getSelection(); return s.rangeCount ? s : null; }
+function kdAfter(st) { const s = kdCaret(); if (!s) return; st.node = s.anchorNode; st.start = s.anchorOffset - st.out.length; }
+/* आधी टाइप केलेला भाग थेट बदलतो (selection वापरत नाही – जोडाक्षर / मात्रा तुटू नयेत म्हणून) */
+function kdReplace(st, u) {
+  const n = st.node;
+  if (!n || !n.isConnected || n.nodeType !== 3 || n.data.length < st.start + st.out.length) return false;
+  n.data = n.data.slice(0, st.start) + u + n.data.slice(st.start + st.out.length);
+  const r = document.createRange(); r.setStart(n, st.start + u.length); r.collapse(true);
+  const s = kdCaret(); s.removeAllRanges(); s.addRange(r);
+  st.out = u;
+  document.getElementById('pvSheet').dispatchEvent(new Event('input', { bubbles: true }));
+  return true;
+}
+function kdSheetChar(ch) {
+  const s = kdCaret(); if (!s) return;
+  if (/\s/.test(ch)) { KDC = null; kdIns(ch); return; }
+  let st = KDC;
+  const atEnd = st && s.isCollapsed && s.anchorNode === st.node && s.anchorOffset === st.start + st.out.length;
+  if (!atEnd) { if (!s.isCollapsed) { document.execCommand('delete'); } st = KDC = { node: null, start: 0, raw: '', out: '' }; }
+  st.raw += ch;
+  const u = kd2u(st.raw);
+  if (!st.out) { kdIns(u); st.out = u; kdAfter(st); return; }
+  if (!kdReplace(st, u)) { KDC = null; kdIns(ch); }
+}
+function kdSheetBack() {
+  const st = KDC; if (!st) return false;
+  st.raw = st.raw.slice(0, -1);
+  const u = st.raw ? kd2u(st.raw) : '';
+  if (!kdReplace(st, u)) { KDC = null; return false; }
+  if (!st.raw) KDC = null;
+  return true;
+}
+document.addEventListener('beforeinput', e => {
+  if (!KD_ON || KDBUSY || !inSheet(e.target)) return;
+  if ((e.inputType === 'insertText' || e.inputType === 'insertReplacementText') && e.data) {
+    e.preventDefault(); Array.from(e.data).forEach(kdSheetChar);
+  } else if (e.inputType === 'deleteContentBackward' && KDC && KDC.raw) {
+    const s = kdCaret();
+    if (s && s.isCollapsed && s.anchorNode === KDC.node && s.anchorOffset === KDC.start + KDC.out.length) { e.preventDefault(); kdSheetBack(); return; }
+    KDC = null;
+  } else KDC = null;
+}, true);
+['mousedown', 'touchstart', 'focusin'].forEach(ev => document.addEventListener(ev, e => { if (inSheet(e.target)) KDC = null; }, true));
+document.addEventListener('keydown', e => { if (/^Arrow|Home|End|PageUp|PageDown|Enter|Tab/.test(e.key) && inSheet(e.target)) KDC = null; }, true);
+
+
+/* ===== सर्व मजकूर पेट्यांमध्ये Kruti Dev टायपिंग (input / textarea) ===== */
+function kdField(el) {
+  if (!el || !el.tagName) return false;
+  if (el.tagName === 'TEXTAREA') return !el.readOnly && !el.disabled;
+  if (el.tagName !== 'INPUT') return false;
+  const t = (el.getAttribute('type') || 'text').toLowerCase();
+  if (/^(lu|lp|nu_id|nu_pw|ak|gk)$/.test(el.id || '') || el.closest('#lg,.login,[data-nokd]')) return false;
+  const ac = (el.getAttribute('autocomplete') || '').toLowerCase(), im = (el.getAttribute('inputmode') || '').toLowerCase();
+  if (/username|password|email|url/.test(ac) || /numeric|tel|email|url|decimal/.test(im)) return false;
+  return (t === 'text' || t === 'search') && !el.readOnly && !el.disabled && !el.hasAttribute('data-nokd');
+}
+document.addEventListener('focusin', e => {
+  const el = e.target; if (!kdField(el)) return;
+  el._kd = { last: el.value, st: null };
+  if (KD_ON) { el.setAttribute('autocapitalize', 'off'); el.setAttribute('autocorrect', 'off'); el.setAttribute('autocomplete', 'off'); el.spellcheck = false; }
+}, true);
+document.addEventListener('input', e => {
+  const el = e.target; if (!KD_ON || !kdField(el)) return;
+  const S = el._kd || (el._kd = { last: '', st: null });
+  const cur = el.value, last = S.last;
+  if (cur === last) return;
+  let a = 0; const mx = Math.min(cur.length, last.length);
+  while (a < mx && cur[a] === last[a]) a++;
+  let b = 0;
+  while (b < mx - a && cur[cur.length - 1 - b] === last[last.length - 1 - b]) b++;
+  const removed = last.slice(a, last.length - b), added = cur.slice(a, cur.length - b);
+  let st = S.st, base = last, pos = a;
+  if (!added && removed.length) { // मागे पुसणे
+    if (st && st.raw && removed.length === 1 && a === st.start + st.out.length - 1) {
+      st.raw = st.raw.slice(0, -1);
+      const u = st.raw ? kd2u(st.raw) : '';
+      base = last.slice(0, st.start) + u + last.slice(st.start + st.out.length); pos = st.start + u.length; st.out = u;
+      if (!st.raw) st = null;
+    } else { st = null; base = cur; pos = el.selectionStart; }
+  } else {
+    if (removed) { base = last.slice(0, a) + last.slice(last.length - b); st = null; }
+    for (const ch of Array.from(added)) {
+      if (/\s/.test(ch) || !/[\x21-\x7e\u00a0-\u024f\u2010-\u2122]/.test(ch)) { base = base.slice(0, pos) + ch + base.slice(pos); pos += ch.length; st = null; continue; }
+      if (!st || pos !== st.start + st.out.length) st = { start: pos, raw: '', out: '' };
+      st.raw += ch;
+      const u = kd2u(st.raw);
+      base = base.slice(0, st.start) + u + base.slice(st.start + st.out.length);
+      st.out = u; pos = st.start + u.length;
+    }
+  }
+  if (base !== cur) { el.value = base; try { el.setSelectionRange(pos, pos); } catch (x) { } }
+  S.last = base; S.st = st;
+}, true);
+['mousedown', 'touchstart'].forEach(ev => document.addEventListener(ev, e => { if (e.target && e.target._kd) e.target._kd.st = null; }, true));
+document.addEventListener('keydown', e => { const el = e.target; if (el && el._kd && /^Arrow|Home|End|Enter|Tab/.test(e.key)) el._kd.st = null; }, true);
+function kdGlobal() {
+  KD_ON = !KD_ON; KDC = null; try { localStorage.setItem('scr_kd', KD_ON ? '1' : '0'); } catch (e) { }
+  kdUI(); const a = document.activeElement; if (a && a._kd) { a._kd = { last: a.value, st: null }; }
+  toast(KD_ON ? 'Kruti Dev टायपिंग चालू (अक्षरे Kruti Dev प्रमाणे टाइप करा)' : 'Kruti Dev टायपिंग बंद');
+}
+
+/* ===================== आकडेवारी ===================== */
+let SF = { p: 'या वर्षी', ps: 'सर्व', from: todayISO().slice(0, 8) + '01', to: todayISO() };
+function statRec(c) {
+  const rt = c.rt || '';
+  const ty = c.kind === 'AD' ? 'AD' : (isFinal(rt) ? 'FIN' : 'CS');
+  const fs = ty === 'FIN' ? (rt === 'Abated' ? 'Abated' : rt.charAt(0)) : '';
+  return { ps: c.ps, date: c.submitted || c.created || '', ty: ty, fs: fs, chk: c.status !== 'draft', pt: c.status === 'letter' };
+}
+function rStats() {
+  setHead('आकडेवारी', 'डायरी व निकाल सारांश', false); setBar('');
+  const now = new Date(), ym = now.getFullYear() + '-' + pad2(now.getMonth() + 1), yr = String(now.getFullYear());
+  const all = CASES.map(statRec);
+  const SPS = [...new Set(all.map(r => r.ps))].sort();
+  const ok = r => SF.p === 'या महिन्यात' ? r.date.slice(0, 7) === ym : SF.p === 'या वर्षी' ? r.date.slice(0, 4) === yr : SF.p === 'निवडक' ? (r.date >= SF.from && r.date <= SF.to) : true;
+  const D = all.filter(r => ok(r) && (SF.ps === 'सर्व' || r.ps === SF.ps));
+  const sum = l => ({ n: l.length, c: l.filter(r => r.chk).length, cs: l.filter(r => r.ty === 'CS').length, fin: l.filter(r => r.ty === 'FIN').length, ad: l.filter(r => r.ty === 'AD').length, pt: l.filter(r => r.pt).length,
+    A: l.filter(r => r.fs === 'अ').length, B: l.filter(r => r.fs === 'ब').length, C: l.filter(r => r.fs === 'क').length, X: l.filter(r => r.fs === 'Abated').length });
+  const T = sum(D), rows = SPS.filter(p => SF.ps === 'सर्व' || p === SF.ps).map(p => [p, sum(D.filter(r => r.ps === p))]);
+  const pct = T.n ? Math.round(T.c * 100 / T.n) : 0;
+  const tr = (n, v, cls) => '<tr class="' + (cls || '') + '"><td>' + esc(n) + '</td><td>' + v.n + '</td><td>' + v.c + '</td><td>' + v.cs + '</td><td>' + v.A + '</td><td>' + v.B + '</td><td>' + v.C + '</td><td>' + v.X + '</td><td>' + v.ad + '</td><td>' + v.pt + '</td></tr>';
+  $('#app').innerHTML = '<div class="chips">' + ['या महिन्यात', 'या वर्षी', 'सर्व', 'निवडक'].map(f => '<button class="chip ' + (f === SF.p ? 'on' : '') + '" data-p="' + f + '">' + f + '</button>').join('') + '</div>' +
+    (SF.p === 'निवडक' ? '<div style="display:flex;gap:8px;margin-bottom:8px"><input type="date" class="in" id="sf" value="' + SF.from + '"><input type="date" class="in" id="st2" value="' + SF.to + '"></div>' : '') +
+    '<div class="chips">' + ['सर्व'].concat(SPS).map(f => '<button class="chip ' + (f === SF.ps ? 'on' : '') + '" data-s="' + esc(f) + '">' + esc(f) + '</button>').join('') + '</div>' +
+    '<div class="stats"><div class="st"><b>' + T.n + '</b><span>डायरी प्राप्त</span></div><div class="st"><b style="color:var(--green)">' + T.c + '</b><span>तपासल्या (' + pct + '%)</span></div><div class="st"><b style="color:var(--amber)">' + (T.n - T.c) + '</b><span>तपासणे बाकी</span></div></div>' +
+    '<div class="grp">निकाल प्रकार</div><div class="stats" style="margin-top:0"><div class="st"><b>' + T.cs + '</b><span>दोषारोपपत्र</span></div><div class="st"><b>' + T.fin + '</b><span>फायनल</span></div><div class="st"><b>' + T.ad + '</b><span>AD (मर्ग)</span></div></div>' +
+    '<div class="grp">फायनलचे प्रकार</div><div class="stats" style="margin-top:0"><div class="st"><b>' + T.A + '</b><span>अ फायनल</span></div><div class="st"><b>' + T.B + '</b><span>ब फायनल</span></div><div class="st"><b>' + T.C + '</b><span>क फायनल</span></div><div class="st"><b>' + T.X + '</b><span>Abated</span></div></div>' +
+    '<div class="grp">पोलीस ठाणेनिहाय</div><div class="card" style="padding:4px 0;overflow-x:auto"><table class="stt"><tr><th>PS</th><th>प्राप्त</th><th>तपासल्या</th><th>दो.प.</th><th>अ</th><th>ब</th><th>क</th><th>Abt</th><th>AD</th><th>पत्रे</th></tr>' + rows.map(r => tr(r[0], r[1])).join('') + tr('एकूण', T, 'tot') + '</table></div>' +
+    '<button class="btn sec" id="sx" style="width:100%">' + ic('file-spreadsheet') + ' Google Sheet मध्ये पहा</button>';
+  document.querySelectorAll('[data-p]').forEach(e => e.onclick = () => { SF.p = e.dataset.p; rStats(); });
+  document.querySelectorAll('[data-s]').forEach(e => e.onclick = () => { SF.ps = e.dataset.s; rStats(); });
+  if ($('#sf')) { $('#sf').onchange = () => { SF.from = $('#sf').value; rStats(); }; $('#st2').onchange = () => { SF.to = $('#st2').value; rStats(); }; }
+  $('#sx').onclick = async () => { try { const l = await call('उघडत आहे…', 'appLinks'); window.open(l.sheetUrl, '_blank'); } catch (e) { } };
+}
+
+/* ===================== थेट पत्र (AD) ===================== */
+let DR = { ph: [], f: null };
+const DR_F = [['ps', 'पोलीस ठाणे'], ['no', 'मर्ग क्र.'], ['year', 'वर्ष'], ['psj', 'PS जावक क्र.'], ['psd', 'PS पत्र दिनांक'], ['name', 'मृतकाचे नाव'],
+  ['hak', '1) घटनेची हकीकत', 1], ['pancha', '2) चौकशी – पंचनामे', 1], ['n', 'बयाणे (संख्या)'], ['sum', 'बयाणांचा सारांश', 1], ['pm', '3) डॉक्टर / PM / CA अहवाल', 1], ['pend', 'प्रलंबित (बाकी) अहवाल – असल्यास', 1], ['concl', '4) एकंदरीत (थोडक्यात)', 1], ['sadar', 'निष्कर्ष / सदर (अधोरेखित होईल)']];
+function rDirect() {
+  setHead('थेट पत्र (AD)', 'PS पत्रावरून मर्ग समरी मंजुरी पत्र', false); setBar('');
+  const f = DR.f;
+  $('#app').innerHTML = '<div class="card pl"><div class="grp" style="margin-top:0">1. PS पत्राचे फोटो (2–3)</div><div class="thr">' + thumbs(DR.ph, 'dr') + '</div>' +
+    '<label class="ph">' + ic('camera') + '<span>' + (DR.ph.length ? 'आणखी फोटो जोडा' : 'फोटो घ्या / निवडा') + '</span><input type="file" accept="image/*" multiple id="df" style="display:none"></label>' +
+    '<button class="btn sec sm" id="dr" style="margin-top:10px;width:100%">' + ic('scan-text') + ' माहिती वाचा</button><div class="link" id="dm0">फोटोशिवाय हाताने भरा</div></div>' +
+    (f ? '<div class="grp">2. वाचलेली माहिती – तपासा / बदला</div><div class="card">' + DR_F.map(x => '<div class="lab">' + x[1] + '</div>' + (x[2] ? '<textarea class="in ' + (f._ok ? 'ok' : '') + '" data-d="' + x[0] + '">' + esc(f[x[0]]) + '</textarea>' : '<input class="in ' + (f._ok ? 'ok' : '') + '" data-d="' + x[0] + '" value="' + esc(f[x[0]]) + '">')).join('') + '</div>' +
+      '<button class="btn" id="dm" style="width:100%;margin-top:12px">' + ic('file-pen') + ' पत्र बनवा</button>' : '') +
+    '<div class="note">जलद AD मंजुरी पत्र: PS पत्राचे फोटो → माहिती आपोआप → तपासा → पत्र. पत्र बनल्यावर तेथेच बदल करता येतो (Kruti Dev सह).</div>';
+  $('#df').onchange = async e => { const fs = Array.from(e.target.files).slice(0, 3 - DR.ph.length); busy(true, 'फोटो तयार करत आहे…'); try { for (const x of fs) DR.ph.push(await fileToImage(x)); } catch (er) { toast(er.message, true); } busy(false); rDirect(); };
+  document.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { DR.ph.splice(+b.dataset.rm.split(':')[1], 1); rDirect(); });
+  $('#dm0').onclick = () => { DR.f = { ps: '', no: '', year: String(new Date().getFullYear()), psj: '', psd: '', name: '', hak: '', pancha: '', n: '', sum: '', pm: '', pend: '', concl: '', sadar: '' }; rDirect(); };
+  $('#dr').onclick = async () => {
+    if (!DR.ph.length) { toast('आधी PS पत्राचे फोटो घ्या', true); return; }
+    try { const p = await call('PS पत्र वाचत आहे…', 'extractAdPs', DR.ph.map(x => ({ b64: x.b64, mime: x.mime }))); DR.f = Object.assign({ year: String(new Date().getFullYear()) }, p, { _ok: 1 }); if (p.remarks) toast(p.remarks); rDirect(); } catch (e) { }
+  };
+  if ($('#dm')) $('#dm').onclick = async () => {
+    document.querySelectorAll('[data-d]').forEach(e => DR.f[e.dataset.d] = e.value.trim());
+    const f = DR.f; if (!f.ps || !f.no) { toast('पोलीस ठाणे व मर्ग क्रमांक भरा', true); return; }
+    const c = blankCase('AD'); Object.assign(c, { ps: f.ps, no: f.no, year: f.year || c.year, kalam: '194', accused: f.name, psj: f.psj, psd: f.psd, desc: f.sadar, status: 'sub', direct: true,
+      psl: { hak: f.hak, pancha: f.pancha, n: f.n, sum: f.sum, pm: f.pm, pend: f.pend, concl: f.concl, sadar: f.sadar, name: f.name }, shera: '' });
+    try {
+      const saved = await call('जतन करत आहे…', 'saveCase', cleanCase(c)); saved._lt = 'M';
+      const spec = letterSpec(saved);
+      const r = await call('पत्र तयार करत आहे (Word + PDF)…', 'makeLetter', saved.id, spec.kind, spec.d);
+      upsert(r.case || saved); r.caseId = saved.id; showPreview(r, r.name);
+    } catch (e) { }
+  };
+}
+
+/* ===================== सेटिंग ===================== */
+let SOPEN = -1, SETV = null, USERS_L = null;
+const SG = [
+  ['building-2', 'अधिकारी व कार्यालय', 'नाव, पद, कार्यालयाच्या ओळी, ठाणी'],
+  ['hash', 'जावक क्रमांक', 'पुढील क्रमांक बदला'],
+  ['file-pen-line', 'पत्राचा मजकूर', 'शिफारस वाक्य, न्यायालय, फॉन्ट'],
+  ['users', 'लॉगिन व वापरकर्ते', 'ID, पासवर्ड, भूमिका'],
+  ['list-checks', 'चेकलिस्ट', 'विषय व मुद्दे जोडा / बदला'],
+  ['sparkles', 'फोटो वाचन / AI', 'Claude key व मॉडेल'],
+  ['database', 'डेटा व अपडेट', 'Google Sheet, फोल्डर, आवृत्ती']
+];
+const S_OFF = [['OFFICER_NAME', 'अधिकाऱ्याचे नाव'], ['OFFICER_DESIG', 'पद (सहीखाली)'], ['OFFICER_ADDL', 'पद – ओळ 2'], ['OFFICE_LINE1', 'कार्यालय – ओळ 1'], ['OFFICE_LINE2', 'कार्यालय – ओळ 2'], ['AD_TO_1', 'AD पत्र: कोणाला – ओळ 1'], ['AD_TO_2', 'AD पत्र: कोणाला – ओळ 2'], ['STATIONS', 'पोलीस ठाणी (स्वल्पविरामाने)']];
+const S_JNO = [['JNO_AD', 'AD मंजुरी'], ['JNO_AD_TRUTI', 'AD पूर्तता'], ['JNO_DP', 'गुन्हे मंजुरी / पूर्तता'], ['JNO_FINAL', 'फायनल पत्रे'], ['JNO_ADDLSP', 'अपर पो.अ. अहवाल']];
+const S_LET = [['REC_PHRASE', 'AD मंजुरीचे शिफारस वाक्य'], ['SHERA_OPTIONS', 'शेरा पर्याय (प्रत्येक ओळीत एक) – विधी अधिकारी यातून निवडतात', 'ta'], ['COURT_1', 'फायनल पत्र: न्यायालय – ओळ 1'], ['COURT_2', 'न्यायालय – ओळ 2'], ['ADDL_SP', 'अपर पोलीस अधीक्षक'], ['FONT', 'फॉन्ट'], ['FONT_SIZE', 'अक्षर आकार']];
+async function rSettings() {
+  setHead('सेटिंग', 'Scrutiny ' + (INFO.version || ''), false); setBar('');
+  if (!SETV) { try { const l = await call('सेटिंग आणत आहे…', 'getSettings'); SETV = {}; l.forEach(x => SETV[x.key] = x.value); } catch (e) { return; } }
+  $('#app').innerHTML = SG.map((g, i) => '<div class="sg2 ' + (SOPEN === i ? 'open' : '') + '"><div class="shd" data-g="' + i + '"><span class="icx">' + ic(g[0]) + '</span><span style="flex:1"><b>' + g[1] + '</b><small>' + g[2] + '</small></span><span class="ch">' + ic('chevron-right') + '</span></div>' + (SOPEN === i ? '<div class="sb2" id="sbody"></div>' : '') + '</div>').join('') +
+    '<div class="k" style="text-align:center;margin:14px 0 4px;font-size:12px">Scrutiny आवृत्ती ' + esc(INFO.version) + '</div>';
+  document.querySelectorAll('.shd').forEach(e => e.onclick = () => { const i = +e.dataset.g; SOPEN = SOPEN === i ? -1 : i; rSettings(); });
+  if (SOPEN >= 0) await ({ 0: sOff, 1: sJno, 2: sLet, 3: sUsers, 4: sCheck, 5: sAi, 6: sData })[SOPEN]();
+}
+function sFields(list) { return list.map(x => '<div class="lab">' + x[1] + '</div>' + (x[2] === 'ta' ? '<textarea class="in" data-s="' + x[0] + '" style="min-height:110px">' + esc(SETV[x[0]] || '') + '</textarea>' : '<input class="in" data-s="' + x[0] + '" value="' + esc(SETV[x[0]] || '') + '">')).join(''); }
+function sBind(after) {
+  $('#sbody').querySelectorAll('[data-s]').forEach(e => e.oninput = () => SETV[e.dataset.s] = e.value);
+  const b = $('#sSave'); if (b) b.onclick = async () => {
+    const map = {}; $('#sbody').querySelectorAll('[data-s]').forEach(e => map[e.dataset.s] = e.value);
+    try { await call('जतन करत आहे…', 'saveSettings', map); if (map.REC_PHRASE) REC = map.REC_PHRASE; if (map.STATIONS) INFO.stations = [...new Set((INFO.stations || []).concat(map.STATIONS.split(/[,،\n]+/).map(x => x.trim()).filter(Boolean)))]; toast('जतन झाले'); if (after) after(); } catch (e) { }
+  };
+}
+const saveBtn = '<button class="btn" id="sSave" style="width:100%;margin-top:12px">' + '' + 'जतन करा</button>';
+async function sOff() { $('#sbody').innerHTML = sFields(S_OFF) + saveBtn; sBind(); }
+async function sJno() { $('#sbody').innerHTML = '<div class="note">नवीन वर्षात सर्व क्रमांक 1 करा. प्रत्येक पत्रानंतर क्रमांक आपोआप वाढतो.</div>' + sFields(S_JNO) + saveBtn + '<button class="btn sec sm" id="sRst" style="margin-top:8px">सर्व क्रमांक 1 करा</button>'; sBind(); $('#sRst').onclick = () => { S_JNO.forEach(x => { SETV[x[0]] = '1'; }); sJno(); }; }
+async function sLet() { $('#sbody').innerHTML = sFields(S_LET) + saveBtn; sBind(); }
+async function sAi() {
+  const kst = on => on ? '<b style="color:var(--green)">(जतन आहे)</b>' : '<b style="color:var(--red)">(नाही)</b>';
+  $('#sbody').innerHTML = '<div class="lab">फोटो वाचण्यासाठी कोणते AI?</div><select class="in" data-s="AI_PROVIDER">' + [['claude', 'Claude (सशुल्क, अचूक)'], ['gemini', 'Gemini (फुकट पातळी उपलब्ध; गोपनीयता नियम तपासा)']].map(m => '<option value="' + m[0] + '"' + ((SETV.AI_PROVIDER || 'claude') === m[0] ? ' selected' : '') + '>' + m[1] + '</option>').join('') + '</select>' +
+    '<div class="k" style="font-size:12px;margin-top:4px">निवडलेल्याची key नसेल तर दुसऱ्याची वापरली जाते; दोन्ही नसल्यास साधे OCR.</div>' +
+    '<div class="lab">Claude API key ' + kst(INFO.hasKey) + '</div><div style="display:flex;gap:8px"><input class="in" id="ak" type="password" placeholder="sk-ant-…" style="flex:1"><button class="btn sec sm" id="aks">जतन</button></div>' +
+    '<div class="lab">Claude मॉडेल</div><select class="in" data-s="CLAUDE_MODEL">' + [['claude-opus-5-5', 'Opus 5.5 (सर्वोत्तम)'], ['claude-sonnet-5-5', 'Sonnet 5.5 (जलद, स्वस्त)']].map(m => '<option value="' + m[0] + '"' + (SETV.CLAUDE_MODEL === m[0] ? ' selected' : '') + '>' + m[1] + '</option>').join('') + '</select>' +
+    '<div class="lab">विचार पातळी (Claude)</div><select class="in" data-s="CLAUDE_EFFORT">' + ['low', 'medium', 'high'].map(m => '<option' + (SETV.CLAUDE_EFFORT === m ? ' selected' : '') + '>' + m + '</option>').join('') + '</select>' +
+    '<div class="lab">Gemini API key ' + kst(INFO.hasGemini) + '</div><div style="display:flex;gap:8px"><input class="in" id="gk" type="password" placeholder="AIza…" style="flex:1"><button class="btn sec sm" id="gks">जतन</button></div>' +
+    '<div class="lab">Gemini मॉडेल</div><input class="in" data-s="GEMINI_MODEL" value="' + esc(SETV.GEMINI_MODEL || 'gemini-3.6-flash') + '">' +
+    '<div class="k" style="font-size:12px;margin-top:4px">key फक्त तुमच्या खात्यात राहते, Sheet मध्ये नाही. रिकामे ठेवून जतन केल्यास key काढली जाते.</div>' + saveBtn;
+  sBind();
+  $('#aks').onclick = async () => { try { const m = await call('जतन करत आहे…', 'saveApiKey', $('#ak').value); INFO.hasKey = !!$('#ak').value.trim(); toast(m); sAi(); } catch (e) { } };
+  $('#gks').onclick = async () => { try { const m = await call('जतन करत आहे…', 'saveGeminiKey', $('#gk').value); INFO.hasGemini = !!$('#gk').value.trim(); toast(m); sAi(); } catch (e) { } };
+}
+async function sUsers() {
+  try { USERS_L = await call('आणत आहे…', 'listUsers'); } catch (e) { return; }
+  $('#sbody').innerHTML = USERS_L.map(u => '<div class="card" style="box-shadow:none;border:1px solid #edf1f6"><b>' + esc(u.id) + '</b> <span class="badge">' + (u.role === 'PP' ? 'तपासणी' : 'वाचक (सर्व)') + '</span>' +
+    '<div class="lab">नाव</div><input class="in" data-un="' + esc(u.id) + '" value="' + esc(u.name) + '"><div class="lab">नवा पासवर्ड (बदलायचा असेल तरच)</div><input class="in" type="password" data-up="' + esc(u.id) + '" placeholder="किमान 6 अक्षरे">' +
+    '<div style="display:flex;gap:8px;margin-top:8px"><button class="btn sm" data-us="' + esc(u.id) + '" style="flex:1;border-radius:10px">जतन</button><button class="btn sec sm" data-ud="' + esc(u.id) + '" style="color:var(--red)">' + ic('trash-2') + '</button></div></div>').join('') +
+    '<div class="grp">नवीन वापरकर्ता</div><div class="card" style="box-shadow:none;border:1px solid #edf1f6"><div class="lab">ID (इंग्रजी)</div><input class="in" id="nu_id" data-nokd><div class="lab">नाव</div><input class="in" id="nu_nm"><div class="lab">भूमिका</div><select class="in" id="nu_rl"><option value="PP">तपासणी (फक्त विधी अधिकारी टॅब)</option><option value="RD">वाचक (सर्व टॅब)</option></select><div class="lab">पासवर्ड</div><input class="in" type="password" id="nu_pw"><button class="btn" id="nu_ok" style="width:100%;margin-top:10px">' + ic('plus') + ' जोडा</button></div>';
+  document.querySelectorAll('[data-us]').forEach(b => b.onclick = async () => { const id = b.dataset.us, u = USERS_L.find(x => x.id === id); try { await call('जतन करत आहे…', 'saveUser', { id: id, name: document.querySelector('[data-un="' + id + '"]').value, role: u.role, title: u.title, password: document.querySelector('[data-up="' + id + '"]').value }); toast('जतन झाले'); sUsers(); } catch (e) { } });
+  document.querySelectorAll('[data-ud]').forEach(b => b.onclick = async () => { if (!confirm('"' + b.dataset.ud + '" हा लॉगिन काढायचा?')) return; try { await call('काढत आहे…', 'deleteUser', b.dataset.ud); sUsers(); } catch (e) { } });
+  $('#nu_ok').onclick = async () => { try { await call('जोडत आहे…', 'saveUser', { id: $('#nu_id').value, name: $('#nu_nm').value, role: $('#nu_rl').value, title: $('#nu_rl').value === 'PP' ? 'विधी अधिकारी' : 'वाचक', password: $('#nu_pw').value }); toast('जोडला'); sUsers(); } catch (e) { } };
+}
+let CMT = 'G', CMH = '';
+async function sCheck() {
+  const heads = headsOf(CMT), cur = heads.find(h => h.head === CMH) ? CMH : (heads[0] || {}).head || ''; CMH = cur;
+  const items = CL.items.filter(i => i.type === (CMT === 'AD' ? 'AD' : 'गुन्हा') && i.head === CMH);
+  $('#sbody').innerHTML = '<div class="seg"><button data-t="G" class="' + (CMT === 'G' ? 'on' : '') + '">गुन्हा</button><button data-t="AD" class="' + (CMT === 'AD' ? 'on' : '') + '">AD</button></div>' +
+    '<div style="display:flex;gap:8px"><select class="in" id="cmh" style="flex:1">' + heads.map(h => '<option' + (h.head === CMH ? ' selected' : '') + '>' + esc(h.head) + '</option>').join('') + '</select><button class="btn sec sm" id="cmhn">' + ic('plus') + ' विषय</button></div>' +
+    '<div class="k" style="font-size:12px;margin:6px 0">' + items.length + ' मुद्दे</div>' + items.map(i => '<div class="srow"><span style="font-size:13.5px;flex:1">' + (i.mandatory ? '* ' : '') + esc(i.item) + '</span><button class="x" data-ie="' + esc(i.id) + '" style="color:var(--navy)">' + ic('pencil') + '</button><button class="x" data-id="' + esc(i.id) + '">' + ic('trash-2') + '</button></div>').join('') +
+    '<button class="btn" id="cma" style="width:100%;margin-top:10px">' + ic('plus') + ' मुद्दा जोडा</button>' + (CMH && CMH !== commonHead(CMT) ? '<button class="btn sec sm" id="cmhd" style="margin-top:8px;color:var(--red)">हा विषय काढा</button>' : '');
+  document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { CMT = b.dataset.t; CMH = ''; sCheck(); });
+  $('#cmh').onchange = e => { CMH = e.target.value; sCheck(); };
+  $('#cma').onclick = () => itemEdit(null);
+  document.querySelectorAll('[data-ie]').forEach(b => b.onclick = () => itemEdit(CL.items.find(i => i.id === b.dataset.ie)));
+  document.querySelectorAll('[data-id]').forEach(b => b.onclick = async () => { if (!confirm('हा मुद्दा काढायचा?')) return; try { await call('काढत आहे…', 'deleteChecklistItem', b.dataset.id); CL.items = CL.items.filter(i => i.id !== b.dataset.id); sCheck(); } catch (e) { } });
+  $('#cmhn').onclick = () => headEdit();
+  if ($('#cmhd')) $('#cmhd').onclick = async () => { if (!confirm('हा विषय व त्यातील सर्व मुद्दे काढायचे?')) return; try { await call('काढत आहे…', 'deleteHead', CMT === 'AD' ? 'AD' : 'गुन्हा', CMH); await refreshCL(); CMH = ''; sCheck(); } catch (e) { } };
+}
+async function refreshCL() { CL = await api('getChecklist'); }
+function itemEdit(it) {
+  const ov = document.createElement('div'); ov.className = 'ov mod';
+  ov.innerHTML = '<div class="mbx"><h3>' + (it ? 'मुद्दा बदला' : 'मुद्दा जोडा') + '</h3><div class="lab">मुद्दा</div><textarea class="in" id="ie_i">' + esc(it ? it.item : '') + '</textarea><div class="lab">त्रुटी वाक्य (पत्रात येणारे)</div><textarea class="in" id="ie_t">' + esc(it ? it.truti : '') + '</textarea><div class="lab">गट</div><input class="in" id="ie_g" value="' + esc(it ? it.group : 'इतर') + '"><div class="lab">कोणाला लागू</div><select class="in" id="ie_s">' + ['सर्व', 'दोषारोपपत्र', 'फायनल'].map(x => '<option' + (it && it.scope === x ? ' selected' : '') + '>' + x + '</option>').join('') + '</select><label class="chk"><input type="checkbox" id="ie_m" ' + (it && it.mandatory ? 'checked' : '') + '> अनिवार्य</label>' +
+    '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn sec sm" id="ie_x" style="flex:1">रद्द</button><button class="btn" id="ie_o" style="flex:1.4">जतन</button></div></div>';
+  $('#wrap').appendChild(ov); $('#ie_x').onclick = () => ov.remove();
+  $('#ie_o').onclick = async () => {
+    const x = { id: it ? it.id : undefined, type: CMT === 'AD' ? 'AD' : 'गुन्हा', head: CMH, group: $('#ie_g').value, item: $('#ie_i').value, truti: $('#ie_t').value, scope: $('#ie_s').value, mandatory: $('#ie_m').checked };
+    try { await call('जतन करत आहे…', 'saveChecklistItem', x); await refreshCL(); ov.remove(); sCheck(); } catch (e) { }
+  };
+}
+function headEdit() {
+  const ov = document.createElement('div'); ov.className = 'ov mod';
+  ov.innerHTML = '<div class="mbx"><h3>नवीन विषय (हेड)</h3><div class="lab">नाव</div><input class="in" id="he_n"><div class="lab">न्यायालय</div><select class="in" id="he_c"><option value="">—</option><option>JMFC</option><option>सत्र</option></select><div class="lab">BNS कलम ओळख (स्वल्पविरामाने)</div><input class="in" id="he_b"><div class="lab">IPC कलम ओळख</div><input class="in" id="he_i"><div style="display:flex;gap:8px;margin-top:12px"><button class="btn sec sm" id="he_x" style="flex:1">रद्द</button><button class="btn" id="he_o" style="flex:1.4">जतन</button></div></div>';
+  $('#wrap').appendChild(ov); $('#he_x').onclick = () => ov.remove();
+  $('#he_o').onclick = async () => { try { await call('जतन करत आहे…', 'saveHead', { type: CMT === 'AD' ? 'AD' : 'गुन्हा', head: $('#he_n').value, court: $('#he_c').value, bns: $('#he_b').value, ipc: $('#he_i').value }); await refreshCL(); CMH = $('#he_n').value.trim(); ov.remove(); sCheck(); } catch (e) { } };
+}
+async function sData() {
+  let l; try { l = await call('आणत आहे…', 'appLinks'); } catch (e) { return; }
+  $('#sbody').innerHTML = '<a class="srow lnk2" target="_blank" href="' + esc(l.sheetUrl) + '">' + ic('file-spreadsheet') + '<span style="flex:1">Google Sheet (सर्व नोंदी) उघडा</span>' + ic('external-link') + '</a>' +
+    '<a class="srow lnk2" target="_blank" href="' + esc(l.folderUrl) + '">' + ic('folder') + '<span style="flex:1">Drive फोल्डर (पत्रे) उघडा</span>' + ic('external-link') + '</a>' +
+    '<div class="srow"><span>ॲप लिंक</span><span class="k" style="font-size:12px;word-break:break-all;text-align:right">' + esc(l.appUrl) + '</span></div>' +
+    '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn sec sm" id="cu" style="flex:1">' + ic('refresh-cw') + ' अपडेट तपासा</button></div><div id="cuo" class="k" style="margin-top:8px;font-size:13px"></div>';
+  $('#cu').onclick = async () => { try { const r = await call('तपासत आहे…', 'checkUpdate'); $('#cuo').innerHTML = r.error ? esc(r.error) : (r.available ? 'नवी आवृत्ती ' + esc(r.latest) + ' उपलब्ध. <button class="btn sm" id="ua" style="border-radius:10px">अपडेट करा</button>' : 'तुमच्याकडे नवीनतम आवृत्ती (' + esc(r.current) + ') आहे.'); if ($('#ua')) $('#ua').onclick = async () => { try { toast(await call('अपडेट करत आहे…', 'applyUpdate')); } catch (e) { } }; } catch (e) { } };
+}
+
+/* ===================== सुरुवात ===================== */
+$('#kdG').onclick = kdGlobal; $('#rfs').onclick = refreshAll; kdUI();
+(async function start() {
+  if (TOKEN) { try { busy(true, 'उघडत आहे…'); const d = await api('init'); ME = d.user; INFO = d; CL = d.checklist; REC = d.rec || REC; CASES = d.cases || await api('listCases'); $('#lg').style.display = 'none'; applyRole(); go(ME.role === 'PP' ? 'home' : 'rdHome'); } catch (e) { TOKEN = null; } finally { busy(false); } }
+})();
+
+
+</script></body></html>
