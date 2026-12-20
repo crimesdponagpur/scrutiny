@@ -8,7 +8,7 @@
  * त्यांचे ID Script Properties मध्ये ठेवले जातात.
  */
 
-const APP_VERSION = '5.2';
+const APP_VERSION = '5.3';
 
 /** पत्राचे प्रकार */
 const KINDS = {
@@ -401,6 +401,27 @@ function casesSheet_() { return getSpreadsheet_().getSheetByName(SHEET_CASES); }
 
 function todayStr_(d) { return Utilities.formatDate(d || new Date(), 'Asia/Kolkata', 'yyyy-MM-dd'); }
 
+/**
+ * पोलीस ठाण्याचे नाव एकसारखे करणे: "बेला जि. नागपूर ग्रामीण", "पो.स्टे. बेला" → "बेला" (सेटिंगमधील यादीप्रमाणे).
+ * यादीत न जुळल्यास फक्त जिल्हा / पो.स्टे. असे शब्द काढून परत देतो.
+ */
+let PS_LIST_ = null;
+function psCanon_(v) {
+  let t = String(v || '').replace(/[\u200c\u200d]/g, '').replace(/\s+/g, ' ').trim();
+  if (!t) return '';
+  t = t.replace(/^(पोलीस|पोलिस)\s*(स्टेशन|ठाणे)\s*/, '').replace(/^पो\.?\s*स्टे\.?\s*/, '').replace(/^पो\.?\s*ठा\.?\s*/, '');
+  t = t.replace(/\s*[,(-]?\s*(जि(ल्हा)?\.?|ता(लुका)?\.?)\s.*$/, '').replace(/\s*(पोलीस|पोलिस)\s*(स्टेशन|ठाणे).*$/, '').replace(/\s*पो\.?\s*स्टे\.?.*$/, '')
+    .replace(/\s*(नागपूर|नागपुर)\s*(ग्रामीण|शहर)?\s*$/, '').replace(/[\s,.\-]+$/, '').trim() || String(v).trim();
+  if (!PS_LIST_) {
+    try { PS_LIST_ = String(getSettings_().STATIONS || '').split(/[,،\n]+/).map(x => x.trim()).filter(Boolean); } catch (e) { PS_LIST_ = []; }
+    PS_LIST_.sort((a, b) => normName_(b).length - normName_(a).length);
+  }
+  const n = normName_(t);
+  for (const st of PS_LIST_) if (normName_(st) === n) return st;
+  for (const st of PS_LIST_) if (n.indexOf(normName_(st)) === 0) return st;
+  return t;
+}
+
 /** सर्व प्रकरणे (JSON वरून). सोपेपणासाठी सर्व परत करतो; वर्षाला काही हजार ओळी पुरेशा वेगात चालतात. */
 function allCases_() {
   const sh = casesSheet_();
@@ -408,7 +429,7 @@ function allCases_() {
   const vals = sh.getRange(2, CASE_COL_JSON, sh.getLastRow() - 1, 1).getValues();
   const out = [];
   vals.forEach((r, i) => {
-    try { const c = JSON.parse(r[0]); c._row = i + 2; out.push(c); } catch (e) { }
+    try { const c = JSON.parse(r[0]); c._row = i + 2; c.ps = psCanon_(c.ps); out.push(c); } catch (e) { }
   });
   return out;
 }
@@ -424,7 +445,7 @@ function findCaseRow_(id) {
 function sanitizeCase_(c) {
   const s = (v, n) => String(v === undefined || v === null ? '' : v).slice(0, n || 300);
   const o = {
-    id: s(c.id, 40), kind: c.kind === 'AD' ? 'AD' : 'G', ps: s(c.ps), no: s(c.no, 30), year: s(c.year, 6), kalam: s(c.kalam),
+    id: s(c.id, 40), kind: c.kind === 'AD' ? 'AD' : 'G', ps: psCanon_(s(c.ps)), no: s(c.no, 30), year: s(c.year, 6), kalam: s(c.kalam),
     act: s(c.act, 30), heads: (c.heads || []).map(x => s(x)).slice(0, 12), rt: s(c.rt, 40), head: s(c.head),
     complainant: s(c.complainant, 400), accused: s(c.accused, 400), dt: s(c.dt, 60), arrest: s(c.arrest, 60), io: s(c.io, 120),
     diary: s(c.diary, 60), desc: s(c.desc, 3000), court: c.court === 'SESS' ? 'SESS' : 'JMFC',
@@ -637,15 +658,15 @@ function checkImages_(imgs) {
 function extractDiary_(imgs) {
   imgs = checkImages_(imgs);
   const eng = aiEngine_();
-  if (eng) { const r = extractDiaryImages_(imgs); r.engine = eng; return r; }
-  const r = diaryFromOcr_(imgs); r.engine = 'ocr'; return r;
+  const r = eng ? extractDiaryImages_(imgs) : diaryFromOcr_(imgs);
+  r.engine = eng || 'ocr'; if (r.ps) r.ps = psCanon_(r.ps); return r;
 }
 
 function extractAdPs_(imgs) {
   imgs = checkImages_(imgs);
   const eng = aiEngine_();
-  if (eng) { const r = extractAdPsImages_(imgs); r.engine = eng; return r; }
-  const r = adPsFromOcr_(imgs); r.engine = 'ocr'; return r;
+  const r = eng ? extractAdPsImages_(imgs) : adPsFromOcr_(imgs);
+  r.engine = eng || 'ocr'; if (r.ps) r.ps = psCanon_(r.ps); return r;
 }
 
 /* ---------- पत्र ---------- */
@@ -707,7 +728,9 @@ function doPost(e) {
  * Scrutani – Web app चे प्रवेशद्वार व ब्राउझरकडून येणाऱ्या विनंत्या.
  */
 
-function doGet() {
+function doGet(e) {
+  // ?api=ver : deploy नंतर आवृत्ती तपासण्यासाठी (लॉगिनशिवाय, फक्त आवृत्ती क्रमांक)
+  if (e && e.parameter && e.parameter.api === 'ver') return ContentService.createTextOutput(JSON.stringify({ ok: true, ver: APP_VERSION })).setMimeType(ContentService.MimeType.JSON);
   ensureSetup_();
   return HtmlService.createHtmlOutputFromFile('Index')
     .setTitle('Scrutiny – पडताळणी पत्रे व नोंदवही')
@@ -1440,7 +1463,7 @@ const AD_PS_SCHEMA = {
   type: 'object', additionalProperties: false,
   required: ['ps', 'no', 'year', 'psj', 'psd', 'name', 'hak', 'pancha', 'n', 'sum', 'pm', 'pend', 'concl', 'sadar', 'remarks'],
   properties: {
-    ps: { type: 'string', description: 'पोलीस ठाण्याचे नाव' },
+    ps: { type: 'string', description: 'पोलीस ठाण्याचे फक्त नाव (उदा. बेला); जिल्हा, "पो.स्टे." असे शब्द नकोत' },
     no: { type: 'string', description: 'मर्ग क्रमांक (अंक)' },
     year: { type: 'string', description: 'पूर्ण वर्ष' },
     psj: { type: 'string', description: 'पो.स्टे. जावक क्रमांक' },
@@ -2658,9 +2681,10 @@ function getSummary_(f) {
   const rows = filterRecords_(Object.assign({}, f, { result: '', kind: '' })); // जुने → नवीन
   const cases = {};
   rows.forEach(r => {
-    const key = [r['पोलीस ठाणे'], r['प्रकरण प्रकार'], r['प्रकरण क्र.'], r['वर्ष']].join('|');
+    const ps = psCanon_(r['पोलीस ठाणे']);
+    const key = [ps, r['प्रकरण प्रकार'], r['प्रकरण क्र.'], r['वर्ष']].join('|');
     const c = cases[key] || (cases[key] = {
-      ps: r['पोलीस ठाणे'], type: r['प्रकरण प्रकार'], no: r['प्रकरण क्र.'] + '/' + r['वर्ष'],
+      ps: ps, type: r['प्रकरण प्रकार'], no: r['प्रकरण क्र.'] + '/' + r['वर्ष'],
       report: r['प्रस्ताव प्रकार'], person: r['मृतक / आरोपी'], trutiCount: 0, history: []
     });
     if (r['तपास अधिकारी']) c.io = r['तपास अधिकारी'];
