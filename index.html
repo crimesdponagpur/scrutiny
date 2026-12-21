@@ -532,7 +532,15 @@ const upsert = c => { const i = CASES.findIndex(x => x.id === c.id); if (i >= 0)
 /* ===================== राउटिंग ===================== */
 function go(v, c) { view = v; if (c !== undefined) CUR = c; render(); $('#app').scrollTop = 0; }
 function setHead(t, s, back) { $('#ttl').textContent = t; $('#sub').textContent = s || ''; $('#back').style.display = back ? '' : 'none'; }
-function setBar(h) { const b = $('#bar'); if (!h) { b.style.display = 'none'; return } b.style.display = 'flex'; b.innerHTML = h; }
+function setBar(h) { const b = $('#bar'); if (!h) { b.style.display = 'none'; fitBar(); return } b.style.display = 'flex'; b.innerHTML = h; fitBar(); }
+/* iPhone वर खालची nav पट्टी (safe-area मुळे) उंच असते: बटणांची पट्टी नेमकी तिच्या वर ठेवतो, नाहीतर ती nav मागे लपते */
+function fitBar() {
+  const b = $('#bar'), n = $('#nav'); if (!b || !n) return;
+  const mob = window.innerWidth < 1000, nh = mob && getComputedStyle(n).display !== 'none' ? n.offsetHeight : 0;
+  b.style.bottom = mob ? nh + 'px' : '';
+  $('#app').style.paddingBottom = mob && b.style.display !== 'none' ? (b.offsetHeight + 16) + 'px' : '';
+}
+window.addEventListener('resize', fitBar);
 const NAVMAP = { home: 'nPP', new: 'nPP', verify: 'nPP', check: 'nPP', shera: 'nPP', detail: 'nPP', done: 'nPP', rdHome: 'nRD', rdCase: 'nRD', stats: 'nSS', direct: 'nAD', settings: 'nST' };
 function render() {
   if (!ME) return;
