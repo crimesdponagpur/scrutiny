@@ -893,7 +893,7 @@ function adParas(c) {
   const p = c.psl, num = String(c.no).split('/')[0].trim();
   const intro = 'उपरोक्त विषयान्वये सादर आहे की, पो.स्टे. ' + c.ps + ' येथे अकस्मात मृत्यू क्र. ' + num + '/' + c.year + ' कलम ' + (c.kalam || '194') + ' ' + (c.act || 'बिएनएसएस') + ' मधिल समरी क्रं. ' + NB(9) + '/' + c.year + ' दि. ' + NB(4) + '/' + NB(4) + '/' + c.year + ' अन्वये दाखल मर्गाची कागदपत्रे पडताळणी करून मर्ग समरी तयार करण्याची परवानगी मिळणेकरीता प्राप्त झाली आहेत.';
   if (!p || !(p.hak || '').trim()) {
-    return [intro + ' सदर मर्गामध्ये घटनास्थळ व इन्क्वेस्ट पंचनामा करण्यात आला असून नातेवाईक व साक्षीदार यांचे बयान नोंदविले असता त्यांनी मृतकाच्या मरणाबाबत कोणताही संशय व्यक्त केला नाही. सबब सदर मर्गामध्ये अंतिम समरी तयार करून मंजुरीची ' + REC];
+    return [].concat(intro + ' सदर मर्गामध्ये घटनास्थळ व इन्क्वेस्ट पंचनामा करण्यात आला असून नातेवाईक व साक्षीदार यांचे बयान नोंदविले असता त्यांनी मृतकाच्या मरणाबाबत कोणताही संशय व्यक्त केला नाही. सबब सदर मर्गामध्ये अंतिम समरी तयार करून मंजुरीची ' + REC).map(applyLearn);
   }
   const out = [intro + ' सदर मर्गाची थोडक्यात हकीकत अशी की, ' + p.hak.trim()];
   const n = String(p.n || '').trim();
@@ -901,8 +901,41 @@ function adParas(c) {
   if ((p.pm || '').trim()) out.push(p.pm.trim() + ' ' + ((p.pend || '').trim() || 'कोणताही अहवाल प्रलंबित नाही.'));
   else if ((p.pend || '').trim()) out.push(p.pend.trim());
   out.push('एकंदरीत मर्ग चौकशी अंती ' + (p.concl || '').trim() + ' सबब सदर मर्गमध्ये ' + (p.sadar || '').trim() + ' या सदराखाली मर्ग समरी तयार करण्याची परवानगी मिळण्यास ' + REC);
-  return out;
+  return out.map(applyLearn);
 }
+/* ---------- v5.4: अधिकाऱ्यांच्या बदलांवरून शिकणे (मर्ग मंजुरी पत्र) ---------- */
+const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function applyLearn(t) {
+  (INFO.learn || []).forEach(rl => {
+    const o = String(rl[0] || ''), n = String(rl[1] || ''); if (!o) return;
+    t = t.replace(new RegExp('(^|[\\s(“"\'])' + reEsc(o) + '(?=$|[\\s,.;:।)”"\'])', 'g'), (m, a) => a + n);
+  });
+  return t.replace(/ {2,}/g, ' '); // NBSP (समरी क्र. च्या रिकाम्या जागा) तशाच ठेवतो
+}
+/* आधीचा व नंतरचा मजकूर शब्दांनुसार तुलना करून बदललेले वाक्यांश काढतो (LCS) */
+function learnDiff(a, b) {
+  const A = a.split(/\s+/).filter(Boolean), B = b.split(/\s+/).filter(Boolean), n = A.length, m = B.length;
+  if (!n || !m || n * m > 4e6) return [];
+  const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = []; let i = 0, j = 0;
+  while (i < n || j < m) {
+    if (i < n && j < m && A[i] === B[j]) { i++; j++; continue; }
+    const i0 = i, j0 = j;
+    while ((i < n || j < m) && !(i < n && j < m && A[i] === B[j])) { if (j >= m || (i < n && L[i + 1][j] >= L[i][j + 1])) i++; else j++; }
+    let o = A.slice(i0, i), w = B.slice(j0, j), pre = false;
+    if (!o.length || !w.length) { if (!i0 || !j0) continue; o = [A[i0 - 1]].concat(o); w = [B[j0 - 1]].concat(w); pre = true; } // फक्त जोडणे / काढणे: आधीच्या शब्दासह
+    if (o.length === 1 && i < n && j < m) { o = o.concat(A[i]); w = w.concat(B[j]); } // एकच शब्द: पुढच्या शब्दासह (चुकीच्या ठिकाणी लागू होऊ नये)
+    else if (o.length === 1 && !pre && i0 && j0) { o = [A[i0 - 1]].concat(o); w = [B[j0 - 1]].concat(w); }
+    if (o.length < 2) continue;
+    if (o.length > 8 || w.length > 12 || o.indexOf('¶') >= 0 || w.indexOf('¶') >= 0) continue;
+    const os = o.join(' '), ws = w.join(' ');
+    if (/[0-9०-९]/.test(os) || os.length < 2) continue; // क्रमांक / दिनांक प्रकरणानुसार बदलतात
+    out.push([os, ws]);
+  }
+  return out.slice(0, 40);
+}
+const parasText = ps => (ps || []).map(p => p.t || '').join(' ¶ ');
 function letterSpec(c) {
   const A = c.kind === 'AD', s = summary(c), type = c._lt || 'M', num = String(c.no).split('/')[0].trim();
   const d = { ps: c.ps, case_no: num, case_year: c.year, sections: c.kalam || (A ? '194' : ''), act: c.act || (A ? 'बिएनएसएस' : 'बिएनएस'), ps_javak_no: c.psj || '', ps_javak_date: c.psd || '',
@@ -928,14 +961,14 @@ async function makeLetter(c) {
     c.court = c._court || c.court;
     const saved = await call('माहिती जतन करत आहे…', 'saveCase', cleanCase(c));
     CUR = upsert(Object.assign(saved, { _lt: c._lt, _court: c._court, _closing: c._closing }));
-    const r = await call('पत्र तयार करत आहे (Word + PDF)…', 'makeLetter', CUR.id, spec.kind, spec.d);
+    const r = await call('पत्र तयार करत आहे (Word + PDF)…', 'makeLetter', CUR.id, spec.kind, spec.d); r.kind = spec.kind;
     if (r.case) { CUR = upsert(Object.assign(r.case, { _lt: c._lt, _court: c._court, _closing: c._closing })); }
     r.caseId = CUR.id;
     showPreview(r, r.name);
   } catch (e) { }
 }
 async function openSavedLetter(c) {
-  try { const r = await call('पत्र उघडत आहे…', 'loadCaseLetter', c.id); r.caseId = c.id; showPreview(r, r.name); } catch (e) { }
+  try { const r = await call('पत्र उघडत आहे…', 'loadCaseLetter', c.id); r.caseId = c.id; r.kind = (c.letter && (c.letter.kind || c.letter.type)) || ''; showPreview(r, r.name); } catch (e) { }
 }
 
 /* ---------- पत्र पूर्वावलोकन व बदल ---------- */
@@ -957,7 +990,7 @@ function renderSheet() {
 }
 function showPreview(r, title) {
   const pv = r.preview; if (!pv || !pv.paras) { if (r.pdfUrl) window.open(r.pdfUrl, '_blank'); return; }
-  PVR = r; $('#pvTitle').textContent = title || 'पत्र'; setLinks(r);
+  PVR = r; r.base = parasText(pv.paras); $('#pvTitle').textContent = title || 'पत्र'; setLinks(r);
   $('#pvEditBtn').style.display = r.docId ? '' : 'none'; $('#pv').classList.add('on'); setEdit(false); renderSheet();
 }
 function setLinks(r) {
@@ -1004,9 +1037,14 @@ async function saveEdit() {
   const r = PVR; let res;
   try { res = await call('बदल जतन करत आहे (Word + PDF अद्ययावत)…', 'saveEditedLetter', { docId: r.docId, docxId: r.docxId, pdfId: r.pdfId, name: r.name, font: r.preview.font, recordNo: r.recordNo, paras: paras }, r.caseId || null); } catch (e) { return; }
   Object.assign(r, res); r.preview.paras = paras; setLinks(r); setEdit(false); renderSheet(); toast('बदल जतन झाले. Word व PDF अद्ययावत.');
+  if (r.kind === 'AD_MANJURI') { // शिकणे: पार्श्वभूमीत, अडचण आली तरी पत्रावर परिणाम नाही
+    const now = parasText(paras), subs = learnDiff(r.base || '', now), body = paras.map(p => p.t).filter(t => t && t.length > 60).join('\n');
+    r.base = now;
+    if (subs.length || body) api('learnEdit', { subs: subs, body: body }).then(x => { if (x && x.learn) INFO.learn = x.learn; if (subs.length) toast('ॲपने तुमचे ' + subs.length + ' बदल नोंदवले; तेच बदल दुसऱ्यांदा केल्यावर पुढील पत्रांत आपोआप येतील.'); }).catch(() => { });
+  }
 }
 function printLetter() {
-  if (isMob() && !PVDIRTY) { const h = $('#pvPdf') && ($('#pvPdf').dataset.v || $('#pvPdf').href), m = /\/d\/([\w-]+)|[?&]id=([\w-]+)/.exec(h || ''); if (m) { const w = window.open('', '_blank'); call('PDF आणत आहे…', 'pdfData', m[1] || m[2]).then(r => showPdf(r.b64, 'पत्र', w)).catch(() => { if (w) w.close(); }); return; } }
+  if (false && isMob() && !PVDIRTY) { const h = $('#pvPdf') && ($('#pvPdf').dataset.v || $('#pvPdf').href), m = /\/d\/([\w-]+)|[?&]id=([\w-]+)/.exec(h || ''); if (m) { const w = window.open('', '_blank'); call('PDF आणत आहे…', 'pdfData', m[1] || m[2]).then(r => showPdf(r.b64, 'पत्र', w)).catch(() => { if (w) w.close(); }); return; } }
   const sh = $('#pvSheet'), pv = PVR.preview, m = pv.margins || [57, 57, 51, 71];
   const font = "'" + (pv.font || 'Noto Sans Devanagari') + "','Noto Sans Devanagari','Mukta',sans-serif";
   printHtml('<div class="sheetx" style="padding:' + m[0] + 'pt ' + m[1] + 'pt ' + m[2] + 'pt ' + m[3] + 'pt;font-family:' + font + '">' + sh.innerHTML + '</div>', '.sheetx{width:210mm;box-sizing:border-box;color:#000}.sheetx p{margin:0;white-space:pre-wrap;word-wrap:break-word}');
@@ -1014,17 +1052,16 @@ function printLetter() {
 const isMob = () => (window.matchMedia && matchMedia('(pointer:coarse)').matches) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 function printHtml(body, css) {
   const doc = '<!doctype html><html lang="mr"><head><meta charset="utf-8"><title>Scrutiny</title><link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet"><style>@page{size:A4;margin:0}html,body{margin:0;padding:0;background:#fff}' + css + '</style></head><body>' + body + '</body></html>';
-  if (isMob()) { // मोबाईल: नवीन पानात उघडून थेट प्रिंट (iPhone / Android)
-    try {
-      const w = window.open('', '_blank');
-      if (w) {
-        w.document.open(); w.document.write(doc); w.document.close();
-        let done = false; const go = () => { if (done) return; done = true; try { w.focus(); w.print(); } catch (e) { } };
-        try { w.document.fonts.ready.then(() => setTimeout(go, 300)); } catch (e) { } setTimeout(go, 2500);
-        return;
-      }
-    } catch (e) { }
-    toast('पॉप-अप रोखला गेला आहे. ब्राउझरमध्ये या साइटसाठी पॉप-अप परवानगी द्या.', true);
+  if (isMob()) { // मोबाईल: नवीन पान न उघडता याच पानात प्रिंट, म्हणजे प्रिंटनंतर ॲपवरच परत (मागे उघडे पान राहत नाही)
+    let box = document.getElementById('prx'); if (box) box.remove();
+    box = document.createElement('div'); box.id = 'prx';
+    box.innerHTML = '<style>#prx{display:none}@media print{@page{size:A4;margin:0}html.prx,html.prx body{height:auto!important;overflow:visible!important;background:#fff!important}html.prx body>*:not(#prx){display:none!important}html.prx #prx{display:block!important}' + css + '}</style>' + body;
+    document.body.appendChild(box); document.documentElement.classList.add('prx');
+    const end = () => { document.documentElement.classList.remove('prx'); const b = document.getElementById('prx'); if (b) b.remove(); };
+    window.addEventListener('afterprint', function h() { window.removeEventListener('afterprint', h); setTimeout(end, 500); });
+    const go = () => { try { window.print(); } catch (e) { toast('प्रिंट उघडता आला नाही', true); end(); } };
+    try { document.fonts.ready.then(() => setTimeout(go, 150)); } catch (e) { setTimeout(go, 300); }
+    return;
   }
   try {
     const f = document.createElement('iframe'); f.setAttribute('aria-hidden', 'true'); f.style.cssText = 'position:fixed;left:-10000px;top:0;width:210mm;height:297mm;border:0';
@@ -1481,7 +1518,7 @@ function rDirect() {
     try {
       const saved = await call('जतन करत आहे…', 'saveCase', cleanCase(c)); saved._lt = 'M';
       const spec = letterSpec(saved);
-      const r = await call('पत्र तयार करत आहे (Word + PDF)…', 'makeLetter', saved.id, spec.kind, spec.d);
+      const r = await call('पत्र तयार करत आहे (Word + PDF)…', 'makeLetter', saved.id, spec.kind, spec.d); r.kind = spec.kind;
       upsert(r.case || saved); r.caseId = saved.id; showPreview(r, r.name);
     } catch (e) { }
   };
@@ -1496,7 +1533,8 @@ const SG = [
   ['users', 'लॉगिन व वापरकर्ते', 'ID, पासवर्ड, भूमिका'],
   ['list-checks', 'चेकलिस्ट', 'विषय व मुद्दे जोडा / बदला'],
   ['sparkles', 'फोटो वाचन / AI', 'Claude key व मॉडेल'],
-  ['database', 'डेटा व अपडेट', 'Google Sheet, फोल्डर, आवृत्ती']
+  ['database', 'डेटा व अपडेट', 'Google Sheet, फोल्डर, आवृत्ती'],
+  ['languages', 'शिकलेले बदल', 'मर्ग मंजुरी पत्रातील तुमचे नेहमीचे बदल']
 ];
 const S_OFF = [['OFFICER_NAME', 'अधिकाऱ्याचे नाव'], ['OFFICER_DESIG', 'पद (सहीखाली)'], ['OFFICER_ADDL', 'पद – ओळ 2'], ['OFFICE_LINE1', 'कार्यालय – ओळ 1'], ['OFFICE_LINE2', 'कार्यालय – ओळ 2'], ['AD_TO_1', 'AD पत्र: कोणाला – ओळ 1'], ['AD_TO_2', 'AD पत्र: कोणाला – ओळ 2'], ['STATIONS', 'पोलीस ठाणी (स्वल्पविरामाने)']];
 const S_JNO = [['JNO_AD', 'AD मंजुरी'], ['JNO_AD_TRUTI', 'AD पूर्तता'], ['JNO_DP', 'गुन्हे मंजुरी / पूर्तता'], ['JNO_FINAL', 'फायनल पत्रे'], ['JNO_ADDLSP', 'अपर पो.अ. अहवाल']];
@@ -1507,7 +1545,7 @@ async function rSettings() {
   $('#app').innerHTML = SG.map((g, i) => '<div class="sg2 ' + (SOPEN === i ? 'open' : '') + '"><div class="shd" data-g="' + i + '"><span class="icx">' + ic(g[0]) + '</span><span style="flex:1"><b>' + g[1] + '</b><small>' + g[2] + '</small></span><span class="ch">' + ic('chevron-right') + '</span></div>' + (SOPEN === i ? '<div class="sb2" id="sbody"></div>' : '') + '</div>').join('') +
     '<div class="k" style="text-align:center;margin:14px 0 4px;font-size:12px">Scrutiny आवृत्ती ' + esc(INFO.version) + '</div>';
   document.querySelectorAll('.shd').forEach(e => e.onclick = () => { const i = +e.dataset.g; SOPEN = SOPEN === i ? -1 : i; rSettings(); });
-  if (SOPEN >= 0) await ({ 0: sOff, 1: sJno, 2: sLet, 3: sUsers, 4: sCheck, 5: sAi, 6: sData })[SOPEN]();
+  if (SOPEN >= 0) await ({ 0: sOff, 1: sJno, 2: sLet, 3: sUsers, 4: sCheck, 5: sAi, 6: sData, 7: sLearn })[SOPEN]();
 }
 function sFields(list) { return list.map(x => '<div class="lab">' + x[1] + '</div>' + (x[2] === 'ta' ? '<textarea class="in" data-s="' + x[0] + '" style="min-height:110px">' + esc(SETV[x[0]] || '') + '</textarea>' : '<input class="in" data-s="' + x[0] + '" value="' + esc(SETV[x[0]] || '') + '">')).join(''); }
 function sBind(after) {
@@ -1577,6 +1615,21 @@ function headEdit() {
   ov.innerHTML = '<div class="mbx"><h3>नवीन विषय (हेड)</h3><div class="lab">नाव</div><input class="in" id="he_n"><div class="lab">न्यायालय</div><select class="in" id="he_c"><option value="">—</option><option>JMFC</option><option>सत्र</option></select><div class="lab">BNS कलम ओळख (स्वल्पविरामाने)</div><input class="in" id="he_b"><div class="lab">IPC कलम ओळख</div><input class="in" id="he_i"><div style="display:flex;gap:8px;margin-top:12px"><button class="btn sec sm" id="he_x" style="flex:1">रद्द</button><button class="btn" id="he_o" style="flex:1.4">जतन</button></div></div>';
   $('#wrap').appendChild(ov); $('#he_x').onclick = () => ov.remove();
   $('#he_o').onclick = async () => { try { await call('जतन करत आहे…', 'saveHead', { type: CMT === 'AD' ? 'AD' : 'गुन्हा', head: $('#he_n').value, court: $('#he_c').value, bns: $('#he_b').value, ipc: $('#he_i').value }); await refreshCL(); CMH = $('#he_n').value.trim(); ov.remove(); sCheck(); } catch (e) { } };
+}
+async function sLearn(list) {
+  if (!list) { try { list = await call('आणत आहे…', 'listLearn'); } catch (e) { return; } }
+  const stl = x => x.on ? '<span class="pill">' + ic('check', 'sm') + (x.st === 'लागू' ? 'लागू' : 'आपोआप लागू') + '</span>' : (x.st === 'बंद' ? '<span class="pill bad">बंद</span>' : '<span class="pill" style="background:#fff4d6;color:#8a5a00">शिकत आहे (' + x.n + ' वेळा)</span>');
+  $('#sbody').innerHTML = '<div class="note">मर्ग मंजुरी पत्र "बदल करा" ने दुरुस्त करून जतन केल्यावर ॲप तुमचे बदल नोंदवते. एखादा बदल <b>दोन वेळा</b> केल्यावर तो पुढील पत्रांत आपोआप लागू होतो. ' +
+    'शेवटची 3 दुरुस्त पत्रे फोटो वाचताना AI ला शैलीचा नमुना म्हणूनही दिली जातात. चुकीचा बदल दिसल्यास "बंद" किंवा "काढा" करा.</div>' +
+    (list.length ? list.map(x => '<div class="card" style="margin:8px 0;padding:10px 12px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center">' + stl(x) + '<span class="k" style="font-size:12px">' + x.n + ' वेळा · ' + esc(x.date) + '</span></div>' +
+      '<div style="margin-top:6px;font-size:14px"><s style="color:var(--red)">' + esc(x.old) + '</s><br>→ <b style="color:var(--green)">' + esc(x.neu) + '</b></div>' +
+      '<div style="display:flex;gap:6px;margin-top:8px">' + (x.on ? '<button class="btn sec sm" data-lr="' + x.row + '" data-st="बंद">बंद करा</button>' : '<button class="btn sm" data-lr="' + x.row + '" data-st="लागू">आताच लागू करा</button>') +
+      (x.st === 'बंद' ? '<button class="btn sec sm" data-lr="' + x.row + '" data-st="">पुन्हा चालू</button>' : '') + '<button class="btn sec sm" data-lr="' + x.row + '" data-st="काढा">' + ic('trash-2', 'sm') + ' काढा</button></div></div>').join('')
+      : '<div class="card k" style="text-align:center">अजून काही शिकलेले नाही. मर्ग मंजुरी पत्र दुरुस्त करून जतन करा.</div>');
+  $('#sbody').querySelectorAll('[data-lr]').forEach(b => b.onclick = async () => {
+    if (b.dataset.st === 'काढा' && !confirm('हा बदल काढायचा?')) return;
+    try { const r = await call('जतन करत आहे…', 'setLearn', +b.dataset.lr, b.dataset.st); INFO.learn = r.learn; sLearn(r.list); } catch (e) { }
+  });
 }
 async function sData() {
   let l; try { l = await call('आणत आहे…', 'appLinks'); } catch (e) { return; }
