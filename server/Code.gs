@@ -8,7 +8,7 @@
  * त्यांचे ID Script Properties मध्ये ठेवले जातात.
  */
 
-const APP_VERSION = '5.3';
+const APP_VERSION = '5.4';
 
 /** पत्राचे प्रकार */
 const KINDS = {
@@ -566,7 +566,7 @@ function apiLogin(id, pw) {
 }
 
 const RPC_PP = ['PP', 'RD'], RPC_RD = ['RD'];
-const RPC_READ = ['pdfData', 'init', 'listCases', 'getSettings', 'getChecklist', 'loadCaseLetter', 'listUsers', 'appLinks', 'checkUpdate'];
+const RPC_READ = ['listLearn', 'pdfData', 'init', 'listCases', 'getSettings', 'getChecklist', 'loadCaseLetter', 'listUsers', 'appLinks', 'checkUpdate'];
 
 /** fn → [भूमिका, हँडलर(sess, args)] */
 function routes_() {
@@ -599,7 +599,10 @@ function routes_() {
     deleteUser: [RPC_RD, (s, a) => deleteUser_(s, a[0])],
     checkUpdate: [RPC_RD, () => checkUpdate_()],
     applyUpdate: [RPC_RD, () => applyUpdate_()],
-    appLinks: [RPC_RD, () => appLinks_()]
+    appLinks: [RPC_RD, () => appLinks_()],
+    learnEdit: [RPC_RD, (s, a) => learnEdit_(a[0])],
+    listLearn: [RPC_RD, () => learnList_()],
+    setLearn: [RPC_RD, (s, a) => learnSet_(a[0], a[1])]
   };
 }
 
@@ -641,6 +644,7 @@ function initData_(s) {
     cases: cases, user: s, version: APP_VERSION, mustChange: mustChange, hasKey: !!getApiKey_(), hasGemini: !!getGeminiKey_(),
     stations: Object.keys(stations), ios: Object.keys(ios).sort(),
     checklist: getChecklistData_(),
+    learn: learnActive_(),
     rec: S.REC_PHRASE || 'आम्ही शिफारस करित आहोत.',
     office: { name: S.OFFICER_NAME, desig: S.OFFICER_DESIG, line1: S.OFFICE_LINE1, line2: S.OFFICE_LINE2, courts: [S.COURT_1, S.COURT_2] }
   };
@@ -1554,7 +1558,7 @@ function extractDiaryImages_(images) {
   return aiVision_(DIARY_SYSTEM, 'या केस डायरीच्या फोटोंवरून JSON भरा. नावे, क्रमांक व दिनांक अक्षरशः अचूक हवेत.', images, DIARY_SCHEMA, 16000);
 }
 function extractAdPsImages_(images) {
-  return aiVision_(AD_PS_SYSTEM, 'या PS पत्राच्या फोटोंवरून JSON भरा. नावे, क्रमांक, दिनांक व डॉक्टरांचे अभिप्राय अक्षरशः अचूक हवेत.', images, AD_PS_SCHEMA, 16000);
+  return aiVision_(AD_PS_SYSTEM + learnExamplesText_(), 'या PS पत्राच्या फोटोंवरून JSON भरा. नावे, क्रमांक, दिनांक व डॉक्टरांचे अभिप्राय अक्षरशः अचूक हवेत.', images, AD_PS_SCHEMA, 16000);
 }
 
 /* ---------- Gemini (पर्यायी) ---------- */
@@ -2871,3 +2875,90 @@ function applyUpdate_() {
   return 'आवृत्ती ' + info.latest + ' लागू झाली' + (moved ? '' : ' (Deploy → Manage deployments मधून नवीन version निवडा)') + '. पान पुन्हा उघडा.';
 }
 
+
+
+// ===== Learn.gs =====
+/**
+ * v5.4: मर्ग मंजुरी पत्रातील अधिकाऱ्यांच्या बदलांवरून शिकणे.
+ * 1) शब्द / वाक्यांश बदल (जुना → नवीन): दोन वेळा तोच बदल केल्यावर पुढील पत्रांत आपोआप लागू
+ *    (किंवा सेटिंगमधून लगेच "लागू" करता येतो / बंद / काढता येतो).
+ * 2) अंतिम केलेली शेवटची 3 पत्रे: फोटो वाचताना AI ला लेखनशैलीचा नमुना म्हणून.
+ * नोंदी "शिकलेले बदल" पत्रकात (Sheet मध्ये पाहता / बदलता येतात).
+ */
+const SHEET_LEARN = 'शिकलेले बदल';
+const LEARN_HEAD = ['प्रकार', 'जुना मजकूर', 'नवीन मजकूर', 'वेळा', 'स्थिती', 'दिनांक'];
+const LEARN_AUTO = 2;
+
+function learnSheet_() {
+  const ss = getSpreadsheet_();
+  let sh = ss.getSheetByName(SHEET_LEARN);
+  if (!sh) { sh = ss.insertSheet(SHEET_LEARN); sh.getRange(1, 1, 1, LEARN_HEAD.length).setValues([LEARN_HEAD]).setFontWeight('bold'); sh.setFrozenRows(1); sh.setColumnWidth(2, 320); sh.setColumnWidth(3, 320); }
+  return sh;
+}
+function learnRows_() {
+  const hit = cget_('learn'); if (hit) return hit;
+  const sh = getSpreadsheet_().getSheetByName(SHEET_LEARN);
+  const out = [];
+  if (sh && sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, LEARN_HEAD.length).getValues().forEach((v, i) => {
+    out.push({ row: i + 2, type: String(v[0]), old: String(v[1]), neu: String(v[2]), n: Number(v[3]) || 0, st: String(v[4] || ''), date: v[5] instanceof Date ? todayStr_(v[5]) : String(v[5] || '') });
+  });
+  cput_('learn', out, 600);
+  return out;
+}
+const learnOn_ = x => x.type === 'बदल' && x.st !== 'बंद' && (x.st === 'लागू' || x.n >= LEARN_AUTO);
+function learnActive_() {
+  try { return learnRows_().filter(learnOn_).map(x => [x.old, x.neu]); } catch (e) { return []; }
+}
+function learnList_() {
+  return learnRows_().filter(x => x.type === 'बदल').map(x => ({ row: x.row, old: x.old, neu: x.neu, n: x.n, st: x.st, on: learnOn_(x), date: x.date }))
+    .sort((a, b) => (b.on - a.on) || (b.n - a.n));
+}
+function learnClean_(v, n) { return String(v || '').replace(/\s+/g, ' ').trim().slice(0, n || 300); }
+
+/** p = { subs: [[जुना, नवीन], …], body: अंतिम पत्राचा मजकूर } */
+function learnEdit_(p) {
+  p = p || {};
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    cdel_('learn'); const sh = learnSheet_(), rows = learnRows_(), today = todayStr_();
+    (p.subs || []).slice(0, 40).forEach(x => {
+      const o = learnClean_(x && x[0]), nw = learnClean_(x && x[1]);
+      if (!o || o === nw || o.length > 250) return;
+      const hit = rows.find(r => r.type === 'बदल' && r.old === o && r.neu === nw);
+      if (hit) { hit.n++; sh.getRange(hit.row, 4).setValue(hit.n); sh.getRange(hit.row, 6).setValue(today); }
+      else {
+        // उलटा बदल (नवीन → जुना) आधी शिकला असेल तर तो चुकीचा ठरतो: बंद करतो
+        const rev = rows.find(r => r.type === 'बदल' && r.old === nw && r.neu === o && r.st !== 'बंद');
+        if (rev) { rev.st = 'बंद'; sh.getRange(rev.row, 5).setValue('बंद'); }
+        sh.appendRow(['बदल', o, nw, 1, '', today]); rows.push({ row: sh.getLastRow(), type: 'बदल', old: o, neu: nw, n: 1, st: '', date: today });
+      }
+    });
+    const body = String(p.body || '').replace(/[ \t]+/g, ' ').trim();
+    if (body.length > 200) {
+      sh.appendRow(['नमुना पत्र', '', body.slice(0, 6000), 1, '', today]);
+      // शेवटची 3 नमुना पत्रेच ठेवतो
+      const ex = learnSheet_().getRange(2, 1, Math.max(1, sh.getLastRow() - 1), 1).getValues().map((v, i) => v[0] === 'नमुना पत्र' ? i + 2 : 0).filter(Boolean);
+      ex.slice(0, Math.max(0, ex.length - 3)).reverse().forEach(rw => sh.deleteRow(rw));
+    }
+    cdel_('learn');
+    return { learn: learnActive_() };
+  } finally { lock.releaseLock(); }
+}
+/** स्थिती बदल: 'लागू' / 'बंद' / '' (आपोआप) / 'काढा' */
+function learnSet_(row, st) {
+  row = Number(row); const sh = learnSheet_();
+  if (!(row >= 2 && row <= sh.getLastRow()) || sh.getRange(row, 1).getValue() !== 'बदल') throw new Error('नोंद सापडली नाही. पुन्हा उघडा.');
+  if (st === 'काढा') sh.deleteRow(row); else sh.getRange(row, 5).setValue(['लागू', 'बंद'].indexOf(st) >= 0 ? st : '');
+  cdel_('learn');
+  return { list: learnList_(), learn: learnActive_() };
+}
+/** AI साठी: अधिकाऱ्यांनी अंतिम केलेल्या मंजुरी पत्रांचे नमुने (फक्त शैली) */
+function learnExamplesText_() {
+  try {
+    const ex = learnRows_().filter(x => x.type === 'नमुना पत्र' && x.neu).slice(-3).map(x => x.neu.slice(0, 2500));
+    if (!ex.length) return '';
+    return '\n\nअधिकाऱ्यांनी स्वतः दुरुस्त करून अंतिम केलेल्या मर्ग मंजुरी पत्रांचे नमुने खाली आहेत. hak, pancha, sum, pm, pend, concl, sadar लिहिताना ' +
+      'यांतील शब्दरचना, वाक्यरचना व शैलीप्रमाणे लिहा. यांतील नावे, दिनांक किंवा कोणतीही तथ्ये वापरू नका; तथ्ये फक्त दिलेल्या फोटोमधूनच घ्या.\n' +
+      ex.map((t, i) => '--- नमुना ' + (i + 1) + ' ---\n' + t).join('\n');
+  } catch (e) { return ''; }
+}
